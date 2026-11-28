@@ -91,3 +91,12 @@ Rules:
 - `.claude/hooks/skillspector-install-gate.py` (PreToolUse Bash) enforces this: it denies `git clone`, `git submodule add`, `pip/uv/pipx ... git+URL`, `npm/npx ... github:`, `plugin marketplace add`, and `curl | sh` until the repo appears in `.claude/skillspector/scanned.log` (gitignored, so each fresh session rescans). `SKILLSPECTOR_GATE=off` disables it.
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
+
+## Instagram Agent (Instagram content skills)
+
+The 13 `ig-*` skills from Jakeschincariol/instagram-agent-skill (MIT, commit d03c56b) are vendored in `.claude/skills/`; license and the voice-profile template are in `.claude/references/instagram-agent/`. This replaces the plugin install, because `/plugin` does not work here.
+
+- Skills: ig-reel, ig-viral, ig-caption, ig-carousel, ig-story, ig-profile, ig-plan, ig-comment, ig-reply, ig-dm, ig-repurpose, ig-audit, ig-human. Start by copying `.claude/references/instagram-agent/voice.md` to `~/.claude/instagram/voice.md` and filling it in.
+- They write state to `~/.claude/instagram/` (plan, swipe file, log). They never post to Instagram; each ends in copy-ready text.
+- Scripts use paths relative to sibling skills (e.g. `ig-viral/swipe.py` reads `ig-reel/hooks.json`), so keep the `ig-*` folders side by side.
+- SkillSpector verdict: SAFE (3 MEDIUM findings: state files in `~/.claude/instagram/` and a README false positive).
