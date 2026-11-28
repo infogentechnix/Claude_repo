@@ -1,0 +1,59 @@
+[
+ {
+  "id": "b1",
+  "text": "Knock, knock.",
+  "voice": "am_puck",
+  "speed": 1.0
+ },
+ {
+  "id": "t1",
+  "text": "Who's there?",
+  "voice": "af_sarah",
+  "speed": 0.82
+ },
+ {
+  "id": "b2",
+  "text": "Honey bee.",
+  "voice": "am_puck",
+  "speed": 1.0
+ },
+ {
+  "id": "t2",
+  "text": "Honey bee who?",
+  "voice": "af_sarah",
+  "speed": 0.86
+ },
+ {
+  "id": "b3",
+  "text": "Honey, be a dear and open the door!",
+  "voice": "am_puck",
+  "speed": 1.02,
+  "asr": "Honey, be a deer and open the door!"
+ },
+ {
+  "id": "t3",
+  "text": "Ugh. Fine.",
+  "voice": "af_sarah",
+  "speed": 0.82,
+  "asr": "Uggs fine."
+ },
+ {
+  "id": "b4",
+  "text": "Ah-choo!",
+  "voice": "am_puck",
+  "speed": 1.0,
+  "asr": "Achoo"
+ },
+ {
+  "id": "b5",
+  "text": "Knock, knock!",
+  "voice": "am_puck",
+  "speed": 1.05
+ },
+ {
+  "id": "t4",
+  "text": "Every. Single. Morning.",
+  "voice": "af_sarah",
+  "speed": 0.82
+ }
+]

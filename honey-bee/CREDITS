@@ -1,0 +1,24 @@
+Honey Bee — third-party assets and licences
+===========================================
+
+Original film: story, picture, score and sound design written in code for this project.
+The joke itself is a traditional knock-knock joke.
+Visual style: "Watercolor Brush" from the Lemo-Opuscar style library (lemomo-ai/lemo-opuscar, MIT);
+engine.js and paper.py are copied from that library's watercolor demo (MIT, Copyright (c) 2026 LemoLab).
+
+MUSIC (original score, played with sampled instruments; all CC0, no attribution required)
+  Pizzicato strings, strings, bassoon and clarinet: VS Chamber Orchestra: Community Edition
+    (Versilian Studios), CC0 1.0
+  Glockenspiel and pizzicato double bass: Versilian Community Sample Library (Versilian Studios), CC0 1.0
+
+VOICES
+  Kokoro-82M text-to-speech (hexgrad/Kokoro-82M, Apache License 2.0), run locally with
+  kokoro-onnx (thewh1teagle/kokoro-onnx, MIT). The Bee: voice "am_puck". The Tulip: voice "af_sarah".
+
+SOUND EFFECTS
+  Buzz, knocks, snores, garden air, birds, whoosh, pollen pop and sneeze puff: synthesised in mix.py
+  (no samples); the pop, click and whoosh come from the library's core/audio/sfx.py (MIT).
+
+FONTS (SIL Open Font License 1.1, downloaded from Google Fonts by fetch_fonts.mjs into fonts/)
+  Cormorant Garamond — Christian Thalmann (Catharsis Fonts)
+  Caveat — Impallari Type
