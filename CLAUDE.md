@@ -28,6 +28,13 @@ The `lemo-opuscar` skill (lemomo-ai/lemo-opuscar, MIT, commit 5c05490) is vendor
 - Each film's project goes in a `<name>/` folder in the directory the skill was started from.
 - The narration check (`core/tts/asr_check.py`) downloads Whisper from Hugging Face. The Claude_repo environment allows `huggingface.co` and its CDN `us.aws.cdn.hf.co` but not the Xet storage hosts, so run it with `HF_HUB_DISABLE_XET=1`.
 
+## emil-design-eng (UI polish and animation)
+
+`.claude/skills/emil-design-eng/` vendors Emil Kowalski's design-engineering skill (emilkowalski/skills, MIT, `main` as of 2026-11-29; license alongside): animation decisions, easing and timing, press, hover and popover details, and a required Before/After table for UI reviews.
+
+- Only this skill was installed. A SkillSpector scan of the whole repo returned DO_NOT_INSTALL, all from other skills in it (break-ui, choreograph, improve-animations, prototype and others); this skill scanned SAFE on its own and was read in full.
+- It points to `../choreograph/SKILL.md` for group entrances. That skill was not installed, so the reference leads nowhere.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
