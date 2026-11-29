@@ -91,3 +91,10 @@ Rules:
 - `.claude/hooks/skillspector-install-gate.py` (PreToolUse Bash) enforces this: it denies `git clone`, `git submodule add`, `pip/uv/pipx ... git+URL`, `npm/npx ... github:`, `plugin marketplace add`, and `curl | sh` until the repo appears in `.claude/skillspector/scanned.log` (gitignored, so each fresh session rescans). `SKILLSPECTOR_GATE=off` disables it.
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
+
+## Emil Kowalski skills (design engineering & animation)
+
+`.claude/skills/` also holds the 20 skills from emilkowalski/skills (MIT, commit 64eb3de; license in `.claude/references/EMIL-SKILLS-LICENSE`): `emil-design-eng`, `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `write-swift`.
+
+- SkillSpector rated the repo DO_NOT_INSTALL (static, 19 findings). On manual review all were false positives: anti-prompt-injection warnings quoting "ignore previous instructions", zero-width spaces escaping nested code fences in `improve-animations/PLAN-TEMPLATE.md`, and `npx expo install` examples. The repo has no scripts. The user accepted the verdict on 2026-11-29.
+- Upstream installs these with `npx skills@latest add emilkowalski/skills`; to update, rescan and copy `skills/*` over again.
