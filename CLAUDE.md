@@ -91,3 +91,7 @@ Rules:
 - `.claude/hooks/skillspector-install-gate.py` (PreToolUse Bash) enforces this: it denies `git clone`, `git submodule add`, `pip/uv/pipx ... git+URL`, `npm/npx ... github:`, `plugin marketplace add`, and `curl | sh` until the repo appears in `.claude/skillspector/scanned.log` (gitignored, so each fresh session rescans). `SKILLSPECTOR_GATE=off` disables it.
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
+
+## unslop (prose cleanup)
+
+The `unslop` skill (gist AdamCLarsen/aed076540b8d1a76d1799e53ae7a8fe8, commit 0288a4b, no license stated) is vendored in `.claude/skills/unslop/`. Use it when drafting or editing prose, or when asked to de-slop or clean up text. Provenance and the scan verdict are in `.claude/skills/unslop/SOURCE.md`.
