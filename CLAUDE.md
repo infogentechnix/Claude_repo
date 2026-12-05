@@ -28,6 +28,14 @@ The `lemo-opuscar` skill (lemomo-ai/lemo-opuscar, MIT, commit 5c05490) is vendor
 - Each film's project goes in a `<name>/` folder in the directory the skill was started from.
 - The narration check (`core/tts/asr_check.py`) downloads Whisper from Hugging Face. The Claude_repo environment allows `huggingface.co` and its CDN `us.aws.cdn.hf.co` but not the Xet storage hosts, so run it with `HF_HUB_DISABLE_XET=1`.
 
+## Unslop (de-slop AI-looking UI)
+
+The `unslop` skill (heydamir/unslop, CC-BY-4.0, commit 8091f22) is vendored in `.claude/skills/unslop/`; `/plugin` does not work here. Keep its credit to Damir Sokolovsky (license in `LICENSE` there). Left out: `agents/openai.yaml` (Codex only), the plugin manifests, tests and examples.
+
+- SkillSpector rated it DO_NOT_INSTALL, but a manual review found all 11 findings to be false positives (a path-traversal test's fake `secret.txt`, and install commands in the README). The user accepted it.
+- `scripts/snapshot.mjs` and `scripts/story.mjs` need Playwright (preinstalled here) and ffmpeg.
+- Local addition: a "Token budget" section in its `SKILL.md`. Run unslop, and any task the user requests, with minimal tokens: read only the references and source a step needs, render once to check, write changes in one go, keep chat output short, and skip optional extras such as the story video unless asked.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
