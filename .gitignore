@@ -6,3 +6,7 @@ graphify-out/
 
 # SkillSpector scan log (per session; rescan before each install)
 .claude/skillspector/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
