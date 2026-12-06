@@ -11,7 +11,7 @@ The Arcads skill pack lives in `arcads/` (vendored from krusemediallc/arcads-cla
 
 ## Kimi K3
 
-`kimi/kimi_k3.py` calls `moonshotai/kimi-k3` on NVIDIA's API; it reads `NVIDIA_API_KEY` from the environment or `kimi/.env`.
+`kimi/kimi_k3.py` calls Kimi on NVIDIA's API (default `moonshotai/kimi-k3.1-pro`; `moonshotai/kimi-k3` was retired with HTTP 410; override with `--model` or `KIMI_MODEL`). In the Claude_repo cloud environment the NVIDIA key is saved as the `integrate.api.nvidia.com` network secret, which the proxy injects, so no variable or `.env` is needed; elsewhere it reads `NVIDIA_API_KEY` from the environment or `kimi/.env`. It retries NVIDIA's 503 overload responses and prints a plain message for 401/403/404/410/429.
 
 ## OpenRouter free models
 

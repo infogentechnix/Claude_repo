@@ -1,19 +1,28 @@
 """Minimal client for Moonshot Kimi K3 via NVIDIA's API catalog.
 
 Usage:
-    export NVIDIA_API_KEY=nvapi-...        # never hardcode the key
     python kimi/kimi_k3.py "Your prompt"
+    python kimi/kimi_k3.py "Your prompt" --model moonshotai/kimi-k3.1-pro
     python kimi/kimi_k3.py "What is in this image?" --image https://example.com/pic.jpg
+
+Key: in Claude Code cloud sessions the NVIDIA key is saved as a network secret
+that the proxy injects, so no variable is needed. Elsewhere, export
+NVIDIA_API_KEY=nvapi-... or put it in kimi/.env. Never hardcode the key.
 """
 import argparse
 import json
 import os
 import sys
+import time
 
 import requests
 
 INVOKE_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-MODEL = "moonshotai/kimi-k3"
+MODEL = os.environ.get("KIMI_MODEL", "moonshotai/kimi-k3.1-pro")
+# Placeholder sent when no key is set: the cloud network proxy replaces it
+# with the saved NVIDIA secret. Without such a proxy NVIDIA answers 401.
+PROXY_PLACEHOLDER = "proxy-injected"
+RETRIES_ON_OVERLOAD = 3
 
 
 def load_api_key():
@@ -25,13 +34,35 @@ def load_api_key():
                 for line in f:
                     if line.strip().startswith("NVIDIA_API_KEY="):
                         key = line.split("=", 1)[1].strip().strip("'\"")
-    if not key:
-        sys.exit("NVIDIA_API_KEY is not set (export it or put it in kimi/.env).")
-    return key
+    return key or PROXY_PLACEHOLDER
+
+
+def post_with_retry(headers, payload, stream):
+    """POST, retrying while NVIDIA reports overload (503), with readable errors."""
+    for attempt in range(RETRIES_ON_OVERLOAD + 1):
+        response = requests.post(INVOKE_URL, headers=headers, json=payload,
+                                 stream=stream, timeout=600)
+        if response.status_code != 503 or attempt == RETRIES_ON_OVERLOAD:
+            break
+        time.sleep(5 * (attempt + 1))
+    messages = {
+        401: "NVIDIA rejected the key (401). Set NVIDIA_API_KEY, or save the key as the "
+             "integrate.api.nvidia.com network secret in the cloud environment.",
+        403: "NVIDIA refused access (403): the key may lack access to this model.",
+        404: f"Model {payload['model']} not found (404). Pick one with --model.",
+        410: f"Model {payload['model']} was retired (410). Pick a current one with --model.",
+        429: "Rate limited by NVIDIA (429). Wait a little and retry.",
+        503: "NVIDIA is overloaded for this model (503) after retries. Try again later "
+             "or another model with --model.",
+    }
+    if response.status_code in messages:
+        sys.exit(messages[response.status_code])
+    response.raise_for_status()
+    return response
 
 
 def chat(prompt, image_url=None, stream=True, max_tokens=16384,
-         temperature=1, reasoning_effort="max"):
+         temperature=1, reasoning_effort="max", model=MODEL):
     content = [{"type": "text", "text": prompt}]
     if image_url:
         content.append({"type": "image_url", "image_url": {"url": image_url}})
@@ -41,7 +72,7 @@ def chat(prompt, image_url=None, stream=True, max_tokens=16384,
         "Accept": "text/event-stream" if stream else "application/json",
     }
     payload = {
-        "model": MODEL,
+        "model": model,
         "messages": [{"role": "user", "content": content}],
         "max_tokens": max_tokens,
         "seed": 0,
@@ -50,9 +81,7 @@ def chat(prompt, image_url=None, stream=True, max_tokens=16384,
         "reasoning_effort": reasoning_effort,
     }
 
-    response = requests.post(INVOKE_URL, headers=headers, json=payload,
-                             stream=stream, timeout=600)
-    response.raise_for_status()
+    response = post_with_retry(headers, payload, stream)
 
     if not stream:
         message = response.json()["choices"][0]["message"]
@@ -79,6 +108,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-stream", action="store_true")
     parser.add_argument("--effort", default="max", help="reasoning_effort (e.g. low/medium/high/max)")
     parser.add_argument("--max-tokens", type=int, default=16384)
+    parser.add_argument("--model", default=MODEL, help=f"NVIDIA model id (default {MODEL})")
     args = parser.parse_args()
     chat(args.prompt, image_url=args.image, stream=not args.no_stream,
-         max_tokens=args.max_tokens, reasoning_effort=args.effort)
+         max_tokens=args.max_tokens, reasoning_effort=args.effort, model=args.model)
