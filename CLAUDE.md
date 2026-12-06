@@ -36,6 +36,15 @@ The core `ui-ux-pro-max` skill (nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15
 - The core folder's own scan also said DO_NOT_INSTALL (no critical findings). A manual review found no network calls, subprocesses, secret or `.env` reads, hidden Unicode or encoded content; the high findings were matches in CSV data and tests. `scripts/tests/` was left out: it was the only code that ran subprocesses, and it needs scripts from the upstream repo root.
 - Rescan before updating it, and do not vendor the other six skills without a fresh review.
 
+## unslop-anything (UI/UX review for all web projects)
+
+The `unslop-anything` skill (erkamyaman/unslop-anything, MIT, v3.4.1, commit d215579; license in `.claude/references/UNSLOP-ANYTHING-LICENSE`) is vendored in `.claude/skills/unslop-anything/`. It stands in for the upstream plugin/`npx unslop-anything` install. It finds and fixes generic, AI-made-looking UI and UX friction, with a static detector: `node .claude/skills/unslop-anything/scripts/detect.js <src dirs> --platform web --json`.
+
+- Use it on every web development task (React, Next.js, Vue, Nuxt, Svelte, Astro, Angular, plain HTML/CSS, Tailwind): run `review` or `scan` on the screens you built or changed before calling the work done, and `treat` when asked to fix or polish. Pair it with `ui-ux-pro-max` for design choices.
+- Only `skills/unslop-anything/` was vendored. The upstream `research/` pipeline (calls the Anthropic API), tests, CLI installer, docs and sponsor images were left out.
+- SkillSpector rated the repo DO_NOT_INSTALL (67 findings; the skill folder alone: 9, 3 high). The user accepted it on 2026-12-06. A manual review found the highs were false positives (an ignore-comment syntax, `return rules`, `delete state.pending`). `detect.js` imports only `fs`, `path` and `url` and writes only the SARIF file you name; `dom-probe.js` only reads the page. There are no network calls, subprocesses, env or secret reads, or hidden Unicode. The upstream tests passed (746 pass, 0 fail).
+- Rescan before updating it.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
