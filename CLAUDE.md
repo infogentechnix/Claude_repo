@@ -28,6 +28,14 @@ The `lemo-opuscar` skill (lemomo-ai/lemo-opuscar, MIT, commit 5c05490) is vendor
 - Each film's project goes in a `<name>/` folder in the directory the skill was started from.
 - The narration check (`core/tts/asr_check.py`) downloads Whisper from Hugging Face. The Claude_repo environment allows `huggingface.co` and its CDN `us.aws.cdn.hf.co` but not the Xet storage hosts, so run it with `HF_HUB_DISABLE_XET=1`.
 
+## UI/UX Pro Max (design intelligence)
+
+The core `ui-ux-pro-max` skill (nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15.0, commit d13dcbe; license in `.claude/references/UI-UX-PRO-MAX-LICENSE`) is vendored in `.claude/skills/ui-ux-pro-max/`. It stands in for `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`, because `/plugin` does not work in this environment. It is a searchable local database of UI styles, palettes, font pairings, UX guidelines and stack guides; run `python3 scripts/search.py "<query>"` from the skill folder.
+
+- Only the core skill was installed. The plugin's other six skills (`design`, `brand`, `banner-design`, `slides`, `ui-styling`, `design-system`) were left out: SkillSpector rated the repo DO_NOT_INSTALL because their image generators send API keys to third-party providers (muapi.ai, uberllm.dev, atlascloud.ai) and load `.env` files from `~/.claude/`. The user accepted the repo only so the core folder could be fetched.
+- The core folder's own scan also said DO_NOT_INSTALL (no critical findings). A manual review found no network calls, subprocesses, secret or `.env` reads, hidden Unicode or encoded content; the high findings were matches in CSV data and tests. `scripts/tests/` was left out: it was the only code that ran subprocesses, and it needs scripts from the upstream repo root.
+- Rescan before updating it, and do not vendor the other six skills without a fresh review.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
