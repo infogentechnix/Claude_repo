@@ -9,3 +9,7 @@ graphify-out/
 
 # 18 security locks: audit log and reports (per session; may name findings)
 .claude/security-locks/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
