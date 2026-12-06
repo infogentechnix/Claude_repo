@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infogentechnix — Software, Cloud &amp; AI Solutions | Sydney</title>
+<meta name="description" content="Infogentechnix designs and delivers secure, scalable software, web, mobile, cloud and AI solutions that help businesses work smarter and grow faster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07040f;--bg-2:#0d0820;--surface:rgba(255,255,255,.04);--surface-2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.10);--border-hi:rgba(192,132,252,.45);
+  --text:#f5f3ff;--muted:#b8b0d6;--dim:#8f86b3;
+  --violet-900:#581c87;--violet-700:#7e22ce;--violet-500:#a855f7;--violet-300:#d8b4fe;
+  --cyan:#22d3ee;--magenta:#e879f9;--ok:#4ade80;
+  --radius:20px;--radius-sm:12px;
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.container{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--violet-500);color:#000;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ---------- Background: aurora + grid ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s var(--ease) infinite alternate}
+.aurora .a1{width:60vw;height:60vw;left:-15vw;top:-25vw;background:radial-gradient(circle,var(--violet-700),transparent 65%)}
+.aurora .a2{width:45vw;height:45vw;right:-10vw;top:-5vw;background:radial-gradient(circle,#0e7490,transparent 65%);animation-duration:28s;opacity:.45}
+.aurora .a3{width:50vw;height:50vw;left:25vw;top:30vh;background:radial-gradient(circle,#a21caf,transparent 65%);animation-duration:34s;opacity:.30}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-4vw,8vh) scale(.95)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,4,15,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet-500),var(--cyan));box-shadow:0 0 24px rgba(168,85,247,.55)}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);font-size:.94rem;font-weight:500;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:12px;cursor:pointer}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:.98rem;cursor:pointer;border:0;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--violet-700),#9333ea 55%,#c026d3);box-shadow:0 8px 30px -8px rgba(168,85,247,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(168,85,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{color:var(--text);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:var(--surface-2);border-color:var(--border-hi)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:.9rem}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--violet-300);font-size:.85rem;font-weight:500}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:700;margin:22px 0 22px}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--violet-300) 40%,var(--cyan) 75%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero-sub{font-size:1.15rem;color:var(--muted);max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;color:var(--dim);font-size:.88rem}
+.hero-trust span{display:flex;align-items:center;gap:8px}
+.hero-trust svg{width:16px;height:16px;color:var(--violet-300)}
+
+/* console card */
+.console{position:relative;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px -20px rgba(88,28,135,.6),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(168,85,247,.8),transparent 40%,transparent 60%,rgba(34,211,238,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.console-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:.78rem;color:var(--dim)}
+.console-bar i{width:10px;height:10px;border-radius:50%;background:#3b3355}
+.console-bar i:nth-child(1){background:#f87171}.console-bar i:nth-child(2){background:#fbbf24}.console-bar i:nth-child(3){background:#4ade80}
+.console-bar b{margin-left:8px;font-weight:500}
+.console-body{padding:22px}
+.stage{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:var(--radius-sm);border:1px solid transparent;transition:background .4s,border-color .4s}
+.stage + .stage{margin-top:8px}
+.stage .ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);color:var(--violet-300);transition:background .4s,color .4s,box-shadow .4s}
+.stage .ic svg{width:19px;height:19px}
+.stage .t{flex:1;min-width:0}
+.stage .t strong{display:block;font-size:.95rem;font-weight:600}
+.stage .t small{display:block;color:var(--dim);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .st{font-family:var(--font-mono);font-size:.72rem;padding:3px 9px;border-radius:999px;color:var(--dim);border:1px solid var(--border);white-space:nowrap}
+.stage.done .st{color:var(--ok);border-color:rgba(74,222,128,.35)}
+.stage.active{background:rgba(168,85,247,.10);border-color:rgba(168,85,247,.35)}
+.stage.active .ic{background:linear-gradient(135deg,var(--violet-500),var(--cyan));color:#fff;box-shadow:0 0 22px rgba(168,85,247,.6)}
+.stage.active .st{color:var(--cyan);border-color:rgba(34,211,238,.45)}
+.meter{margin-top:18px;padding-top:18px;border-top:1px dashed var(--border);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.meter div{font-size:.75rem;color:var(--dim)}
+.meter b{display:block;font-family:var(--font-display);font-size:1.05rem;color:var(--text);font-weight:600}
+.bar{display:block;height:4px;border-radius:4px;background:var(--surface-2);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w,0%);background:linear-gradient(90deg,var(--violet-500),var(--cyan));border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.bar i.on{transform:scaleX(1)}
+
+/* ---------- Facts strip ---------- */
+.facts{border-block:1px solid var(--border);background:rgba(255,255,255,.015)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:28px 24px;text-align:center}
+.fact + .fact{border-left:1px solid var(--border)}
+.fact b{display:block;font-family:var(--font-display);font-size:2.4rem;font-weight:700;line-height:1;background:linear-gradient(180deg,#fff,var(--violet-300));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fact span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem}
+
+/* ---------- Sections ---------- */
+section{position:relative}
+.section{padding:112px 0}
+.section-head{max-width:680px;margin-bottom:56px}
+.section-head.center{margin-inline:auto;text-align:center}
+.kicker{display:inline-block;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.section h2,.cta h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700}
+.section-head p{margin-top:18px;color:var(--muted);font-size:1.08rem}
+
+/* ---------- Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(210px,auto);gap:18px}
+.tile{position:relative;grid-column:span 2;padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:transform .35s var(--ease),border-color .35s;display:flex;flex-direction:column;isolation:isolate}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.16),transparent 45%)}
+.tile:hover{transform:translateY(-4px);border-color:var(--border-hi)}
+.tile:hover::after{opacity:1}
+.tile.lg{grid-column:span 3;grid-row:span 2}
+.tile.wide{grid-column:span 3}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(34,211,238,.12));border:1px solid rgba(168,85,247,.35);color:var(--violet-300);margin-bottom:20px}
+.tile .ic svg{width:22px;height:22px}
+.tile h3{font-size:1.3rem;font-weight:600;margin-bottom:10px}
+.tile p{color:var(--muted);font-size:.96rem}
+.tile .more{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;color:var(--violet-300);font-weight:600;font-size:.92rem}
+.tile .more svg{width:16px;height:16px;transition:transform .2s}
+.tile:hover .more svg{transform:translateX(4px)}
+.tag{position:absolute;top:22px;right:22px;font-family:var(--font-mono);font-size:.7rem;padding:4px 10px;border-radius:999px;color:var(--cyan);border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
+.neural{flex:1;min-height:170px;margin:6px 0 4px;position:relative}
+.neural svg{width:100%;height:100%}
+.neural .edge{stroke:rgba(192,132,252,.28);stroke-width:1}
+.neural .node{fill:var(--violet-500)}
+.neural .node.out{fill:var(--cyan)}
+.neural .pulse-dot{fill:#fff;filter:drop-shadow(0 0 6px var(--cyan))}
+.code{flex:1;margin:4px 0 4px;padding:18px;border-radius:var(--radius-sm);background:rgba(0,0,0,.35);border:1px solid var(--border);font-family:var(--font-mono);font-size:.82rem;line-height:1.75;color:#cbc3ea;overflow:hidden}
+.code .k{color:var(--magenta)}.code .f{color:var(--cyan)}.code .s{color:#86efac}.code .c{color:var(--dim)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- Process ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.process::before{content:"";position:absolute;left:12.5%;right:12.5%;top:28px;height:2px;background:var(--border)}
+.process .beam{position:absolute;left:12.5%;top:28px;height:2px;width:75%;background:linear-gradient(90deg,var(--violet-500),var(--cyan));box-shadow:0 0 14px var(--violet-500);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease)}
+.process.in .beam{transform:scaleX(1)}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .dot{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--border-hi);color:var(--violet-300);box-shadow:0 0 0 6px var(--bg)}
+.step .dot svg{width:22px;height:22px}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+.step small{display:block;font-family:var(--font-mono);color:var(--dim);font-size:.72rem;letter-spacing:.12em;margin-bottom:6px}
+
+/* ---------- AI showcase ---------- */
+.ai-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.ai-points{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:16px}
+.ai-points li{display:flex;gap:14px;color:var(--muted)}
+.ai-points svg{flex:none;width:22px;height:22px;color:var(--cyan);margin-top:2px}
+.ai-points b{color:var(--text);font-weight:600}
+.chat{border-radius:var(--radius);background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--border);backdrop-filter:blur(16px);box-shadow:0 30px 80px -24px rgba(14,116,144,.5);overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.chat-head .av{width:36px;height:36px;border-radius:50%;background:conic-gradient(from 0deg,var(--violet-500),var(--cyan),var(--magenta),var(--violet-500));animation:spin 6s linear infinite;display:grid;place-items:center}
+.chat-head .av::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--bg-2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chat-head strong{display:block;font-size:.95rem}
+.chat-head small{color:var(--ok);font-size:.78rem}
+.chat-body{padding:22px;display:flex;flex-direction:column;gap:14px;min-height:360px}
+.msg{max-width:86%;padding:12px 16px;border-radius:16px;font-size:.93rem;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.msg.show{opacity:1;transform:none}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,var(--violet-700),#9333ea);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border);border-bottom-left-radius:4px;color:#e9e5fb}
+.msg.bot .act{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25);font-family:var(--font-mono);font-size:.76rem;color:var(--muted)}
+.msg.bot .act i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.typing{align-self:flex-start;display:none;gap:5px;padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border)}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--violet-300);animation:bob 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.demo-note{margin-top:12px;color:var(--dim);font-size:.8rem;text-align:center}
+
+/* ---------- Industries / Why ---------- */
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:block;padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);transition:border-color .3s,transform .3s var(--ease)}
+.card:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--cyan);margin-bottom:18px}
+.card .ic svg{width:21px;height:21px}
+.card h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.card .num{font-family:var(--font-mono);color:var(--violet-300);font-size:.78rem;letter-spacing:.12em;margin-bottom:14px;display:block}
+
+/* ---------- Marquee ---------- */
+.marquee{overflow:hidden;padding:28px 0;border-block:1px solid var(--border);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 32s linear infinite}
+.marquee-track span{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#8d84b5;white-space:nowrap}
+.marquee-track span::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--violet-500),var(--cyan));transform:rotate(45deg)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;padding:80px 56px;border-radius:28px;text-align:center;overflow:hidden;border:1px solid var(--border-hi);background:radial-gradient(ellipse at 50% 120%,rgba(168,85,247,.45),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(34,211,238,.18),transparent 50%),var(--bg-2)}
+.cta p{color:var(--muted);font-size:1.1rem;max-width:560px;margin:18px auto 34px}
+.cta .rings{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.cta .rings i{position:absolute;left:50%;top:100%;border:1px solid rgba(192,132,252,.25);border-radius:50%;transform:translate(-50%,-50%);animation:ring 6s var(--ease) infinite}
+.cta .rings i:nth-child(1){width:400px;height:400px}
+.cta .rings i:nth-child(2){width:700px;height:700px;animation-delay:1.5s}
+.cta .rings i:nth-child(3){width:1000px;height:1000px;animation-delay:3s}
+@keyframes ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+.cta-inner{position:relative}
+
+/* ---------- Footer ---------- */
+footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;background:rgba(0,0,0,.25)}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.foot-grid p{color:var(--muted);font-size:.93rem;margin-top:16px;max-width:320px}
+.foot-grid h2{font-family:var(--font-display);font-size:.95rem;margin:0 0 16px;font-weight:600;letter-spacing:0}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.foot-grid ul a{color:var(--muted);font-size:.92rem;transition:color .2s}
+.foot-grid ul a:hover{color:var(--text)}
+.addr{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:.9rem;margin-top:18px}
+.addr svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--violet-300)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--border);color:var(--dim);font-size:.85rem}
+
+/* ---------- Reveal (only hides content when JS is running) ---------- */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid,.ai-wrap{grid-template-columns:1fr}
+  .console{max-width:560px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .tile,.tile.lg,.tile.wide{grid-column:span 1;grid-row:auto}
+  .tile.lg{grid-column:span 2}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .nav.open{background:rgba(7,4,15,.95)}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:72px;left:16px;right:16px;padding:12px;border-radius:16px;background:rgba(13,8,32,.98);border:1px solid var(--border)}
+  .nav.open .nav-links a{padding:12px 14px}
+  .process{grid-template-columns:1fr 1fr;row-gap:40px}
+  .process::before,.process .beam{display:none}
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--border)}
+}
+@media (max-width:600px){
+  .container{width:min(1200px,100% - 32px)}
+  .hero{padding:40px 0 64px}
+  .section{padding:80px 0}
+  .bento,.cards-4,.cards-3,.process{grid-template-columns:1fr}
+  .tile.lg{grid-column:span 1}
+  .nav-cta .btn-primary{display:none}
+  .cta{padding:56px 24px}
+  .foot-grid{grid-template-columns:1fr}
+  .meter{gap:8px}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+  .fact b{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .msg{opacity:1;transform:none}
+  .process .beam{transform:scaleX(1)}
+  .bar i{transform:scaleX(1)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<!-- SVG icon sprite (Lucide-style stroke icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a2 2 0 0 1-1.7-3l1.5-2.6M11 19h8.2a2 2 0 0 0 1.7-3l-1.3-2.2M14 16l-3 3 3 3M8.3 9.5 5.6 4.8 3 9.5M9.3 6.6l1-1.7a2 2 0 0 1 3.4 0l3.6 6.1M17 14.5l-.5-3.9-3.9.6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v7h14v-7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Infogentechnix home">
+      <span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/></svg></span>
+      Infogentechnix
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about-us.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact-us.html" class="btn btn-ghost btn-sm">Contact</a>
+      <a href="contact-us.html" class="btn btn-primary btn-sm">Request a consultation</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>IT solutions partner · Parramatta, Sydney</span>
+        <h1 class="reveal d1">Engineering <span class="grad">what's next</span> for growing businesses</h1>
+        <p class="hero-sub reveal d2">Infogentechnix designs and delivers secure, scalable software, web, mobile, cloud and AI solutions that help businesses work smarter and grow faster.</p>
+        <div class="hero-actions reveal d3">
+          <a href="contact-us.html" class="btn btn-primary">Request a consultation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+        <div class="hero-trust reveal d4">
+          <span><svg aria-hidden="true"><use href="#i-shield"/></svg>Secure by design</span>
+          <span><svg aria-hidden="true"><use href="#i-layers"/></svg>Full lifecycle delivery</span>
+          <span><svg aria-hidden="true"><use href="#i-cloud"/></svg>AWS · Azure · Google Cloud</span>
+        </div>
+      </div>
+
+      <div class="console reveal d2" role="img" aria-label="Illustration: a delivery pipeline moving through strategy, build, deploy and support">
+        <div class="console-bar" aria-hidden="true"><i></i><i></i><i></i><b>infogentechnix://delivery-pipeline</b></div>
+        <div class="console-body" id="pipeline" aria-hidden="true">
+          <div class="stage" data-stage>
+            <span class="ic"><svg><use href="#i-target"/></svg></span>
+            <span class="t"><strong>Strategy</strong><small>Goals, scope &amp; technical roadmap</small></span>
+            <span class="st">queued</span>
+          </div>
+          <div class="stage" data-stage>
+            <span class="ic"><svg><use href="#i-pen"/></svg></span>
+            <span class="t"><strong>Design &amp; build</strong><small>UX, architecture, sprints</small></span>
+            <span class="st">queued</span>
+          </div>
+          <div class="stage" data-stage>
+            <span class="ic"><svg><use href="#i-rocket"/></svg></span>
+            <span class="t"><strong>Deploy</strong><small>Cloud release with minimal downtime</small></span>
+            <span class="st">queued</span>
+          </div>
+          <div class="stage" data-stage>
+            <span class="ic"><svg><use href="#i-life"/></svg></span>
+            <span class="t"><strong>Support</strong><small>Monitoring, SLAs &amp; improvement</small></span>
+            <span class="st">queued</span>
+          </div>
+          <div class="meter">
+            <div><b>Web</b>platform<span class="bar"><i style="--w:92%"></i></span></div>
+            <div><b>Mobile</b>platform<span class="bar"><i style="--w:86%"></i></span></div>
+            <div><b>Cloud</b>platform<span class="bar"><i style="--w:95%"></i></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACTS (all taken from the current site; no invented metrics) ================= -->
+  <div class="facts" aria-label="At a glance">
+    <div class="container facts-grid">
+      <div class="fact reveal"><b>7</b><span>Core services</span></div>
+      <div class="fact reveal d1"><b>3</b><span>Major cloud platforms</span></div>
+      <div class="fact reveal d2"><b>4</b><span>Industries served</span></div>
+      <div class="fact reveal d3"><b>1</b><span>Team, strategy to support</span></div>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES (bento) ================= -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// What we build</span>
+        <h2>Comprehensive IT solutions, tailored to your business</h2>
+        <p>From a first prototype to cloud scale: one partner across software, web, mobile, infrastructure and AI.</p>
+      </div>
+
+      <div class="bento">
+        <a href="ai-integration-services.html" class="tile lg reveal">
+          <span class="tag">AI</span>
+          <span class="ic" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+          <h3>AI Integration Services</h3>
+          <p>Practical AI solutions that automate tasks, improve decision-making and enhance customer experiences.</p>
+          <div class="neural" aria-hidden="true"><svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet" id="neural"></svg></div>
+          <span class="more">Explore AI integration <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <a href="custom-software-development.html" class="tile lg reveal d1">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
+          <h3>Custom Software Development</h3>
+          <p>Tailored business applications that automate workflows, eliminate manual processes and unlock real-time insights.</p>
+          <div class="code" aria-hidden="true">
+<span class="c">// replace the spreadsheet with a system</span><br>
+<span class="k">const</span> workflow = <span class="f">automate</span>({<br>
+&nbsp;&nbsp;source: <span class="s">"manual-process"</span>,<br>
+&nbsp;&nbsp;insights: <span class="s">"real-time"</span>,<br>
+&nbsp;&nbsp;scale: <span class="s">"secure"</span><br>
+});<br>
+<span class="k">await</span> workflow.<span class="f">ship</span>(); <span class="caret"></span>
+          </div>
+          <span class="more">Explore custom software <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <a href="website-development.html" class="tile reveal">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+          <h3>Website Development</h3>
+          <p>Modern, SEO-friendly websites designed to convert visitors into customers on any device.</p>
+          <span class="more">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="mobile-app-development.html" class="tile reveal d1">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+          <h3>Mobile App Development</h3>
+          <p>High-performance iOS and Android apps using native and cross-platform technologies.</p>
+          <span class="more">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="cloud-migration-services.html" class="tile reveal d2">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-cloud"/></svg></span>
+          <h3>Cloud Migration</h3>
+          <p>End-to-end planning, migration and optimisation on AWS, Azure or Google Cloud with minimal downtime.</p>
+          <span class="more">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="it-hardware-software-reselling.html" class="tile wide reveal">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-server"/></svg></span>
+          <h3>IT Hardware &amp; Software Reselling</h3>
+          <p>Licensed hardware and software from leading vendors at competitive prices.</p>
+          <span class="more">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="hardware-recycling-digital-donation.html" class="tile wide reveal d1">
+          <span class="ic" aria-hidden="true"><svg><use href="#i-recycle"/></svg></span>
+          <h3>Hardware Recycling &amp; Digital Donation</h3>
+          <p>Secure, eco-friendly IT asset disposal and donation programs for communities in need.</p>
+          <span class="more">Learn more <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">// How we deliver</span>
+        <h2>Full lifecycle delivery, one accountable team</h2>
+        <p>Strategy, design, development, deployment and support, without hand-offs between vendors.</p>
+      </div>
+      <div class="process" id="process">
+        <span class="beam" aria-hidden="true"></span>
+        <div class="step reveal"><div class="dot" aria-hidden="true"><svg><use href="#i-target"/></svg></div><small>STEP 01</small><h3>Strategy</h3><p>Understand your goals, map the workflow and agree a roadmap.</p></div>
+        <div class="step reveal d1"><div class="dot" aria-hidden="true"><svg><use href="#i-pen"/></svg></div><small>STEP 02</small><h3>Design &amp; build</h3><p>UX, architecture and iterative development you can see every sprint.</p></div>
+        <div class="step reveal d2"><div class="dot" aria-hidden="true"><svg><use href="#i-rocket"/></svg></div><small>STEP 03</small><h3>Deploy</h3><p>Secure releases to AWS, Azure or Google Cloud with minimal downtime.</p></div>
+        <div class="step reveal d3"><div class="dot" aria-hidden="true"><svg><use href="#i-life"/></svg></div><small>STEP 04</small><h3>Support</h3><p>Monitoring, service levels and continuous improvement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI SHOWCASE ================= -->
+  <section class="section" style="padding-top:24px">
+    <div class="container ai-wrap">
+      <div class="reveal">
+        <span class="kicker">// AI, applied</span>
+        <h2>Put AI to work on the tasks that slow your team down</h2>
+        <ul class="ai-points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Automate repetitive work</b>: triage enquiries, draft replies, process documents.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Better decisions</b>: surface insights from the data you already have.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Connected to your systems</b>: AI that plugs into your existing tools, not another silo.</span></li>
+        </ul>
+        <a href="ai-integration-services.html" class="btn btn-primary">See AI integration services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="reveal d1">
+        <div class="chat" role="group" aria-label="Example: an AI assistant automating a support workflow">
+          <div class="chat-head"><span class="av" aria-hidden="true"></span><div><strong>Operations assistant</strong><small>● online</small></div></div>
+          <div class="chat-body" id="chat">
+            <div class="msg user" data-msg>Can you sort today's new support emails and draft replies?</div>
+            <div class="msg bot" data-msg>Done. 18 emails sorted: 11 billing, 5 technical, 2 sales leads. Replies drafted for your review.
+              <span class="act"><i></i>helpdesk.tickets → 18 created</span></div>
+            <div class="msg user" data-msg>Send the sales leads to the CRM and book follow-ups.</div>
+            <div class="msg bot" data-msg>Both leads added with notes, and follow-up calls booked for Tuesday.
+              <span class="act"><i></i>crm.contacts → 2 updated · calendar → 2 events</span></div>
+            <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="demo-note">Illustrative example of a custom AI integration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLATFORM MARQUEE ================= -->
+  <div class="marquee" role="region" aria-label="Platforms we work with">
+    <div class="marquee-track">
+      <span>Amazon Web Services</span><span>Microsoft Azure</span><span>Google Cloud</span><span>iOS</span><span>Android</span><span>Cross-platform apps</span><span>SEO-ready web</span><span>AI automation</span>
+      <span aria-hidden="true">Amazon Web Services</span><span aria-hidden="true">Microsoft Azure</span><span aria-hidden="true">Google Cloud</span><span aria-hidden="true">iOS</span><span aria-hidden="true">Android</span><span aria-hidden="true">Cross-platform apps</span><span aria-hidden="true">SEO-ready web</span><span aria-hidden="true">AI automation</span>
+    </div>
+  </div>
+
+  <!-- ================= INDUSTRIES ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// Industries</span>
+        <h2>Technology for the sectors we know best</h2>
+        <p>Trusted by growing organisations across Australia and beyond.</p>
+      </div>
+      <div class="cards-4">
+        <a href="industries.html" class="card reveal"><span class="ic" aria-hidden="true"><svg><use href="#i-store"/></svg></span><h3>Small &amp; Medium Businesses</h3><p>Streamlined operations and growth solutions.</p></a>
+        <a href="industries.html" class="card reveal d1"><span class="ic" aria-hidden="true"><svg><use href="#i-cap"/></svg></span><h3>Education &amp; Training</h3><p>Digital tools for students and educators.</p></a>
+        <a href="industries.html" class="card reveal d2"><span class="ic" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><h3>Non-profits &amp; Community</h3><p>Affordable tech for social impact.</p></a>
+        <a href="industries.html" class="card reveal d3"><span class="ic" aria-hidden="true"><svg><use href="#i-brief"/></svg></span><h3>Professional Services</h3><p>Solutions for legal, accounting and consulting.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY US ================= -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// Why Infogentechnix</span>
+        <h2>Local expertise, global technology</h2>
+      </div>
+      <div class="cards-3">
+        <div class="card reveal"><span class="num">01</span><span class="ic" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Local expertise, global technology</h3><p>Backed by global technology partners with deep local market knowledge.</p></div>
+        <div class="card reveal d1"><span class="num">02</span><span class="ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span><h3>Full lifecycle delivery</h3><p>Strategy, design, development, deployment and support, all from one team.</p></div>
+        <div class="card reveal d2"><span class="num">03</span><span class="ic" aria-hidden="true"><svg><use href="#i-sliders"/></svg></span><h3>Flexible engagement models</h3><p>Fixed price, time &amp; materials, and dedicated teams to suit your needs.</p></div>
+      </div>
+      <!-- Testimonials: add real, attributable client quotes here before launch.
+           The quotes on the current live site look like placeholders, so they were left out. -->
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="container" style="padding-top:16px">
+    <div class="cta reveal">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cta-inner">
+        <span class="kicker">// Let's build</span>
+        <h2>Ready to transform your business?</h2>
+        <p>Get in touch with our team to discuss your project and discover how we can help.</p>
+        <a href="contact-us.html" class="btn btn-primary">Start your project today <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M5 7l7-4 7 4M5 17l7 4 7-4"/></svg></span>Infogentechnix</a>
+        <p>Your trusted IT solutions partner delivering secure, scalable software, web, mobile and cloud solutions.</p>
+        <div class="addr"><svg aria-hidden="true"><use href="#i-map"/></svg>Parramatta, Sydney, NSW 2150, Australia</div>
+      </div>
+      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="about-us.html">About us</a></li><li><a href="industries.html">Industries</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact-us.html">Contact us</a></li></ul></nav>
+      <nav aria-label="Services"><h2>Services</h2><ul><li><a href="custom-software-development.html">Custom software</a></li><li><a href="website-development.html">Website development</a></li><li><a href="mobile-app-development.html">Mobile apps</a></li><li><a href="cloud-migration-services.html">Cloud migration</a></li><li><a href="it-hardware-software-reselling.html">Hardware &amp; software</a></li><li><a href="ai-integration-services.html">AI integration</a></li></ul></nav>
+      <nav aria-label="Legal and support"><h2>Legal &amp; support</h2><ul><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms-of-use.html">Terms of use</a></li><li><a href="service-level-agreement.html">Service level agreement</a></li><li><a href="support-downloads.html">Support &amp; downloads</a></li><li><a href="resources.html">Resources</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Infogentechnix. All rights reserved.</span><span>Designed &amp; engineered in Sydney</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Sticky nav background + mobile menu
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  const menuBtn = document.getElementById('menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menuBtn.click(); menuBtn.focus(); } });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, #process').forEach(el => io.observe(el));
+
+  // Spotlight that follows the pointer on bento tiles
+  document.querySelectorAll('.tile').forEach(t => t.addEventListener('pointermove', e => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // Hero pipeline: fill bars, then cycle through stages
+  const stages = [...document.querySelectorAll('[data-stage]')];
+  const fillBars = () => document.querySelectorAll('.bar i').forEach(b => b.classList.add('on'));
+  const setStage = i => stages.forEach((s, j) => {
+    s.classList.toggle('done', j < i);
+    s.classList.toggle('active', j === i);
+    s.querySelector('.st').textContent = j < i ? 'complete' : j === i ? 'running' : 'queued';
+  });
+  if (reduce) { fillBars(); setStage(stages.length); }
+  else {
+    setTimeout(fillBars, 400);
+    let i = 0; setStage(0);
+    setInterval(() => { i = (i + 1) % (stages.length + 1); setStage(i); }, 1800);
+  }
+
+  // Neural network visual for the AI tile
+  const svg = document.getElementById('neural');
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+  const layers = [[40, [40, 90, 140]], [150, [25, 70, 110, 155]], [260, [40, 90, 140]], [360, [65, 115]]];
+  const nodes = layers.map(([x, ys]) => ys.map(y => ({ x, y })));
+  const edges = [];
+  for (let l = 0; l < nodes.length - 1; l++) nodes[l].forEach(a => nodes[l + 1].forEach(b => edges.push([a, b])));
+  edges.forEach(([a, b]) => mk('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'edge' }));
+  nodes.forEach((layer, li) => {
+    const last = li === nodes.length - 1;
+    layer.forEach(n => mk('circle', { cx: n.x, cy: n.y, r: last ? 7 : 5.5, class: last ? 'node out' : 'node' }));
+  });
+  if (!reduce) {
+    const dots = Array.from({ length: 6 }, () => ({ c: mk('circle', { r: 2.6, class: 'pulse-dot' }), e: null, t: 0 }));
+    const pick = d => { d.e = edges[Math.floor(Math.random() * edges.length)]; d.t = Math.random() * 0.5; };
+    dots.forEach(pick);
+    let visible = false;
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(svg);
+    const tick = () => {
+      if (visible) dots.forEach(d => {
+        d.t += 0.012; if (d.t >= 1) pick(d);
+        const [a, b] = d.e;
+        d.c.setAttribute('cx', a.x + (b.x - a.x) * d.t);
+        d.c.setAttribute('cy', a.y + (b.y - a.y) * d.t);
+      });
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
+  // Chat demo: play the conversation when visible, then loop
+  const msgs = [...document.querySelectorAll('[data-msg]')];
+  const typing = document.getElementById('typing');
+  const chat = document.getElementById('chat');
+  if (reduce) { msgs.forEach(m => m.classList.add('show')); }
+  else {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const play = async () => {
+      for (;;) {
+        msgs.forEach(m => m.classList.remove('show'));
+        await wait(300);
+        for (const m of msgs) {
+          if (m.classList.contains('bot')) {
+            chat.insertBefore(typing, m); typing.classList.add('show');
+            await wait(1100); typing.classList.remove('show');
+          }
+          m.classList.add('show');
+          await wait(1300);
+        }
+        await wait(4500);
+      }
+    };
+    new IntersectionObserver(([en], obs) => { if (en.isIntersecting) { obs.disconnect(); play(); } }, { threshold: 0.3 }).observe(chat);
+  }
+})();
+</script>
+</body>
+</html>
