@@ -36,6 +36,14 @@ The core `ui-ux-pro-max` skill (nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15
 - The core folder's own scan also said DO_NOT_INSTALL (no critical findings). A manual review found no network calls, subprocesses, secret or `.env` reads, hidden Unicode or encoded content; the high findings were matches in CSV data and tests. `scripts/tests/` was left out: it was the only code that ran subprocesses, and it needs scripts from the upstream repo root.
 - Rescan before updating it, and do not vendor the other six skills without a fresh review.
 
+## Juice (design generation)
+
+The `juice` skill (`.claude/skills/juice/`) routes design requests (websites, app screens, dashboards, emails, slides, social posts) to the Juice taste model through the connected `juice` MCP server (`mcp__juice__*`, OAuth via claude.ai connectors). It stands in for the `juice@juice-plugins` plugin (tryjuice.ai), because `/plugin` does not work here. The plugin's own `skills/` folder was not available, so the skill was written from the MCP server's instructions; nothing was vendored, so there was nothing to scan.
+
+- Designs cost credit (about $0.60 each); check `mcp__juice__get_account` before generating.
+- The Claude_repo environment does not allow `*.tryjuice.ai`, so `curl` of a generation's `html_url` is refused; use `mcp__juice__get_generation_html` and save its output unchanged, or allow the host in the environment's network settings.
+- Build from Juice's HTML 1:1; change only what the user asks.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
