@@ -6,3 +6,6 @@ graphify-out/
 
 # SkillSpector scan log (per session; rescan before each install)
 .claude/skillspector/
+
+# 18 security locks: audit log and reports (per session; may name findings)
+.claude/security-locks/

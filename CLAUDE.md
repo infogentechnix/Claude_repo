@@ -99,3 +99,13 @@ Rules:
 - `.claude/hooks/skillspector-install-gate.py` (PreToolUse Bash) enforces this: it denies `git clone`, `git submodule add`, `pip/uv/pipx ... git+URL`, `npm/npx ... github:`, `plugin marketplace add`, and `curl | sh` until the repo appears in `.claude/skillspector/scanned.log` (gitignored, so each fresh session rescans). `SKILLSPECTOR_GATE=off` disables it.
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
+
+## 18 security locks (before every deploy, migration or publish)
+
+The `launch-security-locks` skill (`.claude/skills/launch-security-locks/`) is mandatory before ANY project in this workspace is deployed, migrated to new hosting, made public or published, and again before every redeploy of changed code.
+
+- Locks: secrets, .env, admin routes, own-data scoping, input validation/SQL, password hashing, XSS, login rate limit, endpoint auth, CORS, security headers, debug off, dependency audit, dead code, uploads, database exposure/RLS, git history, and the final 18-row table with the top 3 fixes. How to check each one is in `references/locks.md`.
+- Flow: `python3 .claude/skills/launch-security-locks/scripts/locks_audit.py scan <project> [--url <site>]`, review every WARN/MANUAL lock in the code, fix, rescan, show the user the 18-lock table and top 3 fixes, then `locks_audit.py record <project> PASS`. Record `ACCEPTED --note "..."` only if the user explicitly accepts a remaining risk.
+- `.claude/hooks/security-locks-deploy-gate.py` (PreToolUse) blocks deploy/publish commands (vercel, netlify, firebase, wrangler, fly, railway, supabase db push, npm publish, `npm run deploy`, git push to heroku/production, gcloud, eb, ...) and the Vercel/Supabase deploy MCP tools until a PASS/ACCEPTED record matches the exact code state being deployed. `SECURITY_LOCKS_GATE=off` disables it; only use that if the user explicitly asks.
+- A leaked key (lock 17) counts as fixed only once it is revoked and replaced at the provider; rewriting git history is not enough.
+- Reports and the audit log live in the gitignored `.claude/security-locks/`; never commit them. Tests: `python3 -m pytest .claude/skills/launch-security-locks/tests -q`.
