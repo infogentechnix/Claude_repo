@@ -36,6 +36,15 @@ The core `ui-ux-pro-max` skill (nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15
 - The core folder's own scan also said DO_NOT_INSTALL (no critical findings). A manual review found no network calls, subprocesses, secret or `.env` reads, hidden Unicode or encoded content; the high findings were matches in CSV data and tests. `scripts/tests/` was left out: it was the only code that ran subprocesses, and it needs scripts from the upstream repo root.
 - Rescan before updating it, and do not vendor the other six skills without a fresh review.
 
+## content-hygiene (clean every document and file before delivery)
+
+`content-hygiene/` (stdlib only, no network; see its README) removes invisible Unicode characters and private metadata: GPS, author, owner and serial numbers in JPEG/PNG; creator, company and manager in DOCX/XLSX/PPTX.
+
+- Apply it to all documentation and content created for the user. Before delivering or committing any document, image or Office file, run `python3 content-hygiene/clean.py --fix <path>`. This covers files made with Bash, scripts or MCP downloads (Arcads, Krea, ...), which the hook does not see.
+- `.claude/hooks/content-hygiene-check.py` (PostToolUse Write|Edit|MultiEdit) reports findings in files Claude writes; fix them when it does. `CONTENT_HYGIENE_HOOK=fix` cleans automatically, `off` disables it.
+- It never removes AI provenance: C2PA content credentials, XMP/IPTC AI-disclosure fields and watermarks stay. Do not extend it to strip them. `guillaumemeyer/watermarks-remover`, which does that, scanned DO_NOT_INSTALL and was not installed.
+- Tests: `python3 -m pytest content-hygiene/tests -q`.
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
