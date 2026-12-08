@@ -95,6 +95,17 @@ def test_vulnerable_project_fails_expected_locks(audit, tmp_path):
     assert "Top 3 fixes" in report and "| 18 |" in report
 
 
+def test_rls_check_reads_schema_qualified_tables(audit, tmp_path):
+    sql = ("create table if not exists private.hits (k text);\n"
+           "alter table private.hits enable row level security;\n"
+           "create table app.open_table (k text);\n")
+    repo = make_repo(tmp_path / "rls", {"supabase/migrations/001.sql": sql})
+    lock = audit.run_checks(repo, [], None, history=False)[16]
+    text = " ".join(map(str, lock.findings))
+    assert "`open_table`" in text  # missing RLS still caught in a non-public schema
+    assert "`private`" not in text and "`hits`" not in text  # schema name is not a table
+
+
 def test_clean_static_site_passes_automated_locks(audit, tmp_path):
     repo = make_repo(tmp_path / "clean", CLEAN)
     locks = audit.run_checks(repo, [], None, history=True)

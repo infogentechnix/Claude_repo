@@ -539,9 +539,9 @@ def check_rls(c: Corpus, lock: Lock) -> None:
     for rel, text in c.files.items():
         if not rel.endswith(".sql"):
             continue
-        for m in re.finditer(r"(?i)create\s+table\s+(if\s+not\s+exists\s+)?(\"?public\"?\.)?\"?(\w+)\"?", text):
+        for m in re.finditer(r"(?i)create\s+table\s+(if\s+not\s+exists\s+)?(\"?\w+\"?\.)?\"?(\w+)\"?", text):
             created.setdefault(m.group(3).lower(), rel)
-        for m in re.finditer(r"(?i)alter\s+table\s+(only\s+)?(\"?public\"?\.)?\"?(\w+)\"?\s+enable\s+row\s+level\s+security", text):
+        for m in re.finditer(r"(?i)alter\s+table\s+(only\s+)?(\"?\w+\"?\.)?\"?(\w+)\"?\s+enable\s+row\s+level\s+security", text):
             rls.add(m.group(3).lower())
         if re.search(r"(?i)using\s*\(\s*true\s*\)", text):
             lock.add(WARN, f"{rel}: RLS policy `using (true)` lets everyone through")

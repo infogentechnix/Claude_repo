@@ -1,6 +1,26 @@
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
-const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+// The two public Supabase values live once, in wrangler.jsonc "vars" (no
+// .env file is committed). NEXT_PUBLIC_* must be known at build time, so read
+// them from there unless the build environment already sets them.
+function wranglerVars(): Record<string, string> {
+  try {
+    const text = readFileSync(new URL("./wrangler.jsonc", import.meta.url), "utf8");
+    const json = text.replace(/^\s*\/\/.*$/gm, ""); // full-line comments only
+    return (JSON.parse(json).vars ?? {}) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+const vars = wranglerVars();
+const publicEnv = {
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? vars.NEXT_PUBLIC_SUPABASE_URL ?? "",
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
+};
+
+const supabase = publicEnv.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseWs = supabase.replace(/^https:/, "wss:");
 
 // Next.js streams inline bootstrap scripts, so script-src keeps 'unsafe-inline'
@@ -33,6 +53,7 @@ const nextConfig: NextConfig = {
   // Worker hangs on prerendered shells), and every CRM page is per-user anyway.
   cacheComponents: false,
   poweredByHeader: false,
+  env: publicEnv,
   turbopack: {
     rules: {
       "*.css": {
