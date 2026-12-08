@@ -103,8 +103,11 @@ describe("workspace isolation", () => {
 
 describe("secrets and server-only writes", () => {
   it("never lets a signed-in user read WhatsApp tokens, even their own", async () => {
-    const rows = await as(db, "authenticated", ALICE, (q) => q("select * from public.whatsapp_account_secrets"));
-    expect(rows).toHaveLength(0);
+    for (const [role, user] of [["authenticated", ALICE], ["anon", null]] as const) {
+      await expect(as(db, role, user, (q) => q("select * from public.whatsapp_account_secrets"))).rejects.toThrow(
+        /permission denied/,
+      );
+    }
   });
 
   it("does not let users forge messages or grant themselves roles", async () => {

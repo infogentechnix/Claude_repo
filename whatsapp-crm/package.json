@@ -34,5 +34,8 @@
     "typescript": "^5",
     "vitest": "^5.1.2",
     "wrangler": "^4.171.1"
+  },
+  "overrides": {
+    "terser": "^5.51.4"
   }
 }

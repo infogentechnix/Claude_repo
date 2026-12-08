@@ -19,7 +19,9 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
     .eq("workspace_id", session.workspaceId)
     .order("created_at", { ascending: false })
     .limit(200);
-  const needle = q.trim().slice(0, 60).replace(/[%_,()]/g, "");
+  // Allowlist: the needle is placed inside a PostgREST filter string, so only
+  // characters that can't change the filter's structure are kept.
+  const needle = q.trim().slice(0, 60).replace(/[^\p{L}\p{N} @.+-]/gu, "");
   if (needle) query = query.or(`name.ilike.%${needle}%,wa_id.ilike.%${needle}%,email.ilike.%${needle}%`);
   if (tag) query = query.contains("tags", [tag.toLowerCase().slice(0, 40)]);
   const { data: contacts } = await query;
