@@ -196,3 +196,14 @@ describe("webhook ingestion", () => {
     expect(m.status).toBe("read");
   });
 });
+
+describe("API surface", () => {
+  it("keeps RLS helper functions out of the public API schema", async () => {
+    const rows = await as(db, "service_role", null, (q) =>
+      q<{ nspname: string }>(
+        "select n.nspname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where p.proname in ('is_member','has_role')",
+      ),
+    );
+    expect(rows.map((r) => r.nspname)).toEqual(["private", "private"]);
+  });
+});

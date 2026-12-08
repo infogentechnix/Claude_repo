@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whatsapp-crm",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "whatsapp-crm" }],
+  "observability": { "enabled": true },
+  // Public values only. Secrets (SUPABASE_SECRET_KEY, ENCRYPTION_KEY,
+  // META_APP_SECRET, WHATSAPP_VERIFY_TOKEN) are set with `wrangler secret put`
+  // or in the Cloudflare dashboard, never here.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://dorhxlzsfiaszyhezcbk.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_4J8U7gFWLBIKQy0ChJXwlw_iUtmI5UA",
+    "WHATSAPP_GRAPH_VERSION": "v23.0"
+  }
+}

@@ -4,8 +4,6 @@ import { signOut } from "@/app/actions/auth";
 import { LiveRefresh } from "@/components/live";
 import { requireSession } from "@/lib/dal";
 
-export const instant = false;
-
 const NAV = [
   { href: "/inbox", label: "Inbox" },
   { href: "/contacts", label: "Contacts" },

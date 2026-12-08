@@ -29,8 +29,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components are not yet supported by OpenNext on Cloudflare (the
+  // Worker hangs on prerendered shells), and every CRM page is per-user anyway.
+  cacheComponents: false,
   poweredByHeader: false,
   turbopack: {
     rules: {

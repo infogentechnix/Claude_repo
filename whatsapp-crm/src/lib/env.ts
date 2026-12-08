@@ -1,10 +1,11 @@
 import "server-only";
 import { z } from "zod";
 
-// Server environment, validated once. A missing or weak secret stops the
-// server with a clear message instead of failing later at random.
+// Server settings, each validated where it is first needed, so the app can
+// sign users in before WhatsApp is connected. A missing or weak secret fails
+// with a clear message naming it.
 
-const schema = z.object({
+const rules = {
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
   SUPABASE_SECRET_KEY: z.string().min(20),
@@ -12,26 +13,28 @@ const schema = z.object({
   META_APP_SECRET: z.string().min(16),
   WHATSAPP_VERIFY_TOKEN: z.string().min(16),
   WHATSAPP_GRAPH_VERSION: z.string().regex(/^v[0-9]{1,2}\.[0-9]$/).default("v23.0"),
-});
+} as const;
 
-export type Env = z.infer<typeof schema>;
+type Rules = typeof rules;
+export type Env = { [K in keyof Rules]: z.infer<Rules[K]> };
 
-let cached: Env | null = null;
+// Accept Supabase's older key names too.
+const ALIASES: Partial<Record<keyof Rules, string>> = {
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+  SUPABASE_SECRET_KEY: "SUPABASE_SERVICE_ROLE_KEY",
+};
 
-export function env(): Env {
-  if (cached) return cached;
-  const raw = {
-    ...process.env,
-    // Accept Supabase's older key names too.
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY,
-  };
-  const parsed = schema.safeParse(raw);
+function read<K extends keyof Rules>(name: K): Env[K] {
+  const alias = ALIASES[name];
+  const raw = process.env[name] ?? (alias ? process.env[alias] : undefined);
+  const parsed = rules[name].safeParse(raw);
   if (!parsed.success) {
-    const problems = parsed.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`).join("\n");
-    throw new Error(`Invalid server environment. See .env.example.\n${problems}`);
+    throw new Error(`Server setting ${name} is missing or invalid: ${parsed.error.issues[0]?.message}. See .env.example.`);
   }
-  cached = parsed.data;
-  return cached;
+  return parsed.data as Env[K];
+}
+
+/** Lazily validated settings: env().META_APP_SECRET checks only that value. */
+export function env(): Env {
+  return new Proxy({} as Env, { get: (_, name) => read(name as keyof Rules) });
 }
