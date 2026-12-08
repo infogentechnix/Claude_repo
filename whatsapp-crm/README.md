@@ -1,0 +1,89 @@
+# WhatsApp CRM
+
+A self-hosted, multi-user WhatsApp CRM: a shared team inbox, contacts with tags, a sales pipeline,
+keyword auto-replies, and approved-template messaging. It uses the **official WhatsApp Cloud API**
+(no unofficial libraries, so your number is not at risk of a ban).
+
+Built from scratch in this repo. MJChatSyncs' README served only as a feature list; none of its code was used.
+
+Stack: Next.js 16 (App Router, Server Actions) · Supabase (Postgres, Auth, Realtime) · Tailwind 4 · Zod.
+
+## What it does
+
+| Area | Features |
+|---|---|
+| Inbox | Live shared inbox (Supabase Realtime), tabs: open / mine / unassigned / pending / closed, search, assign to teammate, unread counts, delivery ticks (sent ✓, delivered ✓✓, read in blue, failed ⚠ with Meta's reason) |
+| Smart rules | **24-hour window guard**: free-form replies only while WhatsApp allows them, with a countdown, then it offers a template instead. **STOP/START** handled automatically (Meta requires opt-out handling). **Keyword auto-replies**. **No duplicate replies** when Meta retries a webhook |
+| Contacts | Auto-created from inbound messages, tags, email, notes, deal value, tag filter, start a conversation with a template |
+| Pipeline | Kanban by stage with counts and deal totals; custom stages and colours |
+| Team | Owner / admin / agent roles, invite by email, audit log of sensitive actions |
+
+## Security design (and what the original lacked)
+
+| Risk | How it is handled here |
+|---|---|
+| Forged webhook messages | Every POST must carry a valid `X-Hub-Signature-256` HMAC made with your Meta app secret; otherwise 401. Body capped at 1 MB |
+| One customer's data leaking to another workspace | Postgres Row-Level Security on every table, plus composite foreign keys so a row can never point into another workspace. Tested in `tests/rls.test.ts` against the real migration |
+| Stolen WhatsApp tokens | AES-256-GCM encrypted, bound to the account id, in a table **no signed-in user can read**. Only the server decrypts, just before sending |
+| Forged "sent" messages or self-promotion to admin | Messages, memberships and the audit log can only be written by the server |
+| Undoing a customer's STOP | Agents cannot change `opted_out`; only an inbound START can |
+| Debug or admin backdoors | None. No "developer bypass"; signed-out users always go to `/login` and every action re-checks the session |
+| XSS / clickjacking | React escaping, no raw HTML, CSP, `X-Frame-Options: DENY`, HSTS, nosniff |
+| Bad input | Zod validation on every server action and on the webhook payload |
+
+## Setup (free tiers)
+
+### 1. Supabase (free)
+1. Create a project at supabase.com.
+2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then `0002_member_lookup.sql`
+   (or `npx supabase link && npx supabase db push`).
+3. Auth → Providers: keep Email on. Auth → URL configuration: set the site URL to your domain.
+
+### 2. Meta / WhatsApp Cloud API (free to set up)
+1. At developers.facebook.com, create an app of type **Business** and add **WhatsApp**.
+2. Note the **Phone number ID** and **WhatsApp Business Account ID** (WhatsApp → API Setup).
+3. In business.facebook.com → Settings → System users, create an admin system user, assign the app,
+   and generate a token with `whatsapp_business_messaging` and `whatsapp_business_management`.
+   This token does not expire.
+4. Copy the **App secret** (App settings → Basic).
+
+### 3. Run it
+```bash
+cp .env.example .env.local   # fill in the values; generate keys with openssl rand -hex 32
+npm install
+npm run dev
+```
+Sign up, create your workspace, then go to **Settings → WhatsApp numbers** and connect the number
+(the token is checked with Meta before it is saved).
+
+### 4. Webhook
+Meta needs a public HTTPS URL. In Meta → WhatsApp → Configuration, set:
+- Callback URL: `https://YOUR-DOMAIN/api/whatsapp/webhook`
+- Verify token: your `WHATSAPP_VERIFY_TOKEN`
+- Subscribe to the **messages** field.
+
+For local testing, use a tunnel such as Cloudflare Tunnel (free).
+
+### Hosting
+Any Node 20+ host works. Free options: Netlify (commercial use allowed), Cloudflare via OpenNext,
+or a small VPS. Vercel's free Hobby plan is for **non-commercial** use only.
+Run this repo's `launch-security-locks` audit before every deploy.
+
+## Costs to know about
+- Software, Supabase free tier and replies inside the 24-hour customer-service window: free.
+- **Templates you send first (marketing, utility, authentication) are charged per message by Meta**,
+  at rates that vary by country. Check Meta's WhatsApp pricing page.
+- Supabase free projects pause after a week without activity.
+
+## Development
+```bash
+npm test          # 38 tests: RLS isolation, webhook signature, encryption, parsing, rules, ingestion
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Roadmap ideas
+Broadcasts to a tag segment (templates only, with opt-out respected), media messages, saved quick
+replies, AI-suggested replies and lead scoring (using this repo's `openrouter/` or `kimi/` clients),
+drag-and-drop pipeline, CSV import, a website chat widget.
