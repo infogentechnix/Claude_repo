@@ -69,6 +69,20 @@ Any Node 20+ host works. Free options: Netlify (commercial use allowed), Cloudfl
 or a small VPS. Vercel's free Hobby plan is for **non-commercial** use only.
 Run this repo's `launch-security-locks` audit before every deploy.
 
+#### Cloudflare Workers (free plan), deployed from GitHub
+1. Workers & Pages: create a Worker named `whatsapp-crm` (it must match `wrangler.jsonc`).
+   If Git **Connect** is greyed out, the Worker needs one uploaded version first.
+2. Settings → Builds → Connect the repo:
+   - Path: `/whatsapp-crm`
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx wrangler deploy`
+   - Leave preview builds off unless every branch has passed the security audit.
+3. Settings → Variables and secrets. Add as **Secret** (runtime, not build variables):
+   `SUPABASE_SECRET_KEY`, `ENCRYPTION_KEY` (64 hex chars: `openssl rand -hex 32`),
+   `META_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`.
+   The public Supabase URL and publishable key are already in `wrangler.jsonc` `vars`.
+4. Supabase → Authentication → URL Configuration: set the Site URL to the Worker's address.
+
 ## Costs to know about
 - Software, Supabase free tier and replies inside the 24-hour customer-service window: free.
 - **Templates you send first (marketing, utility, authentication) are charged per message by Meta**,
