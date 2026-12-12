@@ -1,0 +1,20 @@
+{
+  "name": "fleet-stripe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stripe payments, invoicing and GST for Fleet Manager (rideshare car rentals). Framework-agnostic; merge into the main app later.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "stripe": "23.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}
