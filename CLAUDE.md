@@ -34,9 +34,9 @@ MoneyPrinterTurbo 1.3.12 (harry0703/MoneyPrinterTurbo, MIT, commit d498a76) turn
 
 - Install: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/harry0703/MoneyPrinterTurbo`, then `cd MoneyPrinterTurbo && uv sync --frozen` (Python 3.11). It uses ffmpeg 7 (see Lemo-Opuscar above) and ImageMagick (`/usr/bin/convert`).
 - SkillSpector: the static scan says DO_NOT_INSTALL; a manual review (2026-12-12) found every CRITICAL/HIGH hit a false positive (user-configured Ollama URL, `chmod 777` in Dockerfiles, apt cleanup, OAuth token code for its LLM providers; no obfuscation or telemetry). The user accepted it. The repo is over SkillSpector's 100 MiB ingest limit, so the URL scan and `--accept` fail and the clone needs `SKILLSPECTOR_GATE=off`; scan a copy without `.git` and `resource/` instead.
-- Config: `MoneyPrinterTurbo/config.toml` (gitignored upstream) sets `llm_provider = "openrouter"` with `openrouter_model_name = "openrouter/free"`; add `openrouter_api_key` and `pexels_api_keys` (or `pixabay_api_keys`) there. Kimi works too (`llm_provider = "moonshot"`).
+- Config: `MoneyPrinterTurbo/config.toml` (gitignored upstream) sets `llm_provider = "openrouter"` with `openrouter_model_name = "openrouter/free"`. The Claude_repo environment's OpenRouter network secret is injected by the proxy, so `openrouter_api_key` holds only a placeholder (`sk-or-v1-placeholder-...`); script and search-term generation works this way. Add `pexels_api_keys` (or `pixabay_api_keys`) for footage.
 - Run: `uv run streamlit run webui/Main.py` (WebUI, port 8501) or `uv run python main.py` (API, port 8080, docs at `/docs`). Tests: `uv run python -X utf8 -m pytest -q test` (4490 pass).
-- Network: generating a video needs hosts the Claude_repo environment does not allow yet: `openrouter.ai`, the footage API (`api.pexels.com` / `videos.pexels.com`, or `pixabay.com`) and Edge TTS (`speech.platform.bing.com`).
+- Network: a full video also needs hosts the Claude_repo environment does not allow yet: the footage API (`api.pexels.com` / `videos.pexels.com`, or `pixabay.com`) and Edge TTS (`speech.platform.bing.com`).
 
 ## free-for-dev (free-tier services)
 
