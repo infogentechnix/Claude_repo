@@ -1,7 +1,8 @@
 "use client";
 
 import { sendReply, sendTemplate } from "@/app/actions/inbox";
-import { ActionForm, SubmitButton, inputClass } from "@/components/forms";
+import { ActionForm, SubmitButton } from "@/components/forms";
+import { inputClass } from "@/components/styles";
 
 export function Composer({
   conversationId,

@@ -42,5 +42,3 @@ export function AutoSubmitSelect(props: React.SelectHTMLAttributes<HTMLSelectEle
   return <select {...props} onChange={(e) => e.currentTarget.form?.requestSubmit()} />;
 }
 
-export const inputClass =
-  "w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500";

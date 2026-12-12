@@ -11,7 +11,8 @@ import {
   removeNumber,
   toggleAutoReply,
 } from "@/app/actions/settings";
-import { ActionForm, SubmitButton, inputClass } from "@/components/forms";
+import { ActionForm, SubmitButton } from "@/components/forms";
+import { inputClass } from "@/components/styles";
 import { canManage, requireSession } from "@/lib/dal";
 import { userClient } from "@/lib/supabase/server";
 

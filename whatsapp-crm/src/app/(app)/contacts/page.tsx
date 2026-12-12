@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { createContact, deleteContact } from "@/app/actions/contacts";
 import { TemplateForm } from "@/components/composer";
-import { ActionForm, SubmitButton, inputClass } from "@/components/forms";
+import { ActionForm, SubmitButton } from "@/components/forms";
+import { inputClass } from "@/components/styles";
 import { canManage, requireSession } from "@/lib/dal";
 import { userClient } from "@/lib/supabase/server";
 

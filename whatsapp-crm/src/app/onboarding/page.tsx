@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createWorkspace } from "@/app/actions/workspace";
-import { ActionForm, SubmitButton, inputClass } from "@/components/forms";
+import { ActionForm, SubmitButton } from "@/components/forms";
+import { inputClass } from "@/components/styles";
 import { getSession, requireUser } from "@/lib/dal";
 
 async function Gate() {

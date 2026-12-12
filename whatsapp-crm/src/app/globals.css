@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+/* Landing page palette and type. System fonts only: the CSP allows no font CDN. */
+@theme {
+  --color-lp-paper: #f3efe6;
+  --color-lp-paper-2: #e8e2d4;
+  --color-lp-ink: #10231c;
+  --color-lp-forest: #0e3b2c;
+  --color-lp-lime: #d4f26a;
+  --color-lp-coral: #ff7a59;
+  --color-lp-muted: #56645d;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Source Serif Pro", Georgia, serif;
+}
+
+@keyframes lp-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lp-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.lp-fade { animation: lp-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lp-fade-2 { animation: lp-up 0.7s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lp-fade-3 { animation: lp-up 0.7s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lp-rise { animation: lp-up 0.9s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lp-float { animation: lp-bob 6s ease-in-out infinite; }
+.lp-float-late { animation: lp-bob 7s 1.2s ease-in-out infinite; }
+.lp-grain {
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(16, 35, 28, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-fade, .lp-fade-2, .lp-fade-3, .lp-rise, .lp-float, .lp-float-late { animation: none; }
+}
+
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
