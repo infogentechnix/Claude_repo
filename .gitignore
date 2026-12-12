@@ -6,3 +6,6 @@ graphify-out/
 
 # SkillSpector scan log (per session; rescan before each install)
 .claude/skillspector/
+
+# MoneyPrinterTurbo (harry0703/MoneyPrinterTurbo, MIT): cloned locally, not vendored (~340 MB)
+MoneyPrinterTurbo/

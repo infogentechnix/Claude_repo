@@ -28,6 +28,16 @@ The `lemo-opuscar` skill (lemomo-ai/lemo-opuscar, MIT, commit 5c05490) is vendor
 - Each film's project goes in a `<name>/` folder in the directory the skill was started from.
 - The narration check (`core/tts/asr_check.py`) downloads Whisper from Hugging Face. The Claude_repo environment allows `huggingface.co` and its CDN `us.aws.cdn.hf.co` but not the Xet storage hosts, so run it with `HF_HUB_DISABLE_XET=1`.
 
+## MoneyPrinterTurbo (topic → narrated short video)
+
+MoneyPrinterTurbo 1.3.12 (harry0703/MoneyPrinterTurbo, MIT, commit d498a76) turns a topic or script into a short video: LLM script, stock footage, TTS narration, subtitles, music. It is cloned to `MoneyPrinterTurbo/` and gitignored (about 340 MB, mostly `resource/`), so a fresh container needs it again:
+
+- Install: `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/harry0703/MoneyPrinterTurbo`, then `cd MoneyPrinterTurbo && uv sync --frozen` (Python 3.11). It uses ffmpeg 7 (see Lemo-Opuscar above) and ImageMagick (`/usr/bin/convert`).
+- SkillSpector: the static scan says DO_NOT_INSTALL; a manual review (2026-12-12) found every CRITICAL/HIGH hit a false positive (user-configured Ollama URL, `chmod 777` in Dockerfiles, apt cleanup, OAuth token code for its LLM providers; no obfuscation or telemetry). The user accepted it. The repo is over SkillSpector's 100 MiB ingest limit, so the URL scan and `--accept` fail and the clone needs `SKILLSPECTOR_GATE=off`; scan a copy without `.git` and `resource/` instead.
+- Config: `MoneyPrinterTurbo/config.toml` (gitignored upstream) sets `llm_provider = "openrouter"` with `openrouter_model_name = "openrouter/free"`; add `openrouter_api_key` and `pexels_api_keys` (or `pixabay_api_keys`) there. Kimi works too (`llm_provider = "moonshot"`).
+- Run: `uv run streamlit run webui/Main.py` (WebUI, port 8501) or `uv run python main.py` (API, port 8080, docs at `/docs`). Tests: `uv run python -X utf8 -m pytest -q test` (4490 pass).
+- Network: generating a video needs hosts the Claude_repo environment does not allow yet: `openrouter.ai`, the footage API (`api.pexels.com` / `videos.pexels.com`, or `pixabay.com`) and Edge TTS (`speech.platform.bing.com`).
+
 ## free-for-dev (free-tier services)
 
 `free-for-dev/` vendors the free-for.dev list (ripienaar/free-for-dev): about 1,400 SaaS, PaaS and IaaS services with free tiers, in 57 sections. Provenance, scan verdict and what was left out are in `free-for-dev/SOURCE.md`.
