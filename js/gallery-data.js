@@ -1,6 +1,11 @@
 /*
- * Infogentechnix photo gallery: everything on gallery.html comes from this file.
+ * Infogentechnix photo gallery.
  *
+ * The easy way: sign in at /gallery-admin and upload photos there (needs the site on Vercel).
+ * Entries uploaded there are shown first. The examples below show only while nothing has been
+ * uploaded and no real entries are listed here.
+ *
+ * You can also list entries in this file by hand:
  * HOW TO ADD PHOTOS
  * 1. Put the photo files in assets/gallery/ (JPG or WebP, about 1600px wide, under 400 KB each).
  * 2. Add an entry to `entries` below for each event or milestone, newest or oldest first: the
