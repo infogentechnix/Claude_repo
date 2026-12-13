@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Infogentechnix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .filter-btn.active {
+            background-color: #9333ea;
+            /* purple-600 */
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <header id="header-placeholder"></header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Our Portfolio</h1>
+                <p class="text-xl text-purple-100 max-w-3xl">
+                    A selection of recent projects delivered by Infogentechnix, showcasing our approach to solving real
+                    business challenges with technology.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="py-8 bg-gray-50 border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="filter" class="w-5 h-5 text-gray-600"></i>
+                        <span class="font-semibold">Filter by:</span>
+                    </div>
+                    <button
+                        class="filter-btn active px-4 py-2 rounded-lg transition-colors bg-white text-gray-700 hover:bg-gray-100"
+                        data-filter="all">All Projects</button>
+                    <button
+                        class="filter-btn px-4 py-2 rounded-lg transition-colors bg-white text-gray-700 hover:bg-gray-100"
+                        data-filter="web">Web</button>
+                    <button
+                        class="filter-btn px-4 py-2 rounded-lg transition-colors bg-white text-gray-700 hover:bg-gray-100"
+                        data-filter="mobile">Mobile</button>
+                    <button
+                        class="filter-btn px-4 py-2 rounded-lg transition-colors bg-white text-gray-700 hover:bg-gray-100"
+                        data-filter="cloud">Cloud</button>
+                    <button
+                        class="filter-btn px-4 py-2 rounded-lg transition-colors bg-white text-gray-700 hover:bg-gray-100"
+                        data-filter="custom-software">Custom Software</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <!-- Project 1 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="custom-software">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">SmartOps Platform</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Professional
+                                Services</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">Manual spreadsheet-based workflow management causing delays and
+                                    errors</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">Custom web portal with automated workflow, task management, and
+                                    real-time reporting dashboard</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">React</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Node.js</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">PostgreSQL</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">AWS</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">60% reduction in processing time, 85% decrease in data entry
+                                    errors</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="web">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">EduConnect Learning Portal</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Education &
+                                Training</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">Outdated website with poor mobile experience and no student
+                                    self-service</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">Modern responsive website with student portal, course
+                                    management, and integrated payment system</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Next.js</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Tailwind
+                                        CSS</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Stripe API</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">200% increase in online enrollments, 45% reduction in admin
+                                    support requests</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="mobile">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">FieldPro Mobile App</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Small
+                                Business</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">Field technicians unable to access job information and update
+                                    status in real-time</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">iOS and Android app with offline support, job tracking, and
+                                    photo upload capabilities</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">React
+                                        Native</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Firebase</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">REST API</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">40% improvement in job completion time, 90% customer
+                                    satisfaction rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="cloud">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">CloudFirst Migration</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Professional
+                                Services</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">Ageing on-premise infrastructure with high maintenance costs
+                                    and limited scalability</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">Complete migration to AWS with modernised architecture,
+                                    automated backups, and disaster recovery</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">AWS EC2</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">RDS</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">S3</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">CloudWatch</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">50% reduction in IT infrastructure costs, 99.95% uptime
+                                    achieved</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="web">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">Community Connect</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Non-profit</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">Limited digital presence preventing community members from
+                                    accessing services</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">Accessible website with multi-language support, event
+                                    management, and donation integration</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">WordPress</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">WCAG 2.1 AA</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">PayPal API</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">300% increase in service inquiries, $50k in online donations
+                                    in first year</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card bg-white rounded-lg shadow-md p-8 hover:shadow-xl transition-shadow"
+                        data-category="custom-software">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-2xl font-bold">RetailHub Inventory System</h3>
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Small
+                                Business</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Problem</h4>
+                                <p class="text-gray-600">No integration between POS, inventory, and accounting systems
+                                    causing stock discrepancies</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Solution</h4>
+                                <p class="text-gray-600">Integrated system connecting POS, inventory management, and
+                                    accounting software via custom APIs</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Technologies Used</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Python</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">Flask</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">MySQL</span>
+                                    <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded">REST APIs</span>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                                <h4 class="font-semibold text-green-900 mb-1">Outcome</h4>
+                                <p class="text-green-800">95% inventory accuracy, 8 hours per week saved on
+                                    reconciliation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="no-projects-msg" class="text-center py-12 hidden">
+                    <p class="text-gray-500 text-lg">No projects found in this category.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-purple-600 text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Ready to Start Your Project?
+                </h2>
+                <p class="text-xl mb-8 text-purple-100">
+                    Let's discuss how Infogentechnix can help solve your business challenges with technology.
+                </p>
+                <a href="contact-us.html"
+                    class="inline-block bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors">
+                    Get in Touch
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Page Specific Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            const noProjectsMsg = document.getElementById('no-projects-msg');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active state
+                    filterBtns.forEach(b => b.classList.remove('active', 'bg-purple-600', 'text-white'));
+                    filterBtns.forEach(b => b.classList.add('bg-white', 'text-gray-700', 'hover:bg-gray-100'));
+
+                    btn.classList.add('active', 'bg-purple-600', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-700', 'hover:bg-gray-100');
+
+                    const filterValue = btn.getAttribute('data-filter');
+                    let visibleCount = 0;
+
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.classList.remove('hidden');
+                            visibleCount++;
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+
+                    if (visibleCount === 0) {
+                        noProjectsMsg.classList.remove('hidden');
+                    } else {
+                        noProjectsMsg.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
