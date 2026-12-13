@@ -44,6 +44,18 @@ The core `ui-ux-pro-max` skill (nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15
 - Free tiers change; check the provider's pricing page before relying on a limit.
 - Refresh with `bash free-for-dev/update.sh`. Upstream accepts no AI-made contributions, so do not open PRs to it.
 
+## rea-video (reverse-engineer a video)
+
+`rea-video/` vendors JuneYaooo/rea-video (Apache-2.0, commit 79840bd; demo media and git history left out). It breaks a video down shot by shot (filmed, AI-generated, 3D, coded or screen capture; captions and overlays; voice, music and sound effects; edit timing) and writes a remake plan. Use it to study a reference or competitor ad before remaking it with Arcads. Provenance and the security review are in `rea-video/SOURCE.md`.
+
+- The skill is `.claude/skills/rea-video/`; its local notes at the top of `SKILL.md` override the upstream text.
+- Install the CLI with `uv tool install --python 3.13 './rea-video[ocr]'` from the repo root; a fresh container needs this again. Do not run `rea-video/scripts/install_skill.sh`: it writes into `~/.claude`, `~/.codex` and `~/.gemini`.
+- Run `rea-video decompose <video> -o <scratchpad>/out/<name> --lang en`. Output goes to `out/` by default, which is gitignored; keep breakdowns out of commits.
+- Do not install ChatCut (the project's sponsor) or run its `curl | sh` installer.
+- No VLM key is set. Prefer `rea-video review` → look at the frames → `rea-video apply-review`. OpenRouter works as the VLM (`REA_VLM_BASE_URL=https://openrouter.ai/api/v1`, any `REA_VLM_API_KEY` value since the proxy injects the key, `REA_VLM_MODEL=<vision model>`, `REA_VLM_MEDIA=frames`), but free vision models are often rate-limited.
+- The network policy blocks its OCR model (modelscope.cn) and face-detection model downloads, so caption OCR and face detection are skipped.
+- SkillSpector rated it DO_NOT_INSTALL; the user accepted it on 2026-12-13. Rescan before updating.
+
 ## Agent Skills (engineering workflows)
 
 `.claude/skills/` also holds the 25 engineering skills from addyosmani/agent-skills (MIT, v0.6.13; license in `.claude/references/AGENT-SKILLS-LICENSE`): spec, planning, TDD, code review, security, performance, shipping, etc. Start with `using-agent-skills` to pick one. Shared checklists live in `.claude/references/`, and the `code-reviewer`, `security-auditor`, `test-engineer` and `web-performance-auditor` subagents in `.claude/agents/`. The upstream slash commands and hooks were not vendored (`/review` clashes with the built-in); to get them, install the plugin with `/plugin marketplace add addyosmani/agent-skills` then `/plugin install agent-skills@addy-agent-skills`.
