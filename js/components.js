@@ -21,7 +21,7 @@ const SOCIAL_ICONS = {
 
 function socialLinksHTML() {
   const items = Object.entries(SOCIAL_LINKS)
-    .filter(([key, url]) => SOCIAL_ICONS[key] && /^https:\/\//.test(url || ''))
+    .filter(([key, url]) => SOCIAL_ICONS[key] && /^https:\/\/[^\s"'<>`]+$/.test(url || ''))
     .map(([key, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Infogentechnix on ${SOCIAL_ICONS[key].label} (opens in a new tab)" class="w-10 h-10 rounded-lg border border-purple-800 flex items-center justify-center hover:text-white hover:border-purple-500 transition-colors"><svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true">${SOCIAL_ICONS[key].path}</svg></a></li>`);
   return items.length ? `<ul class="flex flex-wrap gap-3 mt-4" aria-label="Infogentechnix on social media">${items.join('')}</ul>` : '';
 }
