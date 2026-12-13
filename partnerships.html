@@ -1,231 +1,892 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Partnerships - Infogentechnix</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Partners &amp; Business Hardware | Infogentechnix</title>
+<meta name="description" content="Business laptops, servers, Microsoft 365, Google Workspace and cloud services from Dell, HP, Lenovo, Google and Microsoft, supplied and set up by Infogentechnix in Sydney. Request a corporate quote.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07040f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://infogentechnix.com/partnerships.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Infogentechnix">
+<meta property="og:url" content="https://infogentechnix.com/partnerships.html">
+<meta property="og:title" content="Technology partners &amp; business hardware | Infogentechnix">
+<meta property="og:description" content="Dell, HP, Lenovo, Google and Microsoft products for business, supplied, configured and supported by Infogentechnix.">
+<meta property="og:image" content="https://infogentechnix.com/assets/og-image.png">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Shared base, copied from index.html so this page matches the homepage ===== */
+:root{
+  --bg:#07040f;--bg-2:#0d0820;--surface:rgba(255,255,255,.04);--surface-2:rgba(255,255,255,.07);
+  --border:rgba(255,255,255,.10);--border-hi:rgba(192,132,252,.45);
+  --text:#f5f3ff;--muted:#b8b0d6;--dim:#9d95c2;
+  --violet-900:#581c87;--violet-700:#7e22ce;--violet-500:#a855f7;--violet-300:#d8b4fe;
+  --cyan:#22d3ee;--magenta:#e879f9;--ok:#4ade80;
+  --radius:20px;--radius-sm:12px;
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.container{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--violet-500);color:#000;padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ---------- Background: aurora + grid ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s var(--ease) infinite alternate}
+.aurora .a1{width:60vw;height:60vw;left:-15vw;top:-25vw;background:radial-gradient(circle,var(--violet-700),transparent 65%)}
+.aurora .a2{width:45vw;height:45vw;right:-10vw;top:-5vw;background:radial-gradient(circle,#0e7490,transparent 65%);animation-duration:28s;opacity:.45}
+.aurora .a3{width:50vw;height:50vw;left:25vw;top:30vh;background:radial-gradient(circle,#a21caf,transparent 65%);animation-duration:34s;opacity:.30}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}100%{transform:translate(-4vw,8vh) scale(.95)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,4,15,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
+.logo-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet-500),var(--cyan));box-shadow:0 0 24px rgba(168,85,247,.55)}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);font-size:.94rem;font-weight:500;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:12px;cursor:pointer}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:.98rem;cursor:pointer;border:0;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--violet-700),#9333ea 55%,#c026d3);box-shadow:0 8px 30px -8px rgba(168,85,247,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(168,85,247,.85),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{color:var(--text);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:var(--surface-2);border-color:var(--border-hi)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:.9rem}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--violet-300);font-size:.85rem;font-weight:500}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--violet-300) 40%,var(--cyan) 75%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+/* ---------- Sections ---------- */
+section{position:relative}
+.section{padding:112px 0}
+.section-head{max-width:680px;margin-bottom:56px}
+.section-head.center{margin-inline:auto;text-align:center}
+.kicker{display:inline-block;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.section h2,.cta h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700}
+.section-head p{margin-top:18px;color:var(--muted);font-size:1.08rem}
+
+/* ---------- Process ---------- */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.process::before{content:"";position:absolute;left:12.5%;right:12.5%;top:28px;height:2px;background:var(--border)}
+.process .beam{position:absolute;left:12.5%;top:28px;height:2px;width:75%;background:linear-gradient(90deg,var(--violet-500),var(--cyan));box-shadow:0 0 14px var(--violet-500);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease)}
+.process.in .beam{transform:scaleX(1)}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .dot{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--border-hi);color:var(--violet-300);box-shadow:0 0 0 6px var(--bg)}
+.step .dot svg{width:22px;height:22px}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+.step small{display:block;font-family:var(--font-mono);color:var(--dim);font-size:.72rem;letter-spacing:.12em;margin-bottom:6px}
+
+/* ---------- Industries / Why ---------- */
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:block;padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);transition:border-color .3s,transform .3s var(--ease)}
+.card:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--cyan);margin-bottom:18px}
+.card .ic svg{width:21px;height:21px}
+.card h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.card .num{font-family:var(--font-mono);color:var(--violet-300);font-size:.78rem;letter-spacing:.12em;margin-bottom:14px;display:block}
+
+/* ---------- Marquee ---------- */
+.marquee{overflow:hidden;padding:28px 0;border-block:1px solid var(--border);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 32s linear infinite}
+.marquee-track span{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#a69ecb;white-space:nowrap}
+.marquee-track span::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--violet-500),var(--cyan));transform:rotate(45deg)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;padding:80px 56px;border-radius:28px;text-align:center;overflow:hidden;border:1px solid var(--border-hi);background:radial-gradient(ellipse at 50% 120%,rgba(168,85,247,.45),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(34,211,238,.18),transparent 50%),var(--bg-2)}
+.cta p{color:var(--muted);font-size:1.1rem;max-width:560px;margin:18px auto 34px}
+.cta .rings{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.cta .rings i{position:absolute;left:50%;top:100%;border:1px solid rgba(192,132,252,.25);border-radius:50%;transform:translate(-50%,-50%);animation:ring 6s var(--ease) infinite}
+.cta .rings i:nth-child(1){width:400px;height:400px}
+.cta .rings i:nth-child(2){width:700px;height:700px;animation-delay:1.5s}
+.cta .rings i:nth-child(3){width:1000px;height:1000px;animation-delay:3s}
+@keyframes ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+.cta-inner{position:relative}
+
+/* ---------- Footer ---------- */
+footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;background:rgba(0,0,0,.25)}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.foot-grid p{color:var(--muted);font-size:.93rem;margin-top:16px;max-width:320px}
+.foot-grid h2{font-family:var(--font-display);font-size:.95rem;margin:0 0 16px;font-weight:600;letter-spacing:0}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.foot-grid ul a{color:var(--muted);font-size:.92rem;transition:color .2s}
+.foot-grid ul a:hover{color:var(--text)}
+.addr{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:.9rem;margin-top:18px}
+.addr svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--violet-300)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--border);color:var(--dim);font-size:.85rem}
+
+
+/* ---------- Social + contact ---------- */
+.logo-img{height:34px;width:auto}
+.contact-list{display:grid;gap:8px;margin-top:14px}
+.contact-list a{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+.contact-list a:hover{color:var(--text)}
+.contact-list svg{width:16px;height:16px;flex:none;color:var(--violet-300)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;list-style:none;padding:0}
+.foot-grid .social{display:flex;grid-template-columns:none;margin-top:20px}
+.foot-grid .social[hidden]{display:none}
+.nav-links .mobile-only{display:none}
+@media (max-width:860px){.nav.open .nav-links .mobile-only{display:block}}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.social a:hover{color:var(--text);border-color:var(--border-hi);background:var(--surface-2)}
+.social svg{width:20px;height:20px}
+.motion-toggle{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px}
+.motion-toggle:hover{color:var(--text)}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+
+.ack{display:flex;gap:16px;align-items:flex-start;margin-top:48px;padding:20px 22px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.ack-flags{display:flex;gap:8px;flex:none}
+.ack-flag{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.ack p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+@media (max-width:600px){.ack{flex-direction:column}}
+/* ---------- Reveal (only hides content when JS is running) ---------- */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}
+
+/* ===== Page: partners ===== */
+.nav-links a[aria-current="page"]{color:var(--text);background:var(--surface-2)}
+.p-hero{padding:72px 0 56px;text-align:center}
+.p-hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:700;margin:22px auto 20px;max-width:900px}
+.p-hero .sub{font-size:1.12rem;color:var(--muted);max-width:640px;margin:0 auto}
+.p-hero .hero-actions{justify-content:center;display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+/* brand ribbon (text wordmarks only, no logos) */
+.ribbon{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
+.ribbon button{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 1rem var(--font-display);cursor:pointer;transition:border-color .2s,transform .2s var(--ease),background .2s;min-height:44px}
+.ribbon button:hover,.ribbon button[aria-pressed="true"]{border-color:var(--border-hi);background:var(--surface-2);transform:translateY(-2px)}
+.mono{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--font-display);color:#fff;background:var(--c,#a855f7);box-shadow:0 0 18px -2px var(--c,#a855f7)}
+
+/* partner cards */
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.partner{position:relative;padding:26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .3s var(--ease)}
+.partner:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+.partner .top{display:flex;align-items:center;gap:12px}
+.partner .mono{width:44px;height:44px;font-size:1rem}
+.partner h3{font-size:1.25rem}
+.partner p{color:var(--muted);font-size:.93rem}
+.partner .link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:var(--violet-300);font-weight:600;font-size:.92rem;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;min-height:32px}
+.partner .link svg{width:16px;height:16px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:500 .9rem var(--font-body);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--violet-700),#9333ea)}
+.search{margin-left:auto;position:relative}
+.search input{min-height:40px;width:240px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,.3);color:var(--text);font:inherit;font-size:.92rem}
+.result-note{color:var(--dim);font-size:.85rem;margin:-12px 0 20px}
+
+/* UGC-style product feed with 3D tilt */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.p-card{position:relative;border-radius:22px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s;perspective:900px}
+.p-card:hover{border-color:var(--border-hi);box-shadow:0 24px 60px -24px rgba(168,85,247,.55)}
+.p-card.selected{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 24px 60px -24px rgba(34,211,238,.45)}
+.p-head{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.p-head .mono{width:34px;height:34px}
+.p-head strong{display:block;font-size:.92rem}
+.p-head small{display:block;color:var(--dim);font-size:.78rem}
+.pill{margin-left:auto;font-family:var(--font-mono);font-size:.68rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--dim);white-space:nowrap}
+.pill.hot{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.pill.ex{color:var(--magenta);border-color:rgba(232,121,249,.4)}
+.p-stage{position:relative;height:210px;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .5s var(--ease);background:radial-gradient(ellipse at 50% 80%,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));border-block:1px solid var(--border)}
+.p-stage::after{content:"";position:absolute;left:18%;right:18%;bottom:22px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);transform:translateZ(-1px)}
+.dev{position:relative;transform-style:preserve-3d;transform:translateZ(40px) rotateX(var(--rx,8deg)) rotateY(var(--ry,-18deg));transition:transform .35s var(--ease);animation:float 6s var(--ease) infinite alternate}
+.p-card:hover .dev{animation-play-state:paused}
+@keyframes float{to{translate:0 -8px}}
+/* laptop */
+.d-laptop{width:190px;height:120px}
+.d-laptop .scr{position:absolute;inset:0 0 auto 0;height:118px;border-radius:9px 9px 3px 3px;background:#120c24;border:5px solid #2a2340;transform-origin:bottom;transform:rotateX(-10deg);overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.d-laptop .scr::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#000) 0%,#1a1033 55%,#06121f 100%)}
+.d-laptop .scr::after{content:attr(data-m);position:absolute;inset:0;display:grid;place-items:center;font:700 1.6rem var(--font-display);color:rgba(255,255,255,.9);text-shadow:0 0 18px var(--c)}
+.d-laptop .kb{position:absolute;left:-14px;right:-14px;top:114px;height:70px;border-radius:4px 4px 12px 12px;background:linear-gradient(180deg,#3a3352,#221c36);transform-origin:top;transform:rotateX(78deg);box-shadow:0 2px 0 #14101f}
+.d-laptop .kb::before{content:"";position:absolute;inset:10px 16px 24px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 9px,transparent 9px 12px),repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 7px,transparent 7px 10px)}
+.d-work .scr::before{background:linear-gradient(135deg,#0b1d2b,#120c24),#000}
+.d-work .scr i{position:absolute;inset:14px;border:1px solid rgba(34,211,238,.6);border-radius:4px;transform:perspective(200px) rotateX(35deg) rotateZ(25deg);box-shadow:0 0 14px rgba(34,211,238,.4);z-index:1}
+/* server */
+.d-server{width:170px;height:130px;transform:translateZ(40px) rotateX(calc(var(--rx,8deg) + 50deg)) rotateZ(calc(var(--ry,-18deg) - 20deg))}
+.d-server i{position:absolute;left:0;right:0;height:30px;border-radius:6px;background:linear-gradient(90deg,#2c2546,#1b1530);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 0 -2px #120d22}
+.d-server i::before{content:"";position:absolute;left:12px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok),14px 0 0 var(--cyan),28px 0 0 var(--c)}
+.d-server i::after{content:"";position:absolute;right:12px;top:8px;width:70px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 3px,transparent 3px 6px)}
+.d-server i:nth-child(1){top:0;transform:translateZ(60px)}
+.d-server i:nth-child(2){top:0;transform:translateZ(30px)}
+.d-server i:nth-child(3){top:0;transform:translateZ(0)}
+/* saas / cloud panes */
+.d-saas{width:180px;height:130px}
+.d-saas i{position:absolute;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));backdrop-filter:blur(6px);box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+.d-saas i:nth-child(1){inset:0 30px 20px 0;transform:translateZ(0)}
+.d-saas i:nth-child(2){inset:22px 10px 6px 28px;transform:translateZ(36px);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(255,255,255,.04))}
+.d-saas i:nth-child(3){width:58px;height:58px;right:-8px;top:-12px;border-radius:50%;transform:translateZ(70px);display:grid;place-items:center;font:700 1.2rem var(--font-display);color:#fff;background:var(--c);box-shadow:0 0 30px var(--c)}
+.d-saas i:nth-child(2)::before{content:"";position:absolute;inset:16px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) 0 0/60% 6px no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 18px/85% 5px no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 32px/70% 5px no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 46px/50% 5px no-repeat}
+.p-body{padding:16px 18px 6px;flex:1}
+.p-body h3{font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.p-body p{color:var(--muted);font-size:.9rem}
+.p-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px}
+.p-actions .btn{min-height:40px;padding:0 14px;font-size:.86rem}
+.p-actions .btn svg{width:16px;height:16px}
+.add[aria-pressed="true"]{background:linear-gradient(135deg,#0e7490,#0891b2);box-shadow:none}
+.src-note{display:block;padding:0 18px 14px;color:var(--dim);font-size:.72rem;font-family:var(--font-mono)}
+
+/* enquiry tray */
+.tray{position:fixed;left:50%;bottom:18px;z-index:40;transform:translate(-50%,140%);transition:transform .4s var(--ease);display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:rgba(13,8,32,.92);border:1px solid var(--border-hi);backdrop-filter:blur(14px);box-shadow:0 20px 50px -10px rgba(0,0,0,.7)}
+.tray.show{transform:translate(-50%,0)}
+.tray span{font-size:.92rem;color:var(--muted)}
+.tray b{color:var(--text)}
+
+/* steps reuse .process from homepage */
+.process.in .beam{transform:scaleX(1)}
+
+/* enquiry form */
+.enq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.enq-side{position:sticky;top:96px}
+.enq-side ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.enq-side li{display:flex;gap:12px;color:var(--muted);font-size:.95rem}
+.enq-side li svg{flex:none;width:20px;height:20px;color:var(--cyan);margin-top:3px}
+.form{padding:32px;border-radius:var(--radius);background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border)}
+fieldset{border:0;padding:0;margin:0 0 28px}
+legend{font:600 1.05rem var(--font-display);margin-bottom:14px;padding:0}
+legend small{font:400 .82rem var(--font-body);color:var(--dim);margin-left:6px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.86rem;color:var(--muted);font-weight:500}
+.field label .req{color:var(--magenta)}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.35);color:var(--text);font:inherit;font-size:.95rem}
+.field textarea{min-height:110px;resize:vertical}
+.field select option{background:#140d29}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.field input:user-invalid,.field select:user-invalid{border-color:#f87171}
+.toggles{display:flex;flex-wrap:wrap;gap:10px}
+.toggle{position:relative}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:.93rem}
+.toggle input:checked + span{color:#fff;border-color:rgba(168,85,247,.7);background:rgba(168,85,247,.2)}
+.toggle input:focus-visible + span{outline:2px solid var(--cyan);outline-offset:2px}
+.picker{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:14px;background:rgba(0,0,0,.25)}
+.picker h4{position:sticky;top:0;margin:0;padding:10px 14px;font:600 .8rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--violet-300);background:#120b26;border-bottom:1px solid var(--border)}
+.pick{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.pick:last-child{border-bottom:0}
+.pick label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.92rem}
+.pick input[type=checkbox]{width:18px;height:18px;accent-color:var(--violet-500)}
+.pick input[type=number]{width:84px;min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.35);color:var(--text);font:inherit}
+.pick input[type=number]:disabled{opacity:.35}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.88rem}
+.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--violet-500)}
+.consent a{color:var(--violet-300);text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.93rem;border:1px solid var(--border)}
+.status[data-kind="ok"]{border-color:rgba(74,222,128,.45);color:#bbf7d0;background:rgba(74,222,128,.08)}
+.status[data-kind="error"]{border-color:rgba(248,113,113,.5);color:#fecaca;background:rgba(248,113,113,.08)}
+.legal{margin-top:40px;color:var(--dim);font-size:.82rem;max-width:900px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:var(--radius)}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .partners,.feed{grid-template-columns:repeat(2,1fr)}
+  .enq{grid-template-columns:1fr}
+  .enq-side{position:static}
+  .cards-3{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .nav.open{background:rgba(7,4,15,.95)}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:72px;left:16px;right:16px;padding:12px;border-radius:16px;background:rgba(13,8,32,.98);border:1px solid var(--border)}
+  .nav.open .nav-links a{padding:12px 14px}
+  .process{grid-template-columns:1fr 1fr;row-gap:40px}
+  .process::before,.process .beam{display:none}
+  .search{margin-left:0;width:100%}
+  .search input{width:100%}
+}
+@media (max-width:600px){
+  .container{width:min(1200px,100% - 32px)}
+  .section{padding:72px 0}
+  .partners,.feed,.cards-3,.process,.grid-2{grid-template-columns:1fr}
+  .nav-cta .btn-primary{display:none}
+  .form{padding:22px}
+  .cta{padding:56px 24px}
+  .foot-grid{grid-template-columns:1fr}
+  .tray{left:16px;right:16px;transform:translateY(140%);justify-content:space-between}
+  .tray.show{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .process .beam{transform:scaleX(1)}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-bg" aria-hidden="true"></div>
 
-<body class="bg-gray-50 flex flex-col min-h-screen">
+<!-- SVG icon sprite (Lucide-style stroke icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H8a6 6 0 1 1 5.7-7.9A4.5 4.5 0 1 1 17.5 19Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a2 2 0 0 1-1.7-3l1.5-2.6M11 19h8.2a2 2 0 0 0 1.7-3l-1.3-2.2M14 16l-3 3 3 3M8.3 9.5 5.6 4.8 3 9.5M9.3 6.6l1-1.7a2 2 0 0 1 3.4 0l3.6 6.1M17 14.5l-.5-3.9-3.9.6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M5 13v7h14v-7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L7 4.2H5Z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5Z"/></symbol>
+    <symbol id="i-phone-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  </defs>
+</svg>
 
-    <header id="header-placeholder"></header>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Infogentechnix home">
+      <img class="logo-img" src="assets/logo-mark.png" alt="" width="73" height="34">
+      Infogentechnix
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about-us.html">About</a></li>
+        <li><a href="partnerships.html" aria-current="page">Partners</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li class="mobile-only"><a href="contact-us.html" data-cta="contact-mobile-menu">Contact us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact-us.html" class="btn btn-ghost btn-sm">Contact</a>
+      <a href="#enquiry" data-cta="quote-nav" class="btn btn-primary btn-sm">Request a quote</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
 
-    <main class="flex-grow">
-        <!-- Hero Section -->
-        <section class="bg-gradient-to-r from-purple-600 to-purple-800 text-white py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h1 class="text-4xl md:text-5xl font-bold mb-6">Our Partnerships</h1>
-                <p class="text-xl text-purple-100 max-w-3xl">
-                    Infogentechnix collaborates with leading hardware, software, and cloud vendors to provide clients
-                    with reliable, well-supported solutions.
-                </p>
-            </div>
-        </section>
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="p-hero">
+    <div class="container">
+      <span class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Hardware, software &amp; cloud for business</span>
+      <h1 class="reveal d1">Technology from the brands <span class="grad">you already trust</span></h1>
+      <p class="sub reveal d2">We source, configure and support business technology from leading vendors through authorised distribution channels, and stay vendor-agnostic so you get what fits, not what we are pushed to sell.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#products" class="btn btn-primary">Browse products <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#enquiry" class="btn btn-ghost" data-cta="quote-hero">Request a corporate quote</a>
+      </div>
+      <div class="ribbon reveal d4" id="ribbon" aria-label="Filter products by brand"></div>
+    </div>
+  </section>
 
-        <!-- Partnership Philosophy -->
-        <section class="py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-4xl mx-auto text-center">
-                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i data-lucide="handshake" class="w-8 h-8 text-purple-600"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold mb-6">Partnership Philosophy</h2>
-                    <p class="text-lg text-gray-600">
-                        Our partnerships enable us to deliver enterprise-grade technology at competitive prices while
-                        ensuring our clients receive expert support, warranty coverage, and long-term reliability. We
-                        remain vendor-agnostic, always recommending solutions that best fit your specific requirements
-                        rather than pushing particular products.
-                    </p>
-                </div>
-            </div>
-        </section>
+  <!-- ================= PARTNERS ================= -->
+  <section class="section" style="padding-top:40px" aria-labelledby="partners-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// Brands we supply</span>
+        <h2 id="partners-h">One partner for your whole IT stack</h2>
+        <p>Laptops and servers, productivity suites and cloud platforms, plus the setup and support that make them work together.</p>
+      </div>
+      <div class="partners" id="partner-grid"></div>
+    </div>
+  </section>
 
-        <!-- Hardware & Device Partners -->
-        <section class="py-16 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i data-lucide="server" class="w-8 h-8 text-purple-600"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold mb-4">Hardware & Device Partners</h2>
-                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                        We work with major OEM brands to supply reliable computing hardware, servers, networking
-                        equipment, and peripherals for businesses of all sizes.
-                    </p>
-                </div>
+  <!-- ================= PRODUCTS ================= -->
+  <section class="section" id="products" style="padding-top:0" aria-labelledby="products-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// Featured products</span>
+        <h2 id="products-h">Pick what you need, we will quote it</h2>
+        <p>Add products to your enquiry, then tell us quantities below. Prices depend on configuration and volume, so every quote is tailored.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter products">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="hardware" aria-pressed="false">Hardware</button>
+        <button class="chip" type="button" data-cat="software" aria-pressed="false">Software</button>
+        <button class="chip" type="button" data-cat="services" aria-pressed="false">Services &amp; cloud</button>
+        <div class="search"><label for="q" class="hp">Search products</label><input id="q" type="search" placeholder="Search products…" autocomplete="off"></div>
+      </div>
+      <p class="result-note" id="result-note" aria-live="polite"></p>
+      <div class="feed" id="feed">
+        <noscript><p class="empty">Turn on JavaScript to browse products, or <a href="contact-us.html">contact us</a> for a quote.</p></noscript>
+      </div>
+    </div>
+  </section>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
-                        <div class="text-3xl font-bold text-gray-800 mb-2">HP</div>
-                        <p class="text-gray-600">Laptops, desktops, servers, and printers</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
-                        <div class="text-3xl font-bold text-gray-800 mb-2">DELL</div>
-                        <p class="text-gray-600">Business workstations and enterprise infrastructure</p>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
-                        <div class="text-3xl font-bold text-gray-800 mb-2">LENOVO</div>
-                        <p class="text-gray-600">ThinkPad series and data center solutions</p>
-                    </div>
-                </div>
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" style="padding-top:0" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">// How ordering works</span>
+        <h2 id="how-h">From enquiry to ready-to-use devices</h2>
+      </div>
+      <div class="process" id="process">
+        <div class="beam" aria-hidden="true"></div>
+        <div class="step reveal"><div class="dot"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><small>STEP 01</small><h3>Share requirements</h3><p>Pick products below or describe your environment.</p></div>
+        <div class="step reveal d1"><div class="dot"><svg aria-hidden="true"><use href="#i-sliders"/></svg></div><small>STEP 02</small><h3>Receive a quote</h3><p>A tailored product list and pricing for your volume.</p></div>
+        <div class="step reveal d2"><div class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></div><small>STEP 03</small><h3>Approve the order</h3><p>Review and confirm, with warranty options explained.</p></div>
+        <div class="step reveal d3"><div class="dot"><svg aria-hidden="true"><use href="#i-rocket"/></svg></div><small>STEP 04</small><h3>Delivery &amp; setup</h3><p>Optional imaging, configuration and installation.</p></div>
+      </div>
+    </div>
+  </section>
 
-                <div class="mt-8 text-center">
-                    <p class="text-gray-600">
-                        Access to authorised distribution channels ensures genuine products, warranty support, and
-                        competitive pricing.
-                    </p>
-                </div>
-            </div>
-        </section>
+  <!-- ================= COMMUNITY ================= -->
+  <section class="section" style="padding-top:0" aria-labelledby="community-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">// Community &amp; digital donation partners</span>
+        <h2 id="community-h">Technology that keeps giving</h2>
+        <p>We work with schools, charities and community groups to refurbish and donate technology, helping bridge the digital divide.</p>
+      </div>
+      <div class="cards-3">
+        <div class="card reveal"><span class="ic" aria-hidden="true"><svg><use href="#i-cap"/></svg></span><h3>Schools &amp; education</h3><p>Refurbished devices to support digital learning.</p></div>
+        <div class="card reveal d1"><span class="ic" aria-hidden="true"><svg><use href="#i-map"/></svg></span><h3>Community centres</h3><p>Technology access for local community programs.</p></div>
+        <div class="card reveal d2"><span class="ic" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><h3>Non-profit organisations</h3><p>Donated technology so charities can operate more effectively.</p></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn btn-ghost btn-sm" href="hardware-recycling-digital-donation.html">About hardware recycling &amp; donation <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
 
-        <!-- Software & Cloud Partners -->
-        <section class="py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i data-lucide="cloud" class="w-8 h-8 text-purple-600"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold mb-4">Software & Cloud Partners</h2>
-                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                        Strategic partnerships with leading cloud providers and software vendors to deliver scalable,
-                        secure, and cost-effective solutions.
-                    </p>
-                </div>
+  <!-- ================= ENQUIRY FORM ================= -->
+  <section class="section" id="enquiry" style="padding-top:0" aria-labelledby="enq-h">
+    <div class="container enq">
+      <div class="enq-side reveal">
+        <span class="kicker">// Corporate enquiry</span>
+        <h2 id="enq-h">Request a quote</h2>
+        <p style="color:var(--muted);margin-top:16px">Tell us what you need and how many. We reply within one business day with options and pricing.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Genuine products with manufacturer warranty</span></li>
+          <li><svg aria-hidden="true"><use href="#i-layers"/></svg><span>Mix hardware, licences and services in one quote</span></li>
+          <li><svg aria-hidden="true"><use href="#i-life"/></svg><span>Setup, rollout and ongoing support available</span></li>
+        </ul>
+        <div class="contact-list" style="margin-top:26px">
+          <a href="tel:+61410824546" data-cta="phone-partners"><svg aria-hidden="true"><use href="#i-phone-call"/></svg>+61 410 824 546</a>
+          <a href="mailto:info@infogentechnix.com" data-cta="email-partners"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@infogentechnix.com</a>
+        </div>
+      </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <div class="bg-gray-50 p-8 rounded-lg">
-                        <h3 class="text-xl font-semibold mb-4">Cloud Platforms</h3>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Amazon Web Services (AWS)</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Migration, architecture design, and managed services</p>
+      <form class="form reveal d1" id="enquiry-form" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="enquiry_source" value="Partners page">
+        <input type="hidden" name="selected_products" id="selected-products">
 
-                            <div class="flex items-center gap-3 mt-4">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Microsoft Azure</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Hybrid cloud and Microsoft 365 integration</p>
+        <fieldset>
+          <legend>What do you need? <span class="req" style="color:var(--magenta)">*</span></legend>
+          <div class="toggles" id="type-toggles">
+            <label class="toggle"><input type="checkbox" name="enquiry_type" value="Hardware"><span>Hardware</span></label>
+            <label class="toggle"><input type="checkbox" name="enquiry_type" value="Software &amp; licences"><span>Software &amp; licences</span></label>
+            <label class="toggle"><input type="checkbox" name="enquiry_type" value="Services &amp; cloud"><span>Services &amp; cloud</span></label>
+          </div>
+        </fieldset>
 
-                            <div class="flex items-center gap-3 mt-4">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Google Cloud Platform</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Data analytics and application modernisation</p>
-                        </div>
-                    </div>
+        <fieldset>
+          <legend>Products <small>tick and set a quantity</small></legend>
+          <div class="picker" id="picker"><p style="padding:14px;color:var(--dim)">Loading products…</p></div>
+          <div class="grid-2" style="margin-top:14px">
+            <div class="field full"><label for="other_products">Other products or models</label><textarea id="other_products" name="other_products" rows="3" placeholder="e.g. 20 x 27-inch monitors, network switches, endpoint security for 50 users"></textarea></div>
+            <div class="field"><label for="timeframe">When do you need it?</label>
+              <select id="timeframe" name="timeframe"><option value="">Select…</option><option>As soon as possible</option><option>Within a month</option><option>1 to 3 months</option><option>3+ months / planning</option></select></div>
+            <div class="field"><label for="budget">Budget range (optional)</label>
+              <select id="budget" name="budget"><option value="">Prefer not to say</option><option>Under $5,000</option><option>$5,000 to $25,000</option><option>$25,000 to $100,000</option><option>Over $100,000</option></select></div>
+          </div>
+        </fieldset>
 
-                    <div class="bg-gray-50 p-8 rounded-lg">
-                        <h3 class="text-xl font-semibold mb-4">Productivity & Collaboration</h3>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Google Workspace</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Email, collaboration, and productivity tools</p>
+        <fieldset>
+          <legend>Your company</legend>
+          <div class="grid-2">
+            <div class="field"><label for="company">Company name <span class="req">*</span></label><input id="company" name="company" required autocomplete="organization" maxlength="120"></div>
+            <div class="field"><label for="abn">ABN (optional)</label><input id="abn" name="abn" inputmode="numeric" pattern="[0-9 ]{11,14}" maxlength="14" placeholder="11 digits"></div>
+            <div class="field"><label for="industry">Industry</label>
+              <select id="industry" name="industry"><option value="">Select…</option><option>Retail &amp; e-commerce</option><option>Healthcare</option><option>Education &amp; training</option><option>Non-profit &amp; community</option><option>Professional services</option><option>Construction &amp; trades</option><option>Logistics &amp; transport</option><option>Government</option><option>Other</option></select></div>
+            <div class="field"><label for="company_size">Company size</label>
+              <select id="company_size" name="company_size"><option value="">Select…</option><option>1 to 10 staff</option><option>11 to 50 staff</option><option>51 to 200 staff</option><option>201 to 1,000 staff</option><option>1,000+ staff</option></select></div>
+            <div class="field full"><label for="delivery">Delivery location</label><input id="delivery" name="delivery_location" autocomplete="address-level2" placeholder="Suburb and state, e.g. Parramatta NSW" maxlength="120"></div>
+          </div>
+        </fieldset>
 
-                            <div class="flex items-center gap-3 mt-4">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Microsoft 365</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Office suite and enterprise applications</p>
+        <fieldset>
+          <legend>Contact details</legend>
+          <div class="grid-2">
+            <div class="field"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" required autocomplete="name" maxlength="100"></div>
+            <div class="field"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title" maxlength="100"></div>
+            <div class="field"><label for="email">Work email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+            <div class="field full"><label for="message">Anything else we should know?</label><textarea id="message" name="message" rows="4" maxlength="3000" placeholder="Current setup, operating system, warranty needs, installation…"></textarea></div>
+          </div>
+        </fieldset>
 
-                            <div class="flex items-center gap-3 mt-4">
-                                <div class="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                <span class="text-lg font-semibold text-gray-800">Security Solutions</span>
-                            </div>
-                            <p class="text-gray-600 ml-5">Endpoint protection, backup, and compliance tools</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <label class="consent"><input type="checkbox" name="consent" value="Yes" required><span>I agree that Infogentechnix may contact me about this enquiry. See our <a href="privacy-policy.html">privacy policy</a>. <span class="req" style="color:var(--magenta)">*</span></span></label>
+        <div style="margin-top:22px"><button type="submit" class="btn btn-primary" data-cta="quote-submit">Send enquiry <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <p class="status" data-form-status role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+    <div class="container">
+      <p class="legal">Dell, HP, Lenovo, ThinkPad, Google, Google Workspace, Microsoft and Microsoft 365 are trademarks of their respective owners. Brand names are used only to identify the products we can supply; their use does not imply endorsement by, or a formal partnership with, those companies. Product names were checked against each manufacturer's Australian website on the date shown on each card. Availability, specifications and pricing change often and are confirmed in your quote.</p>
+    </div>
+  </section>
+</main>
 
-        <!-- Community & Digital Donation Partners -->
-        <section class="py-16 bg-gray-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i data-lucide="users" class="w-8 h-8 text-purple-600"></i>
-                    </div>
-                    <h2 class="text-3xl font-bold mb-4">Community & Digital Donation Partners</h2>
-                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                        Collaboration with schools, charities, and community groups to refurbish and donate technology,
-                        helping bridge the digital divide.
-                    </p>
-                </div>
+<div class="tray" id="tray" aria-live="polite"><span><b id="tray-count">0</b> <span id="tray-word">products</span> in your enquiry</span><a href="#enquiry" class="btn btn-primary btn-sm">Review enquiry</a></div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                    <div class="bg-white p-6 rounded-lg shadow-md">
-                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i data-lucide="graduation-cap" class="w-6 h-6 text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-center">Schools & Education</h3>
-                        <p class="text-gray-600 text-center">
-                            Providing refurbished devices to support digital learning initiatives
-                        </p>
-                    </div>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo" aria-label="Infogentechnix home"><img class="logo-img" src="assets/logo-mark.png" alt="" width="73" height="34">Infogentechnix</a>
+        <p>Your trusted IT solutions partner delivering secure, scalable software, web, mobile and cloud solutions.</p>
+        <div class="addr"><svg aria-hidden="true"><use href="#i-map"/></svg>Parramatta, Sydney, NSW 2150, Australia</div>
+        <div class="contact-list">
+          <a href="tel:+61410824546" data-cta="phone"><svg aria-hidden="true"><use href="#i-phone-call"/></svg>+61 410 824 546</a>
+          <a href="mailto:info@infogentechnix.com" data-cta="email"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@infogentechnix.com</a>
+        </div>
+        <ul class="social" id="social" aria-label="Infogentechnix on social media" hidden></ul>
+      </div>
+      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="about-us.html">About us</a></li><li><a href="industries.html">Industries</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact-us.html">Contact us</a></li></ul></nav>
+      <nav aria-label="Services"><h2>Services</h2><ul><li><a href="custom-software-development.html">Custom software</a></li><li><a href="website-development.html">Website development</a></li><li><a href="mobile-app-development.html">Mobile apps</a></li><li><a href="cloud-migration-services.html">Cloud migration</a></li><li><a href="it-hardware-software-reselling.html">Hardware &amp; software</a></li><li><a href="ai-integration-services.html">AI integration</a></li></ul></nav>
+      <nav aria-label="Legal and support"><h2>Legal &amp; support</h2><ul><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms-of-use.html">Terms of use</a></li><li><a href="service-level-agreement.html">Service level agreement</a></li><li><a href="support-downloads.html">Support &amp; downloads</a></li><li><a href="resources.html">Resources</a></li></ul></nav>
+    </div>
+    <section class="ack" aria-label="Acknowledgement of Country">
+      <div class="ack-flags"><svg class="ack-flag" viewBox="0 0 30 20" width="36" height="24" role="img" aria-label="Aboriginal flag"><rect width="30" height="10" fill="#000"/><rect y="10" width="30" height="10" fill="#c8102e"/><circle cx="15" cy="10" r="5" fill="#ffcd00"/></svg><svg class="ack-flag" viewBox="0 0 30 20" width="36" height="24" role="img" aria-label="Torres Strait Islander flag"><rect width="30" height="20" fill="#0072ce"/><rect width="30" height="3.4" fill="#00a651"/><rect y="16.6" width="30" height="3.4" fill="#00a651"/><rect y="3.4" width="30" height=".6" fill="#000"/><rect y="16" width="30" height=".6" fill="#000"/><path d="M10.3 5.2Q15 7 19.7 5.2L21.4 9.3Q20.1 9.8 19.7 11Q17.5 10.1 15 10.7Q12.5 10.1 10.3 11Q9.9 9.8 8.6 9.3Z" fill="#fff"/><path d="M15.00 11.80 L15.50 13.21 L17.00 13.25 L15.81 14.16 L16.23 15.60 L15.00 14.75 L13.77 15.60 L14.19 14.16 L13.00 13.25 L14.50 13.21Z" fill="#fff"/></svg></div>
+      <p>Infogentechnix acknowledges the Traditional Custodians of the lands on which we live and work, including the Burramattagal people of the Dharug Nation in Parramatta. We pay our respects to Elders past and present, and extend that respect to all Aboriginal and Torres Strait Islander peoples.</p>
+    </section>
+    <div class="foot-bottom"><span>© <span id="yr">2026</span> Infogentechnix. All rights reserved.</span><span>Designed &amp; engineered in Sydney</span><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause animations</button></div>
+  </div>
+</footer>
 
-                    <div class="bg-white p-6 rounded-lg shadow-md">
-                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i data-lucide="users" class="w-6 h-6 text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-center">Community Centres</h3>
-                        <p class="text-gray-600 text-center">
-                            Supporting local centres with technology access for community programs
-                        </p>
-                    </div>
+<script src="js/site-settings.js"></script>
+<script src="js/forms.js"></script>
+<script>
+/* Footer: social icons, analytics, year, motion toggle (same behaviour as index.html) */
+(() => {
+  const S = window.SITE_SETTINGS || {};
+  const labels = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X (Twitter)', tiktok: 'TikTok' };
+  const list = document.getElementById('social');
+  const entries = Object.entries(S.social || {}).filter(([k, url]) => labels[k] && /^https:\/\//.test(url || ''));
+  const NS = 'http://www.w3.org/2000/svg';
+  entries.forEach(([k, url]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'Infogentechnix on ' + labels[k] + ' (opens in a new tab)');
+    a.dataset.cta = 'social-' + k;
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(NS, 'use'); use.setAttribute('href', '#i-' + k);
+    svg.appendChild(use); a.appendChild(svg); li.appendChild(a); list.appendChild(li);
+  });
+  if (entries.length) list.hidden = false;
+  if (/^G-[A-Z0-9]+$/.test(S.ga4Id || '')) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + S.ga4Id;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', S.ga4Id);
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-cta]');
+    if (el && window.gtag) gtag('event', 'cta_click', { cta: el.dataset.cta, link_url: el.href });
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const btn = document.getElementById('motion-toggle');
+  const setPaused = p => {
+    document.documentElement.classList.toggle('paused', p);
+    btn.setAttribute('aria-pressed', String(p));
+    btn.textContent = p ? 'Play animations' : 'Pause animations';
+    window.__motionPaused = p;
+    try { localStorage.setItem('motionPaused', p ? '1' : '0'); } catch (_) {}
+  };
+  let saved = null; try { saved = localStorage.getItem('motionPaused'); } catch (_) {}
+  if (saved === '1') setPaused(true);
+  btn.addEventListener('click', () => setPaused(!window.__motionPaused));
 
-                    <div class="bg-white p-6 rounded-lg shadow-md">
-                        <div class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i data-lucide="handshake" class="w-6 h-6 text-purple-600"></i>
-                        </div>
-                        <h3 class="text-xl font-semibold mb-3 text-center">Non-Profit Organisations</h3>
-                        <p class="text-gray-600 text-center">
-                            Helping charities operate more effectively with donated technology
-                        </p>
-                    </div>
-                </div>
+  // Sticky nav + mobile menu
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  const menuBtn = document.getElementById('menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menuBtn.click(); menuBtn.focus(); } });
+})();
+</script>
+<script>
+/* Partners page: renders data/partners.json */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const icon = (id) => { const NS = 'http://www.w3.org/2000/svg'; const s = document.createElementNS(NS, 'svg'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + id); s.appendChild(u); return s; };
+  const safeUrl = u => (/^https:\/\/[^\s"'<>`]+$/.test(u || '') || /^[a-z0-9-]+\.html(#[\w-]+)?$/i.test(u || '')) ? u : '';
+  const safeColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#a855f7';
+  const TYPE_LABEL = { laptop: 'Laptop', workstation: 'Mobile workstation', server: 'Server', saas: 'Software subscription', cloud: 'Cloud', service: 'Service' };
 
-                <div class="mt-12 text-center">
-                    <p class="text-lg text-gray-600 mb-4">
-                        Interested in partnering with Infogentechnix for digital donation programs?
-                    </p>
-                    <a href="contact-us.html"
-                        class="inline-block bg-purple-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
-                        Get in Touch
-                    </a>
-                </div>
-            </div>
-        </section>
+  const state = { cat: 'all', partner: null, q: '', selected: new Map() }; // id -> qty
+  let data = { partners: [], products: [] };
+  let partnerById = {};
 
-        <!-- CTA Section -->
-        <section class="py-16 bg-purple-600 text-white">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    Interested in Partnering with Us?
-                </h2>
-                <p class="text-xl mb-8 text-purple-100">
-                    Whether you're a technology vendor or a community organisation, we'd love to explore partnership
-                    opportunities.
-                </p>
-                <a href="contact-us.html"
-                    class="inline-block bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors">
-                    Contact Our Team
-                </a>
-            </div>
-        </section>
-    </main>
+  // Reveal on scroll (same as homepage)
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, #process').forEach(n => io.observe(n));
 
-    <footer id="footer-placeholder"></footer>
+  function device(p, partner) {
+    const c = safeColor(partner.color);
+    const d = el('div', 'dev');
+    if (p.type === 'server') {
+      d.className = 'dev d-server'; for (let i = 0; i < 3; i++) d.appendChild(el('i'));
+    } else if (p.type === 'saas' || p.type === 'cloud' || p.type === 'service') {
+      d.className = 'dev d-saas'; d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i', '', partner.monogram || partner.name[0]));
+    } else {
+      d.className = 'dev d-laptop' + (p.type === 'workstation' ? ' d-work' : '');
+      const scr = el('div', 'scr'); scr.dataset.m = p.type === 'workstation' ? '' : (partner.monogram || partner.name[0]);
+      if (p.type === 'workstation') scr.appendChild(el('i'));
+      d.appendChild(scr); d.appendChild(el('div', 'kb'));
+    }
+    d.style.setProperty('--c', c);
+    return d;
+  }
 
-    <script src="js/components.js"></script>
-    <script src="js/app.js"></script>
+  function card(p) {
+    const partner = partnerById[p.partner];
+    const c = safeColor(partner.color);
+    const art = el('article', 'p-card reveal'); art.style.setProperty('--c', c); art.dataset.id = p.id;
+    const head = el('div', 'p-head');
+    const mono = el('span', 'mono', partner.monogram || partner.name[0]); mono.setAttribute('aria-hidden', 'true'); mono.style.setProperty('--c', c);
+    const who = el('div'); who.appendChild(el('strong', '', partner.name)); who.appendChild(el('small', '', TYPE_LABEL[p.type] || p.category));
+    head.append(mono, who);
+    if (p.hot) head.appendChild(el('span', 'pill hot', 'Hot seller'));
+    else if (!p.verified) head.appendChild(el('span', 'pill ex', 'Example'));
+    const stage = el('div', 'p-stage'); stage.setAttribute('aria-hidden', 'true'); stage.appendChild(device(p, partner));
+    const body = el('div', 'p-body'); body.appendChild(el('h3', '', p.name)); body.appendChild(el('p', '', p.summary));
+    const actions = el('div', 'p-actions');
+    const add = el('button', 'btn btn-primary add'); add.type = 'button';
+    add.setAttribute('aria-pressed', 'false'); add.dataset.add = p.id;
+    add.append(icon('check'), document.createTextNode(' Add to enquiry'));
+    add.setAttribute('aria-label', 'Add ' + p.name + ' to enquiry');
+    actions.appendChild(add);
+    const link = safeUrl(p.affiliateUrl) || safeUrl(p.sourceUrl);
+    if (link) {
+      const a = el('a', 'btn btn-ghost'); a.href = link;
+      const ext = /^https:/.test(link);
+      if (ext) { a.target = '_blank'; a.rel = p.affiliateUrl ? 'sponsored noopener noreferrer' : 'noopener noreferrer'; }
+      a.textContent = ext ? 'Details on ' + partner.name + ' ↗' : 'Learn more';
+      if (ext) a.setAttribute('aria-label', p.name + ' on ' + partner.name + "'s website (opens in a new tab)");
+      actions.appendChild(a);
+    }
+    const vid = safeUrl(p.ugcVideo);
+    if (vid) {
+      const v = el('a', 'btn btn-ghost', '▶ Watch the short'); v.href = vid; v.target = '_blank'; v.rel = 'noopener noreferrer';
+      actions.appendChild(v);
+    }
+    art.append(head, stage, body, actions);
+    if (p.verified && p.verifiedOn && /^https:/.test(p.sourceUrl || '')) art.appendChild(el('small', 'src-note', 'Name checked on ' + partner.name + ' AU site · ' + p.verifiedOn));
+    if (!reduce) {
+      art.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        art.style.setProperty('--ry', (-18 + x * 36) + 'deg');
+        art.style.setProperty('--rx', (8 - y * 20) + 'deg');
+      });
+      art.addEventListener('pointerleave', () => { art.style.removeProperty('--ry'); art.style.removeProperty('--rx'); });
+    }
+    return art;
+  }
+
+  function renderFeed() {
+    const feed = $('feed');
+    const q = state.q.toLowerCase();
+    const list = data.products.filter(p =>
+      (state.cat === 'all' || p.category === state.cat) &&
+      (!state.partner || p.partner === state.partner) &&
+      (!q || (p.name + ' ' + p.summary + ' ' + partnerById[p.partner].name).toLowerCase().includes(q)));
+    feed.replaceChildren(...list.map(card));
+    if (!list.length) feed.appendChild(el('p', 'empty', 'No products match. Try another filter, or describe what you need in the enquiry form.'));
+    const who = state.partner ? partnerById[state.partner].name + ' ' : '';
+    $('result-note').textContent = list.length + ' ' + who + (list.length === 1 ? 'product' : 'products') + (state.partner ? ' · ' : '');
+    if (state.partner) {
+      const clr = el('button', 'chip', 'Show all brands'); clr.type = 'button'; clr.style.minHeight = '28px';
+      clr.addEventListener('click', () => setPartner(null));
+      $('result-note').appendChild(clr);
+    }
+    feed.querySelectorAll('.reveal').forEach(n => io.observe(n));
+    syncSelection();
+  }
+
+  function setPartner(id) {
+    state.partner = state.partner === id ? null : id;
+    document.querySelectorAll('#ribbon button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.partner === state.partner)));
+    renderFeed();
+  }
+
+  function renderPartners() {
+    const ribbon = $('ribbon'), grid = $('partner-grid');
+    data.partners.forEach(pt => {
+      const c = safeColor(pt.color);
+      const count = data.products.filter(p => p.partner === pt.id).length;
+      const b = el('button'); b.type = 'button'; b.dataset.partner = pt.id; b.setAttribute('aria-pressed', 'false');
+      const m = el('span', 'mono', pt.monogram || pt.name[0]); m.setAttribute('aria-hidden', 'true'); m.style.setProperty('--c', c);
+      b.append(m, document.createTextNode(pt.name));
+      b.addEventListener('click', () => { setPartner(pt.id); $('products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+      ribbon.appendChild(b);
+
+      const card = el('div', 'partner reveal');
+      const top = el('div', 'top'); const m2 = m.cloneNode(true); m2.style.setProperty('--c', c);
+      top.append(m2, el('h3', '', pt.name));
+      card.append(top, el('p', '', pt.focus));
+      if (count) {
+        const go = el('button', 'link'); go.type = 'button';
+        go.append(document.createTextNode('See ' + count + ' ' + (count === 1 ? 'product' : 'products') + ' '), icon('arrow'));
+        go.addEventListener('click', () => { setPartner(pt.id); if (state.partner !== pt.id) setPartner(pt.id); $('products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+        card.appendChild(go);
+      }
+      grid.appendChild(card); io.observe(card);
+    });
+  }
+
+  function renderPicker() {
+    const picker = $('picker'); picker.replaceChildren();
+    data.partners.forEach(pt => {
+      const items = data.products.filter(p => p.partner === pt.id);
+      if (!items.length) return;
+      picker.appendChild(el('h4', '', pt.name));
+      items.forEach(p => {
+        const row = el('div', 'pick');
+        const lab = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.dataset.pick = p.id;
+        lab.append(cb, document.createTextNode(p.name));
+        const qty = el('input'); qty.type = 'number'; qty.min = '1'; qty.max = '100000'; qty.value = '1'; qty.disabled = true;
+        qty.dataset.qty = p.id; qty.setAttribute('aria-label', 'Quantity of ' + p.name);
+        cb.addEventListener('change', () => toggle(p.id, cb.checked));
+        qty.addEventListener('input', () => { if (state.selected.has(p.id)) state.selected.set(p.id, Math.max(1, parseInt(qty.value, 10) || 1)); });
+        row.append(lab, qty); picker.appendChild(row);
+      });
+    });
+  }
+
+  function toggle(id, on) {
+    if (on) state.selected.set(id, state.selected.get(id) || 1); else state.selected.delete(id);
+    const p = data.products.find(x => x.id === id);
+    if (on && p) { // tick the matching "what do you need" type
+      const map = { hardware: 'Hardware', software: 'Software & licences', services: 'Services & cloud' };
+      const t = document.querySelector('#type-toggles input[value="' + map[p.category] + '"]'); if (t) t.checked = true;
+    }
+    syncSelection();
+  }
+
+  function syncSelection() {
+    document.querySelectorAll('[data-add]').forEach(b => {
+      const on = state.selected.has(b.dataset.add);
+      b.setAttribute('aria-pressed', String(on));
+      b.lastChild.textContent = on ? ' Added' : ' Add to enquiry';
+      b.closest('.p-card').classList.toggle('selected', on);
+    });
+    document.querySelectorAll('[data-pick]').forEach(cb => {
+      const on = state.selected.has(cb.dataset.pick); cb.checked = on;
+      const q = document.querySelector('[data-qty="' + cb.dataset.pick + '"]'); q.disabled = !on;
+      if (on) q.value = state.selected.get(cb.dataset.pick);
+    });
+    $('tray-count').textContent = state.selected.size;
+    $('tray-word').textContent = state.selected.size === 1 ? 'product' : 'products';
+    const formInView = $('enquiry').getBoundingClientRect().top < window.innerHeight;
+    $('tray').classList.toggle('show', state.selected.size > 0 && !formInView);
+  }
+
+  document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) toggle(b.dataset.add, b.getAttribute('aria-pressed') !== 'true'); });
+  window.addEventListener('scroll', () => { if (state.selected.size) syncSelection(); }, { passive: true });
+  document.querySelectorAll('.chip[data-cat]').forEach(ch => ch.addEventListener('click', () => {
+    state.cat = ch.dataset.cat;
+    document.querySelectorAll('.chip[data-cat]').forEach(x => x.setAttribute('aria-pressed', String(x === ch)));
+    renderFeed();
+  }));
+  let t; $('q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); renderFeed(); }, 150); });
+
+  // Enquiry form: build the product list before the shared sender reads the form
+  const form = $('enquiry-form');
+  form.addEventListener('submit', () => {
+    $('selected-products').value = [...state.selected].map(([id, qty]) => {
+      const p = data.products.find(x => x.id === id); return p ? partnerById[p.partner].name + ' | ' + p.name + ' x ' + qty : '';
+    }).filter(Boolean).join('; ');
+    const types = form.querySelectorAll('input[name="enquiry_type"]');
+    types[0].setCustomValidity([...types].some(x => x.checked) ? '' : 'Choose at least one: hardware, software or services.');
+  });
+  form.querySelectorAll('input[name="enquiry_type"]').forEach(x => x.addEventListener('change', () => form.querySelector('input[name="enquiry_type"]').setCustomValidity('')));
+  window.InfogenForms.attach(form, { subject: 'Partner product enquiry', formName: 'partners-enquiry', onSuccess: () => { state.selected.clear(); syncSelection(); } });
+
+  fetch('data/partners.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(json => {
+      data = { partners: json.partners || [], products: (json.products || []).filter(p => p && p.id && p.name) };
+      partnerById = Object.fromEntries(data.partners.map(p => [p.id, p]));
+      data.products = data.products.filter(p => partnerById[p.partner]);
+      renderPartners(); renderPicker(); renderFeed();
+      // Deep link: partnerships.html?brand=dell
+      const brand = new URLSearchParams(location.search).get('brand');
+      if (brand && partnerById[brand]) setPartner(brand);
+    })
+    .catch(() => {
+      $('feed').replaceChildren(el('p', 'empty', 'Products could not be loaded right now. Use the enquiry form below or call +61 410 824 546.'));
+      $('picker').replaceChildren(el('p', '', 'Product list unavailable. Describe what you need below.'));
+    });
+})();
+</script>
 </body>
-
 </html>
