@@ -60,6 +60,7 @@ const HEADER_HTML = `
 
       <a href="industries.html" class="text-gray-700 hover:text-purple-600 transition-colors">Industries</a>
       <a href="portfolio.html" class="text-gray-700 hover:text-purple-600 transition-colors">Portfolio</a>
+      <a href="projects.html" class="text-gray-700 hover:text-purple-600 transition-colors">Projects</a>
       <a href="partnerships.html" class="text-gray-700 hover:text-purple-600 transition-colors">Partnerships</a>
       <a href="resources.html" class="text-gray-700 hover:text-purple-600 transition-colors">Resources</a>
       <a href="careers.html" class="text-gray-700 hover:text-purple-600 transition-colors">Careers</a>
@@ -96,6 +97,7 @@ const HEADER_HTML = `
 
     <a href="industries.html" class="block py-2 text-gray-700 hover:text-purple-600">Industries</a>
     <a href="portfolio.html" class="block py-2 text-gray-700 hover:text-purple-600">Portfolio</a>
+    <a href="projects.html" class="block py-2 text-gray-700 hover:text-purple-600">Projects</a>
     <a href="partnerships.html" class="block py-2 text-gray-700 hover:text-purple-600">Partnerships</a>
     <a href="resources.html" class="block py-2 text-gray-700 hover:text-purple-600">Resources</a>
     <a href="careers.html" class="block py-2 text-gray-700 hover:text-purple-600">Careers</a>
@@ -144,6 +146,7 @@ const FOOTER_HTML = `
         <li><a href="services.html" class="text-sm hover:text-purple-400 transition-colors">Services</a></li>
         <li><a href="industries.html" class="text-sm hover:text-purple-400 transition-colors">Industries</a></li>
         <li><a href="portfolio.html" class="text-sm hover:text-purple-400 transition-colors">Portfolio</a></li>
+        <li><a href="projects.html" class="text-sm hover:text-purple-400 transition-colors">Projects</a></li>
         <li><a href="careers.html" class="text-sm hover:text-purple-400 transition-colors">Careers</a></li>
         <li><a href="contact-us.html" class="text-sm hover:text-purple-400 transition-colors">Contact Us</a></li>
       </ul>
