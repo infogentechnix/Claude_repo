@@ -62,6 +62,7 @@ const HEADER_HTML = `
       <a href="portfolio.html" class="text-gray-700 hover:text-purple-600 transition-colors">Portfolio</a>
       <a href="partnerships.html" class="text-gray-700 hover:text-purple-600 transition-colors">Partnerships</a>
       <a href="resources.html" class="text-gray-700 hover:text-purple-600 transition-colors">Resources</a>
+      <a href="insights.html" class="text-gray-700 hover:text-purple-600 transition-colors">Insights</a>
       <a href="careers.html" class="text-gray-700 hover:text-purple-600 transition-colors">Careers</a>
       <a href="contact-us.html" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition-colors">Contact Us</a>
     </div>
@@ -98,6 +99,7 @@ const HEADER_HTML = `
     <a href="portfolio.html" class="block py-2 text-gray-700 hover:text-purple-600">Portfolio</a>
     <a href="partnerships.html" class="block py-2 text-gray-700 hover:text-purple-600">Partnerships</a>
     <a href="resources.html" class="block py-2 text-gray-700 hover:text-purple-600">Resources</a>
+    <a href="insights.html" class="block py-2 text-gray-700 hover:text-purple-600">Insights</a>
     <a href="careers.html" class="block py-2 text-gray-700 hover:text-purple-600">Careers</a>
     <a href="contact-us.html" class="block py-2 text-purple-600 font-semibold">Contact Us</a>
   </div>
