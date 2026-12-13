@@ -1,6 +1,6 @@
 # Infogentechnix website
 
-Static company website for Infogentechnix: plain HTML pages styled with the Tailwind CDN. The shared header and footer are injected by `js/components.js`.
+Static company website for Infogentechnix: plain HTML pages in a shared dark theme (`css/dark.css`, plus `css/tw.css` and `css/pages.css` for the inner pages). Each page carries its own header and footer; shared behaviour is in `js/site.js`, social links and the WhatsApp number in `js/site-settings.js` (the homepage keeps its own copy in `index.html`), and form delivery in `js/forms.js`. The 3D hero scenes are `js/scene3d.js` (source in `tools/`).
 
 Deploy by uploading the files in this folder to the web host's `public_html`.
 

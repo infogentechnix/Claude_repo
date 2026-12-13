@@ -281,6 +281,11 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
 .ack-flag{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .ack p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
 @media (max-width:600px){.ack{flex-direction:column}}
+.hero{position:relative;overflow-x:clip}
+.hero-3d-bg{position:absolute;right:-6%;top:-4%;width:min(760px,60vw);aspect-ratio:1/1;z-index:-1;pointer-events:none;opacity:.55}
+.hero-3d{width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-3d.ready{opacity:1}
+@media (max-width:1024px){.hero-3d-bg{right:-30%;top:auto;bottom:-10%;width:90vw;opacity:.35}}
 /* ---------- Reveal (only hides content when JS is running) ---------- */
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
@@ -328,6 +333,7 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
   .process .beam{transform:scaleX(1)}
   .bar i{transform:scaleX(1)}
 }
+.nav-cta .btn{white-space:nowrap}@media (max-width:1320px){.nav-cta .btn-ghost{display:none}.nav-links a{padding:8px 11px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -402,6 +408,7 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
 <main id="main">
   <!-- ================= HERO ================= -->
   <section class="hero">
+    <div class="hero-3d-bg" aria-hidden="true"><canvas class="hero-3d" data-scene="orb"></canvas></div>
     <div class="container hero-grid">
       <div>
         <span class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>IT solutions partner · Parramatta, Sydney</span>
@@ -673,6 +680,9 @@ window.SITE_SETTINGS = {
     x: '',
     tiktok: ''
   },
+  // WhatsApp chat button: international format, no + or spaces (0410 824 546 is 61410824546).
+  whatsapp: '61410824546',
+  whatsappMessage: "Hi Infogentechnix, I'd like to ask about ",
   // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Leave '' for no analytics.
   ga4Id: ''
 };
@@ -832,5 +842,7 @@ window.SITE_SETTINGS = {
   }
 })();
 </script>
+<script src="js/whatsapp.js"></script>
+<script type="module" src="js/scene3d.js"></script>
 </body>
 </html>

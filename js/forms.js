@@ -3,6 +3,8 @@
  * The site has no server, so form data goes to a form service.
  * Set ONE of these up, then paste the values below:
  *
+ *   FormSubmit (in use now, free, no sign-up): see endpoint below.
+ *
  *   Web3Forms (free: 250 submissions a month, emails go to the address you sign up with)
  *     1. Go to https://web3forms.com and enter info@infogentechnix.com to get an access key.
  *     2. endpoint: 'https://api.web3forms.com/submit', accessKey: '<the key>'
@@ -16,7 +18,10 @@
  * If you use another service, add its host to connect-src in vercel.json.
  */
 window.FORM_SETTINGS = {
-  endpoint: '',
+  // FormSubmit (free, no account): emails every enquiry to the address in the URL.
+  // The FIRST enquiry sends a one-time "Activate form" email to that inbox: click it,
+  // then later enquiries arrive straight away. To change the inbox, change the address below.
+  endpoint: 'https://formsubmit.co/ajax/info@infogentechnix.com',
   accessKey: '',
   fallbackEmail: 'info@infogentechnix.com'
 };
@@ -67,6 +72,10 @@ window.FORM_SETTINGS = {
     const payload = Object.assign({}, data, { subject, from_name: 'Infogentechnix website', form: opts.formName || form.id || 'form' });
     if (S.accessKey) payload.access_key = S.accessKey;
     if (data.email) payload.replyto = data.email;
+    if (/formsubmit\.co/.test(S.endpoint)) {
+      payload._subject = subject; payload._template = 'table'; payload._captcha = 'false';
+      if (data.email) payload._replyto = data.email;
+    }
     const res = await fetch(S.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
