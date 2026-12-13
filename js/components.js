@@ -144,6 +144,7 @@ const FOOTER_HTML = `
         <li><a href="services.html" class="text-sm hover:text-purple-400 transition-colors">Services</a></li>
         <li><a href="industries.html" class="text-sm hover:text-purple-400 transition-colors">Industries</a></li>
         <li><a href="portfolio.html" class="text-sm hover:text-purple-400 transition-colors">Portfolio</a></li>
+        <li><a href="gallery.html" class="text-sm hover:text-purple-400 transition-colors">Gallery</a></li>
         <li><a href="careers.html" class="text-sm hover:text-purple-400 transition-colors">Careers</a></li>
         <li><a href="contact-us.html" class="text-sm hover:text-purple-400 transition-colors">Contact Us</a></li>
       </ul>
