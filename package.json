@@ -1,0 +1,15 @@
+{
+  "name": "infogentechnix-website",
+  "private": true,
+  "type": "module",
+  "description": "Static site plus two Vercel Functions for the gallery upload page (api/).",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "overrides": {
+    "zod": "4.6.7"
+  }
+}

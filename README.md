@@ -3,3 +3,20 @@
 Static company website for Infogentechnix: plain HTML pages styled with the Tailwind CDN. The shared header and footer are injected by `js/components.js`.
 
 Deploy by uploading the files in this folder to the web host's `public_html`.
+
+## Photo gallery
+
+`gallery.html` shows a timeline of photos. Photos can be added two ways:
+
+- **Upload page (on Vercel):** sign in at `/gallery-admin` with the admin password, fill in the event details, pick photos and publish. Photos are resized in the browser and stored in the project's Vercel Blob store. The page is not linked anywhere and is marked noindex.
+- **By hand:** add entries to `js/gallery-data.js` and put the photos in `assets/gallery/`. This also works on plain hosting such as Bluehost, where the upload page does not exist.
+
+The upload page needs these Vercel environment variables (Project → Settings → Environment Variables), never committed to git:
+
+| Variable | What it is |
+| --- | --- |
+| `BLOB_READ_WRITE_TOKEN` | Added automatically when a Vercel Blob store is connected to the project (Storage → Blob). |
+| `GALLERY_ADMIN_PASSWORD` | The password for `/gallery-admin`, at least 12 characters. |
+| `GALLERY_SESSION_SECRET` | A random string of at least 32 characters used to sign the sign-in cookie. Changing it signs everyone out. |
+
+Sign-in is limited to 5 wrong attempts per 15 minutes for each IP address and function instance. For a limit across all instances, add a Vercel Firewall rate-limit rule for the path `/api/admin`.
