@@ -1,0 +1,56 @@
+{
+  "_howto": [
+    "Success stories and shorts on insights.html are read from this file.",
+    "Only entries with \"published\": true appear on the live page. Open insights.html?preview=1 to see unpublished and placeholder entries with a PLACEHOLDER badge.",
+    "Stories: only publish real projects, with the client's written permission to name them and quote them. Results must be real, measured numbers.",
+    "YouTube shorts: set \"platform\": \"youtube\" and \"id\" to the 11-character video ID (the part after /shorts/ in the link). The thumbnail loads from YouTube; the video only loads when a visitor presses play.",
+    "Instagram reels: set \"platform\": \"instagram\", \"url\" to the reel link and \"thumbnail\" to an image saved in assets/shorts/ (Instagram does not offer a public thumbnail link)."
+  ],
+  "stories": [
+    {
+      "published": false,
+      "placeholder": true,
+      "title": "Placeholder: Cloud migration for a professional services firm",
+      "client": "Client name (only with their written permission)",
+      "industry": "Professional services",
+      "location": "Sydney, NSW",
+      "services": ["Cloud migration", "Security hardening"],
+      "challenge": "One or two sentences on the problem the client had before working with us.",
+      "solution": "One or two sentences on what we built or changed.",
+      "results": ["A real, measured result, e.g. time or cost saved", "A second real result"],
+      "quote": { "text": "A short quote from the client, approved by them.", "name": "Client contact name", "role": "Their role" }
+    },
+    {
+      "published": false,
+      "placeholder": true,
+      "title": "Placeholder: Custom app for an education or training provider",
+      "client": "Client name (only with their written permission)",
+      "industry": "Education & training",
+      "location": "NSW",
+      "services": ["Custom software", "Mobile app"],
+      "challenge": "One or two sentences on the problem the client had before working with us.",
+      "solution": "One or two sentences on what we built or changed.",
+      "results": ["A real, measured result", "A second real result"],
+      "quote": { "text": "A short quote from the client, approved by them.", "name": "Client contact name", "role": "Their role" }
+    },
+    {
+      "published": false,
+      "placeholder": true,
+      "title": "Placeholder: Hardware refresh and secure recycling for a non-profit",
+      "client": "Client name (only with their written permission)",
+      "industry": "Non-profit & community",
+      "location": "Parramatta, NSW",
+      "services": ["IT hardware", "Recycling & digital donation"],
+      "challenge": "One or two sentences on the problem the client had before working with us.",
+      "solution": "One or two sentences on what we built or changed.",
+      "results": ["A real, measured result", "A second real result"],
+      "quote": { "text": "A short quote from the client, approved by them.", "name": "Client contact name", "role": "Their role" }
+    }
+  ],
+  "shorts": [
+    { "published": false, "placeholder": true, "platform": "youtube", "id": "", "title": "Placeholder: 60-second phishing check for your team", "date": "" },
+    { "published": false, "placeholder": true, "platform": "youtube", "id": "", "title": "Placeholder: Turn on passkeys in under a minute", "date": "" },
+    { "published": false, "placeholder": true, "platform": "instagram", "url": "", "thumbnail": "", "title": "Placeholder: Behind the scenes at Infogentechnix", "date": "" },
+    { "published": false, "placeholder": true, "platform": "instagram", "url": "", "thumbnail": "", "title": "Placeholder: Spot the deepfake invoice call", "date": "" }
+  ]
+}
