@@ -1,29 +1,10 @@
 /* Shared behaviour for the dark-theme pages (insights.html and blog-*.html):
-   sticky nav, mobile menu, reveal on scroll, social icons, analytics, motion toggle.
-   Social links and the GA4 ID come from js/site-settings.js. */
+   sticky nav, mobile menu, reveal on scroll, analytics, motion toggle.
+   The GA4 ID comes from js/site-settings.js; social icons are drawn by js/social.js. */
 (() => {
   const S = window.SITE_SETTINGS || {};
 
-  // Social icons in the footer (hidden until at least one https URL is set)
-  const labels = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X (Twitter)', tiktok: 'TikTok' };
-  const NS = 'http://www.w3.org/2000/svg';
-  const socialEntries = Object.entries(S.social || {}).filter(([k, url]) => labels[k] && /^https:\/\//.test(url || ''));
-  window.SOCIAL_ENTRIES = socialEntries;
-  window.SOCIAL_LABELS = labels;
-  const list = document.getElementById('social');
-  if (list) {
-    socialEntries.forEach(([k, url]) => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.setAttribute('aria-label', 'Infogentechnix on ' + labels[k] + ' (opens in a new tab)');
-      a.dataset.cta = 'social-' + k;
-      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
-      const use = document.createElementNS(NS, 'use'); use.setAttribute('href', '#i-' + k);
-      svg.appendChild(use); a.appendChild(svg); li.appendChild(a); list.appendChild(li);
-    });
-    if (socialEntries.length) list.hidden = false;
-  }
+  // Social icons are drawn by js/social.js
 
   // Analytics (loads only when an ID is set)
   if (/^G-[A-Z0-9]+$/.test(S.ga4Id || '')) {

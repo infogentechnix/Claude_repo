@@ -1,12 +1,13 @@
-/* ===== Site settings for the Insights page and blog posts =====
-   Paste the full page address for each account. Leave '' to hide that icon.
-   Used by every page except the homepage, which has its own copy in index.html: keep the two in step. */
+/* ===== Site settings: the ONE place to set these for every page =====
+   social: paste the full page address for each account (https://...). Leave '' to hide that icon.
+   The icons appear in the footer of every page and in the "Follow us" card on the contact page
+   (drawn by js/social.js). WhatsApp below always shows as an icon too. */
 window.SITE_SETTINGS = {
   social: {
-    youtube: '',
+    youtube: 'https://www.youtube.com/@infogentechnix',
     instagram: '',
     facebook: '',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/company/144260204/',
     x: '',
     tiktok: ''
   },

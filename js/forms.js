@@ -60,7 +60,8 @@ window.FORM_SETTINGS = {
     const data = collect(form);
     if (data.botcheck) return { ok: true }; // honeypot filled in: quietly drop it
     delete data.botcheck;
-    const subject = (opts.subject || 'Website enquiry') + (data.company ? ' from ' + data.company : data.name ? ' from ' + data.name : '');
+    const topic = opts.subjectField && data[opts.subjectField] ? ': ' + data[opts.subjectField] : '';
+    const subject = (opts.subject || 'Website enquiry') + topic + (data.company ? ' from ' + data.company : data.name ? ' from ' + data.name : '');
 
     if (!/^https:\/\//.test(S.endpoint || '')) {
       let body = asText(data);
@@ -84,7 +85,8 @@ window.FORM_SETTINGS = {
     return { ok: res.ok };
   }
 
-  // attach(form, { subject, formName, statusEl, successMessage, onSuccess })
+  // attach(form, { subject, subjectField, formName, statusEl, successMessage, onSuccess })
+  // subjectField: name of a field whose value is added to the email subject (e.g. 'service')
   function attach(form, opts = {}) {
     if (!form) return;
     const statusEl = opts.statusEl || form.querySelector('[data-form-status]');

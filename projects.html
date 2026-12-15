@@ -667,7 +667,7 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
           <a href="tel:+61410824546" data-cta="phone"><svg aria-hidden="true"><use href="#i-phone-call"/></svg>+61 410 824 546</a>
           <a href="mailto:info@infogentechnix.com" data-cta="email"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@infogentechnix.com</a>
         </div>
-        <ul class="social" id="social" aria-label="Infogentechnix on social media" hidden></ul>
+        <ul class="social" id="social" data-social aria-label="Infogentechnix on social media" hidden></ul>
       </div>
       <nav aria-label="Company"><h2>Company</h2><ul><li><a href="about-us.html">About us</a></li><li><a href="industries.html">Industries</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projects.html">Projects</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="insights.html">Insights</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact-us.html">Contact us</a></li></ul></nav>
       <nav aria-label="Services"><h2>Services</h2><ul><li><a href="custom-software-development.html">Custom software</a></li><li><a href="website-development.html">Website development</a></li><li><a href="mobile-app-development.html">Mobile apps</a></li><li><a href="cloud-migration-services.html">Cloud migration</a></li><li><a href="it-hardware-software-reselling.html">Hardware &amp; software</a></li><li><a href="ai-integration-services.html">AI integration</a></li></ul></nav>
@@ -681,42 +681,11 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
   </div>
 </footer>
 
-<script>
-/* ===== Site settings: fill these in, everything else updates itself ===== */
-window.SITE_SETTINGS = {
-  // Paste the full page address for each account. Leave '' to hide that icon.
-  social: {
-    youtube: '',
-    instagram: '',
-    facebook: '',
-    linkedin: '',
-    x: '',
-    tiktok: ''
-  },
-  // Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Leave '' for no analytics.
-  ga4Id: ''
-};
-</script>
+<script src="js/site-settings.js"></script>
+<script src="js/social.js"></script>
 <script>
 (() => {
   const S = window.SITE_SETTINGS || {};
-  // Social icons
-  const labels = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X (Twitter)', tiktok: 'TikTok' };
-  const list = document.getElementById('social');
-  const entries = Object.entries(S.social || {}).filter(([k, url]) => labels[k] && /^https:\/\//.test(url || ''));
-  entries.forEach(([k, url]) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.setAttribute('aria-label', 'Infogentechnix on ' + labels[k] + ' (opens in a new tab)');
-    a.dataset.cta = 'social-' + k;
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS(NS, 'use'); use.setAttribute('href', '#i-' + k);
-    svg.appendChild(use); a.appendChild(svg);
-    li.appendChild(a); list.appendChild(li);
-  });
-  if (entries.length) list.hidden = false;
 
   // Analytics (loads only when an ID is set)
   if (/^G-[A-Z0-9]+$/.test(S.ga4Id || '')) {
