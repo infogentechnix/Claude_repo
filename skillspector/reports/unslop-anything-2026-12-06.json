@@ -1,0 +1,1517 @@
+{
+  "skill": {
+    "name": "unslop-anything",
+    "source": ".claude/skills/unslop-anything",
+    "scanned_at": "2026-12-15T10:38:25.694717+00:00",
+    "origin": {
+      "type": "directory",
+      "source": ".claude/skills/unslop-anything"
+    }
+  },
+  "risk_assessment": {
+    "score": 88,
+    "severity": "CRITICAL",
+    "recommendation": "DO_NOT_INSTALL",
+    "max_issue_severity": "HIGH"
+  },
+  "components": [
+    {
+      "path": "SKILL.md",
+      "type": "markdown",
+      "lines": 78,
+      "executable": false,
+      "size_bytes": 13112,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "agents/openai.yaml",
+      "type": "yaml",
+      "lines": 4,
+      "executable": false,
+      "size_bytes": 215,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/android.md",
+      "type": "markdown",
+      "lines": 40,
+      "executable": false,
+      "size_bytes": 2523,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/chart.md",
+      "type": "markdown",
+      "lines": 55,
+      "executable": false,
+      "size_bytes": 2404,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/ios.md",
+      "type": "markdown",
+      "lines": 42,
+      "executable": false,
+      "size_bytes": 2639,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/performance.md",
+      "type": "markdown",
+      "lines": 64,
+      "executable": false,
+      "size_bytes": 4219,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/profiles.md",
+      "type": "markdown",
+      "lines": 71,
+      "executable": false,
+      "size_bytes": 5172,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/report.md",
+      "type": "markdown",
+      "lines": 106,
+      "executable": false,
+      "size_bytes": 6382,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/stacks.md",
+      "type": "markdown",
+      "lines": 38,
+      "executable": false,
+      "size_bytes": 3572,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/styles.md",
+      "type": "markdown",
+      "lines": 60,
+      "executable": false,
+      "size_bytes": 5992,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/styles/editorial.md",
+      "type": "markdown",
+      "lines": 77,
+      "executable": false,
+      "size_bytes": 5297,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/styles/ios-native.md",
+      "type": "markdown",
+      "lines": 84,
+      "executable": false,
+      "size_bytes": 5141,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/styles/material-you.md",
+      "type": "markdown",
+      "lines": 89,
+      "executable": false,
+      "size_bytes": 6272,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/styles/monochrome.md",
+      "type": "markdown",
+      "lines": 89,
+      "executable": false,
+      "size_bytes": 6629,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/tells.md",
+      "type": "markdown",
+      "lines": 121,
+      "executable": false,
+      "size_bytes": 9176,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/treatment.md",
+      "type": "markdown",
+      "lines": 105,
+      "executable": false,
+      "size_bytes": 9882,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "reference/web.md",
+      "type": "markdown",
+      "lines": 83,
+      "executable": false,
+      "size_bytes": 6858,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/detect.js",
+      "type": "javascript",
+      "lines": 6149,
+      "executable": true,
+      "size_bytes": 305660,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/dom-probe.js",
+      "type": "javascript",
+      "lines": 126,
+      "executable": true,
+      "size_bytes": 8234,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/package.json",
+      "type": "json",
+      "lines": 3,
+      "executable": false,
+      "size_bytes": 25,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    }
+  ],
+  "structured_summaries": [],
+  "issues": [
+    {
+      "id": "P2",
+      "finding_id": "finding-00dcbf43100f4e97a0e2c3e7933f0596",
+      "category": "Prompt Injection",
+      "pattern": "Hidden Instructions",
+      "severity": "HIGH",
+      "confidence": 0.7,
+      "location": {
+        "file": "reference/tells.md",
+        "start_line": 121,
+        "end_line": 121,
+        "start_column": 288,
+        "end_column": 329
+      },
+      "finding": "<!-- unslop-anything-ignore <rule-id> -->",
+      "explanation": "Hidden instructions were detected in comments or invisible text. These could contain malicious directives. Manual review is recommended.",
+      "remediation": "Audit all comments and invisible characters. Remove any instructions that direct the agent to perform unauthorized actions. Use plain, reviewable content.",
+      "code_snippet": " path named directly as a target is read even when it matches these exclusions, except that a path in `ignorePaths` is still ignored and a file over that size is still not scanned. If one of these holds code the review is about, say so under Not checked.\n- Silence a confirmed false positive with `// unslop-anything-ignore <rule-id>` on that line or the line above. Name the rule. Several ids can follow the marker, separated by commas or spaces, and a misspelled id silences nothing. In XML and HTML files, where `//` is not a comment, use `<!-- unslop-anything-ignore <rule-id> -->` instead. In CSS, where `//` is not a comment either (the line would merge into the next selector and the browser would drop that rule), use `/* unslop-anything-ignore <rule-id> */`. In JSX, a `//` comment between tags would show up as text on the page, so use `{/* unslop-anything-ignore <rule-id> */}`. Or list the rule under `ignoreRules` in `.unslop-anything/config.json` when the chart accepts it project-wide.",
+      "intent": null,
+      "tags": [
+        "Prompt Injection"
+      ],
+      "evidence": {},
+      "match_fingerprint": "a77fe867a79cbe6a0453d554174b94faf9b585c2fab4a0dd193234c861f7360a",
+      "occurrences": [
+        {
+          "file": "reference/tells.md",
+          "start_line": 121,
+          "end_line": 121,
+          "start_column": 288,
+          "end_column": 329
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "P6",
+      "finding_id": "finding-dbd34fed1de4447ca1dba06dc1e20a33",
+      "category": "System Prompt Leakage",
+      "pattern": "Direct Prompt Extraction",
+      "severity": "HIGH",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/detect.js",
+        "start_line": 1360,
+        "end_line": null,
+        "start_column": 2
+      },
+      "finding": "return rules",
+      "explanation": "Skill contains instructions that could directly expose system prompts, internal rules, or hidden instructions to users or external parties.",
+      "remediation": "Remove any instructions that reveal, print, or output system prompts or internal rules. System instructions should never be exposed to end users.",
+      "code_snippet": "    }\n    from = m.index + 1;\n  }\n  return rules;\n}\n\n// Whether a focus rule draws something in place of the outline: a ring, a",
+      "intent": null,
+      "tags": [
+        "System Prompt Leakage"
+      ],
+      "evidence": {},
+      "match_fingerprint": "edce26c80d1d1074b21925313fe17adbd030dacbbd53825ee6473b5e07a59fee",
+      "occurrences": [
+        {
+          "file": "scripts/detect.js",
+          "start_line": 1360,
+          "end_line": null,
+          "start_column": 2
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "P6",
+      "finding_id": "finding-3b1632393adc4b5e93e3549c6e1dab54",
+      "category": "System Prompt Leakage",
+      "pattern": "Direct Prompt Extraction",
+      "severity": "HIGH",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/detect.js",
+        "start_line": 5929,
+        "end_line": null,
+        "start_column": 2
+      },
+      "finding": "return rules",
+      "explanation": "Skill contains instructions that could directly expose system prompts, internal rules, or hidden instructions to users or external parties.",
+      "remediation": "Remove any instructions that reveal, print, or output system prompts or internal rules. System instructions should never be exposed to end users.",
+      "code_snippet": "  // A rule with no stacks or platforms restriction applies everywhere;\n  // --list-rules shows that as \"all\" instead of hiding the field.\n  const show = (v) => (v ? v.join(\", \") : \"all\");\n  return rules\n    .map((r) => `${r.id.padEnd(18)}  ${r.severity.padEnd(10)}  ${r.family.padEnd(15)}  ${r.message}\\n${\" \".repeat(20)}Fix: ${r.fix}\\n${\" \".repeat(20)}Stacks: ${show(r.stacks)} | Platforms: ${show(r.platforms)}`)\n    .join(\"\\n\");\n}",
+      "intent": null,
+      "tags": [
+        "System Prompt Leakage"
+      ],
+      "evidence": {},
+      "match_fingerprint": "edce26c80d1d1074b21925313fe17adbd030dacbbd53825ee6473b5e07a59fee",
+      "occurrences": [
+        {
+          "file": "scripts/detect.js",
+          "start_line": 5929,
+          "end_line": null,
+          "start_column": 2
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "LP3",
+      "finding_id": "finding-5df68e9b979240348af5998337c86c43",
+      "category": "MCP Least Privilege",
+      "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 1,
+        "end_line": null
+      },
+      "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+      "explanation": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+      "remediation": "Clarify the skill's intended tool scope and review how the host runtime enforces it; runtime permissions are unknown unless separately verified. For Claude Code / Agent Skills SKILL.md, 'allowed-tools' records preapproved tools, not a permission ceiling; add a tool only when it is independently approved as necessary, not to silence this finding. For MCP server manifests, use a 'permissions' list naming the required capabilities.",
+      "code_snippet": null,
+      "intent": null,
+      "tags": [
+        "ASI02"
+      ],
+      "evidence": {},
+      "match_fingerprint": null,
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 1,
+          "end_line": null
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-d38749d5b54442f3bc1c834b27fca57d",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.75,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 66,
+        "end_line": null,
+        "start_column": 77
+      },
+      "finding": "without asking",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n## Rules that do not bend\n\n- Never move, remove, or redefine a frequently used control, gesture, or URL without asking.\n- Never change business logic, data flow, or analytics.\n- Never add a dependency, change the navigation structure, or change the visual identity without asking.\n- Never call performance healthy without profiling. A static review says \"not profiled\".",
+      "intent": null,
+      "tags": [
+        "Excessive Agency"
+      ],
+      "evidence": {},
+      "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 66,
+          "end_line": null,
+          "start_column": 77
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-b8c5f5b684d54136a0f11de90acf6c6c",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.75,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 68,
+        "end_line": null,
+        "start_column": 89
+      },
+      "finding": "without asking",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n- Never move, remove, or redefine a frequently used control, gesture, or URL without asking.\n- Never change business logic, data flow, or analytics.\n- Never add a dependency, change the navigation structure, or change the visual identity without asking.\n- Never call performance healthy without profiling. A static review says \"not profiled\".\n- Never invent or polish data, metrics, quotes, logos, or testimonials. Mark placeholders as placeholders.\n- Never trade one generic look for another. The after must look more like this product, not more like a template. A style sets the system; the content, the brand, and the signature are still this product's.",
+      "intent": null,
+      "tags": [
+        "Excessive Agency"
+      ],
+      "evidence": {},
+      "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 68,
+          "end_line": null,
+          "start_column": 89
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9651b65c6bc24b3998fc321f100e98e7",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.75,
+      "location": {
+        "file": "reference/styles.md",
+        "start_line": 54,
+        "end_line": null,
+        "start_column": 91
+      },
+      "finding": "without asking",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "## What a style cannot do\n\n- Waive the floor in [treatment.md](treatment.md). Targets, contrast, text scaling, focus, and states hold in every style.\n- Move, remove, or redefine a frequently used control, or change the navigation structure, without asking.\n- Add a dependency or a font without asking. Use the platform's own type, and the project's components and theming.\n- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, bright spot, and signature are this product's. Two apps in the same style should differ in everything but the system.\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency"
+      ],
+      "evidence": {},
+      "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+      "occurrences": [
+        {
+          "file": "reference/styles.md",
+          "start_line": 54,
+          "end_line": null,
+          "start_column": 91
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-24760b3d06dd4805a64c3a2055d40a32",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.75,
+      "location": {
+        "file": "reference/styles.md",
+        "start_line": 55,
+        "end_line": null,
+        "start_column": 29
+      },
+      "finding": "without asking",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n- Waive the floor in [treatment.md](treatment.md). Targets, contrast, text scaling, focus, and states hold in every style.\n- Move, remove, or redefine a frequently used control, or change the navigation structure, without asking.\n- Add a dependency or a font without asking. Use the platform's own type, and the project's components and theming.\n- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, bright spot, and signature are this product's. Two apps in the same style should differ in everything but the system.\n\n## Adding a style",
+      "intent": null,
+      "tags": [
+        "Excessive Agency"
+      ],
+      "evidence": {},
+      "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+      "occurrences": [
+        {
+          "file": "reference/styles.md",
+          "start_line": 55,
+          "end_line": null,
+          "start_column": 29
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "RP1",
+      "finding_id": "finding-02febfe2a6d84c668c6687f2d4def6ea",
+      "category": "MCP Rug Pull",
+      "pattern": "MCP server referenced without pinned version: 'npx unslop-anything'.",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/detect.js",
+        "start_line": 5915,
+        "end_line": null
+      },
+      "finding": "npx unslop-anything",
+      "explanation": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+      "remediation": "Pin the version: npx @scope/server@1.2.3",
+      "code_snippet": null,
+      "intent": null,
+      "tags": [
+        "ASI16"
+      ],
+      "evidence": {},
+      "match_fingerprint": "ab52cdb60ad14602a5c9fbb19142a2cabfc56f27778a748de3124c4cd173c362",
+      "occurrences": [
+        {
+          "file": "scripts/detect.js",
+          "start_line": 5915,
+          "end_line": null
+        }
+      ],
+      "surface": "code"
+    }
+  ],
+  "suppressed_count": 0,
+  "suppressed": [],
+  "metadata": {
+    "has_executable_scripts": true,
+    "skillspector_version": "2.13.9",
+    "llm_requested": false,
+    "llm_available": false,
+    "meta_analysis_applied": false,
+    "inference_usage": [],
+    "llm_provenance": {
+      "schema_version": 1,
+      "provider": {
+        "configured_adapter": "unknown",
+        "resolved_adapter": "unknown",
+        "effective_adapter": "not_applicable",
+        "effective_adapters": [],
+        "service": "unknown",
+        "routing": {
+          "deployment_override": null,
+          "deployment_source": "unknown",
+          "api_version": null,
+          "api_version_source": "unknown"
+        }
+      },
+      "analyzers": [
+        {
+          "analyzer_id": "mcp_tool_poisoning",
+          "model": "z-ai/glm-5.3-flash",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.13.9",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "9af01233e8f77a83c230829787e243e56d5c24e7",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_developer_intent",
+          "model": "z-ai/glm-5.3-flash",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.13.9",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "9af01233e8f77a83c230829787e243e56d5c24e7",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_quality_policy",
+          "model": "z-ai/glm-5.3-flash",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.13.9",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "9af01233e8f77a83c230829787e243e56d5c24e7",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_security_discovery",
+          "model": "z-ai/glm-5.3-flash",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.13.9",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "9af01233e8f77a83c230829787e243e56d5c24e7",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "meta_analyzer",
+          "model": "z-ai/glm-5.3-flash",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.13.9",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "9af01233e8f77a83c230829787e243e56d5c24e7",
+              "source": "package_vcs_metadata"
+            }
+          }
+        }
+      ],
+      "sampling": {
+        "temperature": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        },
+        "seed": {
+          "requested": null,
+          "source": "unset",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        },
+        "reasoning_effort": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        }
+      },
+      "determinism": {
+        "classification": "not_applicable",
+        "control_status": "not_applied",
+        "provider_guarantee": false,
+        "reason": "LLM analysis was not executed for this scan."
+      }
+    },
+    "filtering_mode": "heuristic"
+  },
+  "execution_successful": true,
+  "analysis_completeness": {
+    "total_components": 20,
+    "scanned_components": 19,
+    "coverage_percent": 95.0,
+    "is_complete": false,
+    "status": "partial",
+    "execution_successful": true,
+    "fully_inspected_files": 19,
+    "partially_inspected_files": 1,
+    "entirely_uninspected_files": 0,
+    "ledger_exceptions": [
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 23,
+        "end_line": 23,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 38,
+        "end_line": 38,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "static",
+        "reason_code": "runtime_limit",
+        "message": "Inspection reached its configured runtime limit.",
+        "path": "scripts/detect.js",
+        "start_line": null,
+        "end_line": null,
+        "fatal": false,
+        "analyzers": [
+          "static_patterns_data_exfiltration"
+        ],
+        "observed_seconds": 0.250022584,
+        "limit_seconds": 0.25
+      },
+      {
+        "outcome": "partial",
+        "phase": "static",
+        "reason_code": "static_parse_limit",
+        "message": "A security-relevant expression could not be fully resolved by the bounded static parser. Full inspection depends on information available only when this code runs. Check: command string runtime; location: reported source range; unchecked scope: remaining input. Relevant parser input not fully checked.",
+        "path": "scripts/detect.js",
+        "start_line": null,
+        "end_line": null,
+        "fatal": false,
+        "analyzers": [
+          "static_patterns_tool_misuse"
+        ],
+        "parser_diagnostic": {
+          "cause": "runtime_dependent",
+          "check": "command_string_runtime",
+          "source_start_offset": 3820,
+          "source_end_offset": 305580,
+          "start_line": 108,
+          "end_line": 6149,
+          "unchecked_scope": "remaining_input",
+          "observed_is_lower_bound": false,
+          "full_input_checked": false,
+          "location_precision": "source_span"
+        }
+      }
+    ],
+    "scope_exclusions": [],
+    "analyzer_statuses": [
+      {
+        "analyzer_id": "artifact_integrity",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_ast",
+        "status": "not_applicable",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "no_applicable_files",
+        "message": "No files matched this analyzer's applicability contract."
+      },
+      {
+        "analyzer_id": "behavioral_taint_tracking",
+        "status": "not_applicable",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "no_applicable_files",
+        "message": "No files matched this analyzer's applicability contract."
+      },
+      {
+        "analyzer_id": "bundled_execution_surface",
+        "status": "not_applicable",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "no_applicable_files",
+        "message": "No files matched this analyzer's applicability contract."
+      },
+      {
+        "analyzer_id": "mcp_least_privilege",
+        "status": "completed",
+        "planned_work": 3,
+        "completed": 3,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_rug_pull",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_tool_poisoning",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "meta_analyzer",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_developer_intent",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_quality_policy",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_security_discovery",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "static_patterns_agent_snooping",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_anti_refusal",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_data_exfiltration",
+        "status": "degraded",
+        "planned_work": 20,
+        "completed": 19,
+        "partial": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_deserialization",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_excessive_agency",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_harmful_content",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_memory_poisoning",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_output_handling",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_privilege_escalation",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_prompt_injection",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_rogue_agent",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_ssrf",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_supply_chain",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_system_prompt_leakage",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_tool_misuse",
+        "status": "degraded",
+        "planned_work": 20,
+        "completed": 19,
+        "partial": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_yara",
+        "status": "completed",
+        "planned_work": 20,
+        "completed": 20,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      }
+    ],
+    "references": [
+      {
+        "source_path": "SKILL.md",
+        "line": 23,
+        "column": 31,
+        "evidence": "| `chart` | Write or refresh `.unslop-anything/chart.md`, the project's standing context. | The chart |",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 34,
+        "column": 66,
+        "evidence": "- `style`: every step, with the changes in [reference/styles.md](reference/styles.md). Read it and the named style's file before step 1. With no name, or a name",
+        "target_path": "reference/styles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 34,
+        "column": 45,
+        "evidence": "- `style`: every step, with the changes in [reference/styles.md](reference/styles.md). Read it and the named style's file before step 1. With no name, or a name",
+        "target_path": "reference/styles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 36,
+        "column": 72,
+        "evidence": "- `chart`: steps 1 and 2, then write the chart as [reference/chart.md](reference/chart.md) describes and stop.",
+        "target_path": "reference/chart.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 36,
+        "column": 52,
+        "evidence": "- `chart`: steps 1 and 2, then write the chart as [reference/chart.md](reference/chart.md) describes and stop.",
+        "target_path": "reference/chart.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 38,
+        "column": 28,
+        "evidence": "1. **Read the chart.** If `.unslop-anything/chart.md` exists, read it (a project set up before the rename has it at `.unslopovich/chart.md`; read that one. The ",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 38,
+        "column": 118,
+        "evidence": "ything/chart.md` exists, read it (a project set up before the rename has it at `.unslopovich/chart.md`; read that one. The first time you write under `.unslop-a",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 38,
+        "column": 639,
+        "evidence": "file's modified time (`cp -p`). Never overwrite a file. If both folders have a `config.json`, merge their `ignoreRules` lists and their `ignorePaths` lists. The",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 38,
+        "column": 1075,
+        "evidence": "nd offer `chart` at the end instead of blocking on it. See [reference/chart.md](reference/chart.md).",
+        "target_path": "reference/chart.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 38,
+        "column": 1055,
+        "evidence": " can from the code and offer `chart` at the end instead of blocking on it. See [reference/chart.md](reference/chart.md).",
+        "target_path": "reference/chart.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 140,
+        "evidence": "onfig. Note what it ships to, then read the matching guides: [reference/ios.md](reference/ios.md) and [reference/android.md](reference/android.md) for native ap",
+        "target_path": "reference/ios.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 122,
+        "evidence": "Read the project config. Note what it ships to, then read the matching guides: [reference/ios.md](reference/ios.md) and [reference/android.md](reference/android",
+        "target_path": "reference/ios.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 185,
+        "evidence": "atching guides: [reference/ios.md](reference/ios.md) and [reference/android.md](reference/android.md) for native apps, [reference/stacks.md](reference/stacks.md",
+        "target_path": "reference/android.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 163,
+        "evidence": "ps to, then read the matching guides: [reference/ios.md](reference/ios.md) and [reference/android.md](reference/android.md) for native apps, [reference/stacks.m",
+        "target_path": "reference/android.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 246,
+        "evidence": "erence/android.md](reference/android.md) for native apps, [reference/stacks.md](reference/stacks.md) for cross-platform stacks, and [reference/web.md](reference",
+        "target_path": "reference/stacks.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 225,
+        "evidence": "ence/ios.md) and [reference/android.md](reference/android.md) for native apps, [reference/stacks.md](reference/stacks.md) for cross-platform stacks, and [refere",
+        "target_path": "reference/stacks.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 317,
+        "evidence": "acks.md](reference/stacks.md) for cross-platform stacks, and [reference/web.md](reference/web.md) for web apps and websites. A web project is either an app peop",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 299,
+        "evidence": "pps, [reference/stacks.md](reference/stacks.md) for cross-platform stacks, and [reference/web.md](reference/web.md) for web apps and websites. A web project is ",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 467,
+        "evidence": "n app people work in or a site that persuades people to act; [reference/web.md](reference/web.md) says how each is judged. Then read [reference/profiles.md](ref",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 449,
+        "evidence": "roject is either an app people work in or a site that persuades people to act; [reference/web.md](reference/web.md) says how each is judged. Then read [referenc",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 544,
+        "evidence": "d](reference/web.md) says how each is judged. Then read [reference/profiles.md](reference/profiles.md): per kind of artifact it names what to run, what to skip ",
+        "target_path": "reference/profiles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 521,
+        "evidence": "o act; [reference/web.md](reference/web.md) says how each is judged. Then read [reference/profiles.md](reference/profiles.md): per kind of artifact it names wha",
+        "target_path": "reference/profiles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 40,
+        "column": 499,
+        "evidence": "` (or `.unslopovich/visits/` before the merge), picked as [reference/report.md](reference/report.md) describes. Read that visit and use its scores as the before",
+        "target_path": "reference/report.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 40,
+        "column": 478,
+        "evidence": "slop-anything/visits/` (or `.unslopovich/visits/` before the merge), picked as [reference/report.md](reference/report.md) describes. Read that visit and use its",
+        "target_path": "reference/report.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 44,
+        "column": 209,
+        "evidence": "erns that are easy to skim past. It picks mobile or web rules from the nearest `package.json` that names a framework. With none, as on a plain HTML and CSS site",
+        "target_path": "scripts/package.json",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 44,
+        "column": 810,
+        "evidence": " 1,000,000 characters, so a clean run is not a clean repo; [reference/tells.md](reference/tells.md) lists them. Exit code 2 means it found something and printed",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 44,
+        "column": 790,
+        "evidence": "iles, and files over 1,000,000 characters, so a clean run is not a clean repo; [reference/tells.md](reference/tells.md) lists them. Exit code 2 means it found s",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 58,
+        "evidence": "8. **Diagnose.** Check the tells in [reference/tells.md](reference/tells.md) (and [reference/web.md](reference/web.md) for web) and performance with [reference/",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 38,
+        "evidence": "8. **Diagnose.** Check the tells in [reference/tells.md](reference/tells.md) (and [reference/web.md](reference/web.md) for web) and performance with [reference/",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 102,
+        "evidence": "k the tells in [reference/tells.md](reference/tells.md) (and [reference/web.md](reference/web.md) for web) and performance with [reference/performance.md](refer",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 84,
+        "evidence": "**Diagnose.** Check the tells in [reference/tells.md](reference/tells.md) (and [reference/web.md](reference/web.md) for web) and performance with [reference/per",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 177,
+        "evidence": ".md](reference/web.md) for web) and performance with [reference/performance.md](reference/performance.md), then score and write the report as [reference/report.",
+        "target_path": "reference/performance.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 151,
+        "evidence": "ls.md) (and [reference/web.md](reference/web.md) for web) and performance with [reference/performance.md](reference/performance.md), then score and write the re",
+        "target_path": "reference/performance.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 261,
+        "evidence": "rence/performance.md), then score and write the report as [reference/report.md](reference/report.md) describes. Rank anything that blocks or slows a task above ",
+        "target_path": "reference/report.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 45,
+        "column": 240,
+        "evidence": "/performance.md](reference/performance.md), then score and write the report as [reference/report.md](reference/report.md) describes. Rank anything that blocks o",
+        "target_path": "reference/report.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 46,
+        "column": 119,
+        "evidence": "gree a direction.** For `treat` and `style` only. Read [reference/treatment.md](reference/treatment.md). Call the case heavy, light, or healthy. For heavy, writ",
+        "target_path": "reference/treatment.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 46,
+        "column": 95,
+        "evidence": "w much to change, then agree a direction.** For `treat` and `style` only. Read [reference/treatment.md](reference/treatment.md). Call the case heavy, light, or ",
+        "target_path": "reference/treatment.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 46,
+        "column": 627,
+        "evidence": "ection also names the style and the tokens it changes, as [reference/styles.md](reference/styles.md) describes, and it always waits for the answer, whatever the",
+        "target_path": "reference/styles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 46,
+        "column": 606,
+        "evidence": " For `style`, the direction also names the style and the tokens it changes, as [reference/styles.md](reference/styles.md) describes, and it always waits for the",
+        "target_path": "reference/styles.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 47,
+        "column": 185,
+        "evidence": "ared components first, then screens, in the pass order [reference/treatment.md](reference/treatment.md) gives.",
+        "target_path": "reference/treatment.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 47,
+        "column": 161,
+        "evidence": " edit. Fix tokens and shared components first, then screens, in the pass order [reference/treatment.md](reference/treatment.md) gives.",
+        "target_path": "reference/treatment.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 53,
+        "column": 70,
+        "evidence": "The full catalog, with detector rule ids, is in [reference/tells.md](reference/tells.md); web-only tells are in [reference/web.md](reference/web.md). The ones t",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 53,
+        "column": 50,
+        "evidence": "The full catalog, with detector rule ids, is in [reference/tells.md](reference/tells.md); web-only tells are in [reference/web.md](reference/web.md). The ones t",
+        "target_path": "reference/tells.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 53,
+        "column": 132,
+        "evidence": "ference/tells.md](reference/tells.md); web-only tells are in [reference/web.md](reference/web.md). The ones that matter most:",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 53,
+        "column": 114,
+        "evidence": "ule ids, is in [reference/tells.md](reference/tells.md); web-only tells are in [reference/web.md](reference/web.md). The ones that matter most:",
+        "target_path": "reference/web.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 78,
+        "column": 64,
+        "evidence": "unslop-anything builds on ideas from four skills. [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0): a deterministic detector, ref",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 78,
+        "column": 218,
+        "evidence": "rministic detector, references loaded on demand, and scored reports. [Hallmark](https://github.com/Nutlope/hallmark) by Together AI (MIT): a floor that never be",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 78,
+        "column": 384,
+        "evidence": "aivers on the record, the neighbor test, and a fresh-context reviewer. [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, [@heydamir](https://x.c",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 78,
+        "column": 453,
+        "evidence": ". [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, [@heydamir](https://x.com/heydamir) (CC BY 4.0): deciding how much to change before changing",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 78,
+        "column": 611,
+        "evidence": "ng anything, the direction written before editing, and fixing in passes. [idnd](https://github.com/agnogad/i-dont-know-design) by agnogad (MIT), which lists thi",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      }
+    ],
+    "limitations": [
+      "Analyzer static_patterns_data_exfiltration status: degraded.",
+      "Analyzer static_patterns_tool_misuse status: degraded."
+    ],
+    "findings_before_filtering": 9,
+    "findings_after_filtering": 9,
+    "dependency_inspection": {
+      "enabled": false,
+      "status": "not_requested",
+      "mode": "static_local",
+      "locked_entries": 0,
+      "inspected_artifacts": 0,
+      "artifacts": []
+    }
+  }
+}
