@@ -20,3 +20,12 @@ The upload page needs these Vercel environment variables (Project â†’ Settings â
 | `GALLERY_SESSION_SECRET` | A random string of at least 32 characters used to sign the sign-in cookie. Changing it signs everyone out. |
 
 Sign-in is limited to 5 wrong attempts per 15 minutes for each IP address and function instance. For a limit across all instances, add a Vercel Firewall rate-limit rule for the path `/api/admin`.
+
+## Tech news (Insights page)
+
+The News section on `insights.html` lists technology and cyber security news, newest first, with Australia / World filters. Stories come from two places, merged together:
+
+- **`data/news.json`:** edit by hand (works on any host, including Bluehost). Instructions are at the top of the file.
+- **News admin page (on Vercel):** sign in at `/news-admin` with the same password as `/gallery-admin`, fill in the headline, a summary in your own words, the link to the original article, the source, the date, where (Australia or World) and the topic, then publish. Items are stored in the project's Vercel Blob store (`news/items.json`) and served by `api/news.js`. The page is not linked anywhere and is marked noindex.
+
+Each story links out to its original source. Write headlines and summaries in your own words; do not copy whole articles.

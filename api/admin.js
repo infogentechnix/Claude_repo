@@ -6,14 +6,22 @@
 //   POST   /api/admin?action=photo            raw JPEG/WebP body, header X-Photo-Width/Height
 //   POST   /api/admin?action=entries          body {date,title,category,location,summary,photos[]}
 //   DELETE /api/admin?action=entries&id=...   remove an entry and its photos
+//   GET    /news-admin                        -> login page or news page (rewritten to ?view=news)
+//   GET    /api/admin?action=news             list tech news items added here
+//   POST   /api/admin?action=news             body {title,summary,url,source,date,region,topic,take}
+//   DELETE /api/admin?action=news&id=...      remove a news item
 import { randomUUID } from 'node:crypto';
 import { configError, passwordMatches, sessionCookie, clearCookie, isAuthed, sameOrigin, rateLimited, json } from './_lib/auth.js';
 import { readEntries, writeEntries, savePhoto, deletePhotos, isOwnPhotoUrl, publicEntry, PHOTO_PREFIX, CATEGORIES } from './_lib/store.js';
 import { loginPage, adminPage } from './_lib/admin-page.js';
+import { readNews, writeNews, isAllowedLink, publicNews, REGIONS, TOPICS } from './_lib/news-store.js';
+import { newsPage } from './_lib/news-page.js';
 
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024; // Vercel functions accept bodies up to 4.5 MB.
 const MAX_PHOTOS_PER_ENTRY = 30;
 const MAX_ENTRIES = 500;
+const MAX_NEWS = 300;
+const NEWS_DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const DATE_RE = /^(\d{4})(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
 
 const PAGE_HEADERS = {
@@ -91,6 +99,62 @@ async function saveWithRetry(change) {
   return { error: 'Could not save. Please try again.' };
 }
 
+function validateNews(body) {
+  if (!body || typeof body !== 'object') return { error: 'Missing details.' };
+  const title = text(body.title, 160);
+  const summary = text(body.summary, 400);
+  const source = text(body.source, 80);
+  const url = text(body.url, 500);
+  const date = text(body.date, 10);
+  if (!title || !summary || !source || !url || !date) return { error: 'Fill in the headline, summary, link, source and date.' };
+  if (!NEWS_DATE_RE.test(date)) return { error: 'Date must look like 2026-12-15.' };
+  if (!isAllowedLink(url)) return { error: 'The link must start with https://, or be one of our blog pages.' };
+  const region = REGIONS.includes(body.region) ? body.region : '';
+  const topic = TOPICS.includes(body.topic) ? body.topic : '';
+  if (!region || !topic) return { error: 'Pick where and the topic.' };
+  return { item: { id: randomUUID(), createdAt: new Date().toISOString(), date, title, summary, source, url, region, topic, take: text(body.take, 300) } };
+}
+
+async function saveNewsWithRetry(change) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const { items, etag } = await readNews();
+    const next = change(items);
+    if (next.error) return next;
+    try {
+      await writeNews(next.items, etag);
+      return next;
+    } catch (err) {
+      if (attempt === 1 || !/precondition|already exists/i.test(String(err && err.message))) throw err;
+    }
+  }
+  return { error: 'Could not save. Please try again.' };
+}
+
+async function handleNews(request, url) {
+  if (request.method === 'GET') {
+    const { items } = await readNews();
+    return json({ items });
+  }
+  if (request.method === 'POST') {
+    let body;
+    try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+    const { item, error } = validateNews(body);
+    if (error) return json({ error }, 400);
+    const result = await saveNewsWithRetry((items) =>
+      items.length >= MAX_NEWS ? { error: `The news list is full (${MAX_NEWS} items). Delete some old ones first.` } : { items: [...items, item] });
+    if (result.error) return json({ error: result.error }, 400);
+    return json({ item: publicNews(item) }, 201);
+  }
+  if (request.method === 'DELETE') {
+    const id = url.searchParams.get('id') || '';
+    const result = await saveNewsWithRetry((items) =>
+      items.some((n) => n.id === id) ? { items: items.filter((n) => n.id !== id) } : { error: 'That news item no longer exists.' });
+    if (result.error) return json({ error: result.error }, 404);
+    return json({ ok: true });
+  }
+  return json({ error: 'Not found.' }, 404);
+}
+
 async function handle(request) {
   const url = new URL(request.url);
   const action = url.searchParams.get('action') || '';
@@ -99,6 +163,11 @@ async function handle(request) {
   if (method === 'GET' && url.searchParams.get('view') === 'page') {
     const problem = configError();
     const html = isAuthed(request) ? adminPage(CATEGORIES) : loginPage(problem);
+    return new Response(html, { headers: PAGE_HEADERS });
+  }
+  if (method === 'GET' && url.searchParams.get('view') === 'news') {
+    const problem = configError();
+    const html = isAuthed(request) ? newsPage(REGIONS, TOPICS) : loginPage(problem, 'news');
     return new Response(html, { headers: PAGE_HEADERS });
   }
 
@@ -125,6 +194,7 @@ async function handle(request) {
   }
 
   if (method === 'POST' && action === 'photo') return handlePhoto(request);
+  if (action === 'news') return handleNews(request, url);
 
   if (method === 'POST' && action === 'entries') {
     let body;
