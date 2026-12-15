@@ -4,7 +4,7 @@
    (drawn by js/social.js). WhatsApp below always shows as an icon too. */
 window.SITE_SETTINGS = {
   social: {
-    youtube: '',
+    youtube: 'https://www.youtube.com/@infogentechnix',
     instagram: '',
     facebook: '',
     linkedin: 'https://www.linkedin.com/company/144260204/',
