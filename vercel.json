@@ -55,6 +55,19 @@
       ]
     },
     {
+      "source": "/news-admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
         {
@@ -68,6 +81,10 @@
     {
       "source": "/gallery-admin",
       "destination": "/api/admin?view=page"
+    },
+    {
+      "source": "/news-admin",
+      "destination": "/api/admin?view=news"
     }
   ]
 }

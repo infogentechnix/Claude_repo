@@ -1,5 +1,5 @@
 // HTML for /gallery-admin. Served by api/admin.js only: the upload form is sent only after sign-in.
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const LABELS = { milestone: 'Milestones', team: 'Team', event: 'Events', project: 'Projects', community: 'Community' };
 
@@ -58,17 +58,23 @@ progress{width:100%;height:8px;margin-top:12px;accent-color:var(--violet)}
 @media (max-width:640px){.grid{grid-template-columns:1fr}.item{flex-wrap:wrap}}
 `;
 
-const head = (title) => `<!DOCTYPE html>
+export const head = (title) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow"><title>${title}</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><style>${CSS}</style></head>`;
 
-export function loginPage(problem) {
-  return `${head('Gallery admin | Infogentechnix')}
+const LOGIN_TEXT = {
+  gallery: { title: 'Gallery admin', lead: 'Sign in to add photos to the gallery.' },
+  news: { title: 'News admin', lead: 'Sign in to add tech news to the Insights page.' }
+};
+
+export function loginPage(problem, kind = 'gallery') {
+  const t = LOGIN_TEXT[kind] || LOGIN_TEXT.gallery;
+  return `${head(t.title + ' | Infogentechnix')}
 <body><main class="wrap"><div class="login panel">
 <a class="brand" href="/"><img src="/assets/logo-mark.png" alt="" width="64" height="30">Infogentechnix</a>
-<h1 style="margin-top:22px">Gallery admin</h1>
-<p class="lead">Sign in to add photos to the gallery.</p>
+<h1 style="margin-top:22px">${t.title}</h1>
+<p class="lead">${t.lead}</p>
 ${problem ? `<p class="msg err" role="alert">This page is not set up yet: ${esc(problem)}</p>` : ''}
 <form id="login">
 <label for="pw">Password</label>

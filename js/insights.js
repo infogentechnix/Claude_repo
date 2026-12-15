@@ -1,4 +1,4 @@
-/* Renders success stories and shorts on insights.html from data/insights.json.
+/* Renders tech news (data/news.json + /api/news), success stories and shorts (data/insights.json) on insights.html.
    All text is inserted with textContent, never as HTML. */
 (() => {
   const preview = new URLSearchParams(location.search).has('preview');
@@ -129,6 +129,95 @@
     });
     root.hidden = false;
   }
+
+  // ---------- Tech news ----------
+  const NEWS_DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const LOCAL_PAGE = /^[a-z0-9-]+\.html$/;
+  const REGION = { australia: 'Australia', world: 'World' };
+  const TOPIC = { cyber: 'Cyber security', ai: 'AI', cloud: 'Cloud', business: 'Business IT', tech: 'Technology' };
+  const NEWS_PAGE = 6;
+  const safeLink = v => {
+    const u = str(v);
+    if (LOCAL_PAGE.test(u)) return u;
+    try { return new URL(u).protocol === 'https:' ? u : ''; } catch (_) { return ''; }
+  };
+  const newsReady = n => !!(str(n.title) && str(n.summary) && safeLink(n.url) && NEWS_DATE.test(str(n.date)));
+  const fmtDate = d => {
+    const [y, m, day] = d.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  };
+
+  function newsCard(n) {
+    const card = el('article', 'news-card');
+    const top = el('div', 'news-top');
+    const region = REGION[n.region] ? n.region : 'world';
+    top.appendChild(el('span', 'chip region-' + region, REGION[region]));
+    if (TOPIC[n.topic]) top.appendChild(el('span', 'chip topic', TOPIC[n.topic]));
+    const t = el('time', null, fmtDate(str(n.date))); t.dateTime = str(n.date);
+    top.appendChild(t);
+    card.appendChild(top);
+    const url = safeLink(n.url), external = !LOCAL_PAGE.test(url);
+    const h = el('h3'); const a = el('a', null, str(n.title)); a.href = url;
+    if (external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    h.appendChild(a); card.appendChild(h);
+    card.appendChild(el('p', null, str(n.summary)));
+    if (str(n.take)) { const tk = el('p', 'take'); tk.appendChild(el('strong', null, 'Our take: ')); tk.appendChild(document.createTextNode(str(n.take))); card.appendChild(tk); }
+    const foot = el('div', 'news-foot');
+    const src = el('a', 'src-link'); src.href = url;
+    if (external) { src.target = '_blank'; src.rel = 'noopener noreferrer'; }
+    src.textContent = 'Read at ' + (str(n.source) || 'source');
+    if (external) src.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+    src.appendChild(icon('i-arrow'));
+    foot.appendChild(src);
+    if (LOCAL_PAGE.test(str(n.related))) { const r = el('a', 'guide', 'Read our guide'); r.href = str(n.related); foot.appendChild(r); }
+    card.appendChild(foot);
+    return card;
+  }
+
+  function renderNews(items, root, filters) {
+    const seen = new Set();
+    const all = items.filter(n => n && (preview || n.published === true) && newsReady(n))
+      .filter(n => { const k = safeLink(n.url) + '|' + str(n.title); if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => str(b.date).localeCompare(str(a.date)));
+    if (!all.length) return false;
+    let region = 'all', shown = NEWS_PAGE;
+    const grid = el('div', 'news-grid');
+    const more = el('button', 'btn btn-ghost btn-sm news-more', 'Show more news'); more.type = 'button';
+    const status = el('p', 'sr-only'); status.setAttribute('aria-live', 'polite');
+    const draw = () => {
+      const list = all.filter(n => region === 'all' || (REGION[n.region] ? n.region : 'world') === region);
+      grid.replaceChildren(...list.slice(0, shown).map(newsCard));
+      more.hidden = list.length <= shown;
+      status.textContent = 'Showing ' + Math.min(shown, list.length) + ' of ' + list.length + ' news stories';
+    };
+    more.addEventListener('click', () => { shown += NEWS_PAGE; draw(); });
+    if (filters) {
+      filters.replaceChildren();
+      [['all', 'All news'], ['australia', 'Australia'], ['world', 'World']].forEach(([k, label]) => {
+        const b = el('button', 'filter', label); b.type = 'button'; b.setAttribute('aria-pressed', String(k === region));
+        b.addEventListener('click', () => {
+          region = k; shown = NEWS_PAGE;
+          filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          draw();
+        });
+        filters.appendChild(b);
+      });
+      filters.hidden = false;
+    }
+    draw();
+    root.replaceChildren(grid, more, status);
+    return true;
+  }
+
+  const getJSON = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  // data/news.json works on any host; /api/news only exists on the Vercel site (stories added at /news-admin).
+  Promise.allSettled([getJSON('data/news.json'), getJSON('/api/news')]).then(([file, api]) => {
+    const items = [];
+    if (file.status === 'fulfilled' && Array.isArray(file.value.items)) items.push(...file.value.items);
+    if (api.status === 'fulfilled' && Array.isArray(api.value.items)) items.push(...api.value.items);
+    const root = document.getElementById('news-list');
+    if (root && renderNews(items, root, document.getElementById('news-filters'))) window.observeReveal && window.observeReveal(root);
+  });
 
   renderFollow(document.getElementById('follow'));
   if (preview) document.querySelectorAll('[data-preview-note]').forEach(n => { n.hidden = false; });
