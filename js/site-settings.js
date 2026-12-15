@@ -7,7 +7,7 @@ window.SITE_SETTINGS = {
     youtube: '',
     instagram: '',
     facebook: '',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/company/144260204/',
     x: '',
     tiktok: ''
   },
