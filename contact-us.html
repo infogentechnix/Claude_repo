@@ -180,6 +180,11 @@
 </div>
 </div>
 </div>
+<div class="mt-8 bg-white rounded-lg p-6 shadow-md" data-social-wrap hidden>
+<h3 class="font-semibold mb-1">Follow &amp; message us</h3>
+<p class="text-sm text-gray-500">Chat on WhatsApp or follow our updates.</p>
+<ul class="social" data-social aria-label="Infogentechnix on social media" hidden></ul>
+</div>
 </div>
 
 <div class="lg:col-span-2">
@@ -209,17 +214,24 @@
 </div>
 </div>
 <div class="mb-6">
-<label class="block text-sm font-semibold mb-2" for="contact-us-service">Service of Interest *</label>
+<label class="block text-sm font-semibold mb-2" for="contact-us-service">Which service is your enquiry about? *</label>
 <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent outline-none" id="contact-us-service" name="service" required="">
 <option value="">Select a service</option>
-<option value="software">Custom Software Development</option>
-<option value="website">Website Development</option>
-<option value="mobile">Mobile App Development</option>
-<option value="cloud">Cloud Migration Services</option>
-<option value="hardware">IT Hardware &amp; Software Reselling</option>
-<option value="recycling">Hardware Recycling &amp; Digital Donation</option>
-<option value="ai">AI Integration Services</option>
-<option value="other">Other</option>
+<optgroup label="Our services">
+<option data-key="ai" value="AI Integration Services">AI Integration Services</option>
+<option data-key="software" value="Custom Software Development">Custom Software Development</option>
+<option data-key="website" value="Website Development">Website Development</option>
+<option data-key="mobile" value="Mobile App Development">Mobile App Development</option>
+<option data-key="cloud" value="Cloud Migration Services">Cloud Migration Services</option>
+<option data-key="hardware" value="IT Hardware &amp; Software Reselling">IT Hardware &amp; Software Reselling</option>
+<option data-key="recycling" value="Hardware Recycling &amp; Digital Donation">Hardware Recycling &amp; Digital Donation</option>
+</optgroup>
+<optgroup label="Other enquiries">
+<option data-key="partners" value="Partner products">Partner products</option>
+<option data-key="support" value="Support for an existing project or client">Support for an existing project or client</option>
+<option data-key="general" value="General enquiry / not sure yet">General enquiry / not sure yet</option>
+<option data-key="other" value="Other">Other</option>
+</optgroup>
 </select>
 </div>
 <div class="mb-6">
@@ -235,7 +247,7 @@
                                     enquiry.
                                 </p>
 <p aria-live="polite" class="mt-4 p-4 rounded-lg border border-purple-200 bg-purple-50 text-purple-900 text-sm" data-form-status="" hidden="" role="status"></p>
-<p aria-live="polite" class="form-status" data-form-status="" hidden="" role="status"></p></form>
+</form>
 </div>
 </div>
 </div>
@@ -256,7 +268,7 @@
           <a href="tel:+61410824546" data-cta="phone"><svg aria-hidden="true"><use href="#i-phone-call"/></svg>+61 410 824 546</a>
           <a href="mailto:info@infogentechnix.com" data-cta="email"><svg aria-hidden="true"><use href="#i-mail"/></svg>info@infogentechnix.com</a>
         </div>
-        <ul class="social" id="social" aria-label="Infogentechnix on social media" hidden></ul>
+        <ul class="social" id="social" data-social aria-label="Infogentechnix on social media" hidden></ul>
       </div>
       <nav aria-label="Company"><h2>Company</h2><ul><li><a href="about-us.html">About us</a></li><li><a href="industries.html">Industries</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="projects.html">Projects</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="insights.html">Insights</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact-us.html">Contact us</a></li></ul></nav>
       <nav aria-label="Services"><h2>Services</h2><ul><li><a href="custom-software-development.html">Custom software</a></li><li><a href="website-development.html">Website development</a></li><li><a href="mobile-app-development.html">Mobile apps</a></li><li><a href="cloud-migration-services.html">Cloud migration</a></li><li><a href="it-hardware-software-reselling.html">Hardware &amp; software</a></li><li><a href="ai-integration-services.html">AI integration</a></li></ul></nav>
@@ -271,12 +283,19 @@
 </footer>
 
 <script src="js/site-settings.js"></script>
+<script src="js/social.js"></script>
 <script src="js/site.js"></script>
 <script src="js/whatsapp.js"></script>
 <script type="module" src="js/scene3d.js"></script>
 <script src="js/forms.js"></script>
 <script>
-InfogenForms.attach(document.getElementById('contact-form'), { subject: 'Website enquiry', formName: 'contact-form' });
+// Pre-select the service when the visitor came from a service page (contact-us.html?service=website)
+(() => {
+  const key = new URLSearchParams(location.search).get('service');
+  const opt = key && document.querySelector('#contact-us-service option[data-key="' + key.replace(/[^a-z-]/g, '') + '"]');
+  if (opt) opt.selected = true;
+})();
+InfogenForms.attach(document.getElementById('contact-form'), { subject: 'Website enquiry', subjectField: 'service', formName: 'contact-form' });
 </script>
 </body>
 </html>
