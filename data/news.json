@@ -1,0 +1,168 @@
+{
+  "_howto": [
+    "Tech news on insights.html (the News section) is read from this file, plus anything added at /news-admin on the Vercel site.",
+    "To add a story here: copy an entry, set \"published\": true, and fill in every field. Newest dates show first.",
+    "date: YYYY-MM-DD. region: \"australia\" or \"world\". topic: \"cyber\", \"ai\", \"cloud\", \"business\" or \"tech\".",
+    "url: the original article (must start with https://), or one of our blog pages such as blog-example.html.",
+    "Write the title and summary in your own words; never paste the original article. \"take\" is optional: one or two sentences on what it means for Australian businesses.",
+    "related: optional, one of our blog pages (e.g. blog-example.html) to show as a \"Read our guide\" link."
+  ],
+  "items": [
+    {
+      "published": true,
+      "date": "2026-12-12",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "Woolworths restores in-store rewards while online shopping stays offline",
+      "summary": "Woolworths says the attacks on its systems were criminal. Stores and in-store payments are working and Everyday Rewards dollars can be redeemed in store again, but online shopping for Woolworths, BIG W and MILKRUN remains offline.",
+      "source": "Woolworths Group",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+      "take": "Expect scam emails and texts that mention Woolworths orders or rewards. Remind staff and customers not to click links in unexpected messages.",
+      "related": "blog-australia-cyber-attack-wave-december-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-10",
+      "region": "australia",
+      "topic": "ai",
+      "title": "Tony Burke: cyber attacks are a 'certain' part of life in the age of AI",
+      "summary": "The Home Affairs Minister says AI has cut the time to find and exploit a weakness from years to under an hour, and urged companies to put security ahead of uninterrupted service.",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-10/tony-burke-ai-cyber-attacks/107482572",
+      "take": "",
+      "related": "blog-australia-cyber-attack-wave-december-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-10",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "ASD warns of active exploitation of a critical Microsoft .NET flaw",
+      "summary": "ASD says Australian organisations are being attacked through CVE-2026-142748, a flaw that can let an attacker run code on a vulnerable web server. Exchange, SharePoint and custom ASP.NET apps may be exposed.",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+      "take": "If you run a Windows web server, install Microsoft's December updates now.",
+      "related": "blog-dotnet-nemesiis-patch-fast.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-09",
+      "region": "world",
+      "topic": "cyber",
+      "title": "UK NCSC: patch or isolate servers affected by the .NET 'NemesIIS' flaw",
+      "summary": "The UK National Cyber Security Centre says it is aware of active exploitation and lists affected .NET Framework versions, with steps to isolate systems that cannot be updated straight away.",
+      "source": "UK NCSC",
+      "url": "https://ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+      "take": "",
+      "related": "blog-dotnet-nemesiis-patch-fast.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-08",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "Australia Post breach exposes data of about 5 million customers",
+      "summary": "An intruder accessed sender and receiver details for about 5 million customers and employment records for 335,000 current and former staff. Australia Post says no banking, card or ID data was involved.",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284",
+      "take": "",
+      "related": "blog-australia-cyber-attack-wave-december-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-07",
+      "region": "world",
+      "topic": "cyber",
+      "title": "Munich Re begins restoring services after taking systems offline worldwide",
+      "summary": "After attacks on several group companies, Munich Re took all internet-facing systems offline, including at ERGO and MEAG, and has started a staged restart.",
+      "source": "Munich Re",
+      "url": "https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html",
+      "take": "",
+      "related": "blog-global-cyber-attacks-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-07",
+      "region": "world",
+      "topic": "cyber",
+      "title": "LG Energy Solution halts global battery production after a cyberattack",
+      "summary": "South Korea's largest battery maker shut down its global network after detecting an external attack. Seven of its 15 plants resumed the next day.",
+      "source": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/12/7/south-koreas-lg-battery-plants-hit-by-cyberattack-what-we-know",
+      "take": "",
+      "related": "blog-global-cyber-attacks-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-05",
+      "region": "world",
+      "topic": "ai",
+      "title": "OpenAI and Anthropic confirm AI found weaknesses in internet cryptography",
+      "summary": "Both companies say their unreleased models independently found weaknesses in some widely used cryptography. They say there is no immediate threat to the public, and post-quantum standards are not affected.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "take": "",
+      "related": "blog-ai-cryptography-findings-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-04",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "Reuters: Australian cyber breaches mount in 2026",
+      "summary": "A running list of the Australian companies that reported cyber incidents this year, from Origin Energy and Flight Centre to Woolworths and Monash IVF.",
+      "source": "Reuters via Yahoo News",
+      "url": "https://www.yahoo.com/news/world/articles/factbox-australian-cyber-breaches-mount-044218607.html",
+      "take": "",
+      "related": "blog-australia-cyber-attack-wave-december-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-03",
+      "region": "world",
+      "topic": "cyber",
+      "title": "NSA tells national security systems to speed up post-quantum migration",
+      "summary": "The US NSA cited frontier AI discoveries as a significant threat to cryptography and asked national security system owners to prioritise quantum-resistant algorithms now.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "take": "",
+      "related": "blog-ai-cryptography-findings-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-12-03",
+      "region": "world",
+      "topic": "ai",
+      "title": "DoorDash says attackers used AI tools in a data breach",
+      "summary": "Attackers used automated AI tools to exploit a vulnerability and access names, emails, phone numbers and delivery addresses. DoorDash says passwords and payment details were not exposed.",
+      "source": "BleepingComputer",
+      "url": "https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack",
+      "take": "",
+      "related": "blog-global-cyber-attacks-2026.html"
+    },
+    {
+      "published": true,
+      "date": "2026-11-26",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "Flight Centre investigates breach of a third-party accommodation system",
+      "summary": "Names and travel details, and in a small share of records passport and contact details, may have been exposed through a supplier's booking platform.",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-11-26/flight-centre-investigating-cyber-breach-passports-details/107432534",
+      "take": "Your suppliers hold your customers' data too. Know which ones, and what they would tell you after a breach.",
+      "related": "blog-third-party-supply-chain-risk.html"
+    },
+    {
+      "published": true,
+      "date": "2026-10-27",
+      "region": "australia",
+      "topic": "cyber",
+      "title": "ASD's Annual Cyber Threat Report: over 82,000 cybercrime reports",
+      "summary": "ASD received more than 82,000 cybercrime reports and responded to over 1,500 incidents in 2025-26, up 20%. It warns AI is reducing the effort needed to find and exploit vulnerabilities.",
+      "source": "cyber.gov.au",
+      "url": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review",
+      "take": "",
+      "related": ""
+    }
+  ]
+}
