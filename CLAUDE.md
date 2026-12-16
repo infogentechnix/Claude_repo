@@ -118,3 +118,11 @@ The `launch-security-locks` skill (`.claude/skills/launch-security-locks/`) is m
 - `.claude/hooks/security-locks-deploy-gate.py` (PreToolUse) blocks deploy/publish commands (vercel, netlify, firebase, wrangler, fly, railway, supabase db push, npm publish, `npm run deploy`, git push to heroku/production, gcloud, eb, ...) and the Vercel/Supabase deploy MCP tools until a PASS/ACCEPTED record matches the exact code state being deployed. `SECURITY_LOCKS_GATE=off` disables it; only use that if the user explicitly asks.
 - A leaked key (lock 17) counts as fixed only once it is revoked and replaced at the provider; rewriting git history is not enough.
 - Reports and the audit log live in the gitignored `.claude/security-locks/`; never commit them. Tests: `python3 -m pytest .claude/skills/launch-security-locks/tests -q`.
+
+## Cloudflare Workers Builds (`whatsapp-crm`)
+
+The Cloudflare Worker `whatsapp-crm` (a Next.js app built with `opennextjs-cloudflare`) builds from this repo. Its source is the `whatsapp-crm/` folder on the `claude/laughing-planck-vib2b7` branch. That branch is its production branch: a push there runs `npx wrangler deploy`.
+
+- Preview builds (`npx wrangler preview`) run on any other branch only when a push changes a file under `whatsapp-crm/`. The preview default and every existing preview have the build watch path `whatsapp-crm/*`, set on 2026-12-16. Before that they used `*`, so every branch and PR started a build that failed with "root directory not found".
+- The production settings still watch `*`.
+- Settings are in the Cloudflare dashboard under Workers & Pages > `whatsapp-crm` > Settings > Build, or in the API at `/accounts/{account_id}/builds/workers/{script_tag}` and its `previews/{preview_id}` paths.
