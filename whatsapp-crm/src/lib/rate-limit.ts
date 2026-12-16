@@ -25,6 +25,14 @@ export function signUpLimits(ip: string): Limit[] {
   return [{ scope: "signup:ip", value: ip, max: 5, windowSeconds: ONE_HOUR }];
 }
 
+/** Password-reset emails: a few per address and per network each hour. */
+export function resetLimits(email: string, ip: string): Limit[] {
+  return [
+    { scope: "reset:email", value: email.trim().toLowerCase(), max: 3, windowSeconds: ONE_HOUR },
+    { scope: "reset:ip", value: ip, max: 10, windowSeconds: ONE_HOUR },
+  ];
+}
+
 export function keyHash(limit: Pick<Limit, "scope" | "value">): string {
   return createHash("sha256").update(`${limit.scope}:${limit.value}`).digest("hex");
 }

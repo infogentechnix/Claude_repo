@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import Link from "next/link";
 import { Suspense } from "react";
 import {
   addAutoReply,
@@ -45,6 +46,12 @@ async function Settings() {
   return (
     <div className="max-w-3xl space-y-6">
       {!manager && <p className="rounded bg-amber-50 p-3 text-sm text-amber-800">Only owners and admins can change settings.</p>}
+
+      <Section title="Your account" hint={`Signed in as ${session.email}.`}>
+        <Link href="/reset-password" className="text-sm font-medium text-emerald-700 underline underline-offset-4">
+          Change password
+        </Link>
+      </Section>
 
       <Section title="WhatsApp numbers" hint="Tokens are checked with Meta, then stored encrypted; nobody can read them back.">
         <ul className="divide-y text-sm">

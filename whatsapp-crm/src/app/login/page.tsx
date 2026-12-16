@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { signIn, signUp } from "@/app/actions/auth";
+import { requestPasswordReset, signIn, signUp } from "@/app/actions/auth";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { inputClass } from "@/components/styles";
 
@@ -27,8 +27,10 @@ function Fields({ signup }: { signup?: boolean }) {
 }
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
-  const { mode } = await searchParams;
+  const { mode, error } = await searchParams;
   const signup = mode === "signup";
+  const forgot = mode === "forgot";
+  const linkFailed = error === "link";
   return (
     <div className="grid min-h-screen bg-lp-paper text-lp-ink lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden overflow-hidden bg-lp-forest p-12 text-lp-paper lg:flex lg:flex-col lg:justify-between">
@@ -48,28 +50,54 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             ← WhatsApp CRM
           </Link>
           <div>
-            <h1 className="font-display text-4xl">{signup ? "Create your account" : "Welcome back"}</h1>
+            <h1 className="font-display text-4xl">
+              {signup ? "Create your account" : forgot ? "Reset your password" : "Welcome back"}
+            </h1>
             <p className="mt-2 text-sm text-lp-muted">
-              {signup ? "We'll email you a link to confirm your address." : "Sign in to your team's inbox."}
+              {signup
+                ? "We'll email you a link to confirm your address."
+                : forgot
+                  ? "We'll email you a link to choose a new password."
+                  : "Sign in to your team's inbox."}
             </p>
           </div>
+
+          {linkFailed && (
+            <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              That link has expired, was already used, or was opened in a different browser. Request a new one below
+              and open it in this browser.
+            </p>
+          )}
 
           {signup ? (
             <ActionForm action={signUp} className="space-y-4 rounded-2xl border border-lp-ink/10 bg-white p-6 shadow-sm">
               <Fields signup />
               <SubmitButton>Create account</SubmitButton>
             </ActionForm>
+          ) : forgot ? (
+            <ActionForm action={requestPasswordReset} className="space-y-4 rounded-2xl border border-lp-ink/10 bg-white p-6 shadow-sm">
+              <label className="block text-sm font-medium">
+                Email
+                <input name="email" type="email" required autoComplete="email" className={`mt-1 ${inputClass}`} />
+              </label>
+              <SubmitButton>Email me a reset link</SubmitButton>
+            </ActionForm>
           ) : (
             <ActionForm action={signIn} className="space-y-4 rounded-2xl border border-lp-ink/10 bg-white p-6 shadow-sm">
               <Fields />
-              <SubmitButton>Sign in</SubmitButton>
+              <div className="flex items-center justify-between gap-3">
+                <SubmitButton>Sign in</SubmitButton>
+                <Link href="/login?mode=forgot" className="text-sm font-medium text-lp-forest underline underline-offset-4">
+                  Forgot password?
+                </Link>
+              </div>
             </ActionForm>
           )}
 
           <p className="text-center text-sm text-lp-muted">
-            {signup ? (
+            {signup || forgot ? (
               <>
-                Already have an account?{" "}
+                {forgot ? "Remembered it?" : "Already have an account?"}{" "}
                 <Link href="/login" className="font-medium text-lp-forest underline underline-offset-4">
                   Sign in
                 </Link>

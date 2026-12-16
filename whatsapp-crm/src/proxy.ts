@@ -26,6 +26,14 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
   const path = request.nextUrl.pathname;
+  // If Supabase falls back to the Site URL, its email link arrives as "/?code=…".
+  if (path === "/" && request.nextUrl.searchParams.has("code")) {
+    const confirm = request.nextUrl.clone();
+    confirm.pathname = "/auth/confirm";
+    confirm.search = "";
+    confirm.searchParams.set("code", request.nextUrl.searchParams.get("code") ?? "");
+    return NextResponse.redirect(confirm);
+  }
   // "/" is the public landing page (exact match only; it redirects signed-in users to /inbox).
   const isPublic = path === "/" || PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 

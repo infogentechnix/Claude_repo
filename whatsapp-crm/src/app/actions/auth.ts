@@ -3,7 +3,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { clientIp, keyHash, overLimit, signInLimits, signUpLimits, type HitStore } from "@/lib/rate-limit";
+import { confirmUrl, siteOrigin } from "@/lib/auth-links";
+import { clientIp, keyHash, overLimit, resetLimits, signInLimits, signUpLimits, type HitStore } from "@/lib/rate-limit";
 import { adminClient, userClient } from "@/lib/supabase/server";
 import type { ActionState } from "./types";
 
@@ -59,10 +60,50 @@ export async function signUp(_: ActionState, form: FormData): Promise<ActionStat
   }
 
   const supabase = await userClient();
-  const { data, error } = await supabase.auth.signUp(parsed.data);
+  const emailRedirectTo = confirmUrl(siteOrigin(process.env.SITE_URL, await headers()), "/onboarding");
+  const { data, error } = await supabase.auth.signUp({ ...parsed.data, options: { emailRedirectTo } });
   if (error) return { error: "Could not sign up. Try another email or a stronger password." };
   if (!data.session) return { ok: "Check your inbox to confirm your email, then sign in." };
   redirect("/onboarding");
+}
+
+const RESET_SENT = "If that email has an account, we've sent a link to reset the password. Open it in this browser.";
+
+export async function requestPasswordReset(_: ActionState, form: FormData): Promise<ActionState> {
+  const parsed = z.object({ email: z.email().max(254) }).safeParse({ email: form.get("email") });
+  if (!parsed.success) return { error: "Enter a valid email." };
+
+  const h = await headers();
+  if (await overLimit(limiterStore(), resetLimits(parsed.data.email, clientIp(h)))) return { error: TOO_MANY };
+
+  const supabase = await userClient();
+  const redirectTo = confirmUrl(siteOrigin(process.env.SITE_URL, h), "/reset-password");
+  // The same answer whether or not the address has an account, so the form
+  // does not reveal who uses the app. Supabase errors are not shown either.
+  await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo });
+  return { ok: RESET_SENT };
+}
+
+const newPassword = z
+  .object({
+    password: z.string().min(10, "Use at least 10 characters").max(128),
+    confirm: z.string(),
+  })
+  .refine((v) => v.password === v.confirm, { message: "The two passwords do not match." });
+
+export async function updatePassword(_: ActionState, form: FormData): Promise<ActionState> {
+  const parsed = newPassword.safeParse({ password: form.get("password"), confirm: form.get("confirm") });
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Invalid password" };
+
+  const supabase = await userClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Your reset link has expired. Request a new one from the sign-in page." };
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error?.code === "same_password") return { error: "Choose a password you have not used here before." };
+  if (error?.code === "weak_password") return { error: "That password is too weak. Try a longer one." };
+  if (error) return { error: "Could not change the password. Request a new reset link and try again." };
+  redirect("/inbox");
 }
 
 export async function signOut() {
