@@ -110,6 +110,13 @@ npm run build
   (required in NSW and the ACT under workplace surveillance laws).
 - This is product design, not legal advice; have the terms and privacy policy reviewed before launch.
 
+## Rolling back the leads dashboard (migration 0006)
+1. Redeploy the app from before it: `git revert <the leads commit>` and push (or roll back to the previous
+   version in Cloudflare > Workers > whatsapp-crm > Deployments). The old app ignores the new columns, so
+   it works with the database as it is; you can stop here and keep the data.
+2. Only if you also want the data gone: run `supabase/rollback/0006_leads_down.sql` in the Supabase SQL
+   editor. It deletes lead sources, won/lost, consent records and lead history. Export them first if needed.
+
 ## Roadmap ideas
 Broadcasts to a tag segment (templates only, with opt-out respected), media messages, saved quick
 replies, AI-suggested replies and lead scoring (using this repo's `openrouter/` or `kimi/` clients),

@@ -174,3 +174,38 @@ describe("dashboard", () => {
     ).rejects.toThrow(/permission denied/);
   });
 });
+
+describe("rollback script", () => {
+  it("removes 0006 cleanly and leaves the pre-0006 app working", async () => {
+    const { readFileSync } = await import("node:fs");
+    const path = await import("node:path");
+    const rb = await bootDb();
+    await addUser(rb, OWNER, "owner@example.com");
+    const wsId = await as(rb, "authenticated", OWNER, async (q) => (await q<{ id: string }>("select public.create_workspace('Rollback Co') as id"))[0].id);
+    await as(rb, "authenticated", OWNER, (q) =>
+      q("insert into public.contacts (workspace_id, wa_id, lead_source, consent_basis, consent_method) values ($1,'61400000099','website','express','web form')", [wsId]),
+    );
+    await rb.exec(readFileSync(path.resolve(__dirname, "../supabase/rollback/0006_leads_down.sql"), "utf8"));
+
+    const cols = await rb.query<{ column_name: string }>(
+      "select column_name from information_schema.columns where table_schema='public' and table_name in ('contacts','pipeline_stages') and column_name in ('lead_source','consent_basis','outcome')",
+    );
+    expect(cols.rows).toHaveLength(0);
+    const tbl = await rb.query("select to_regclass('public.lead_events') as t");
+    expect((tbl.rows[0] as { t: unknown }).t).toBeNull();
+
+    // What the old app does still works: new workspace, contact insert/update, inbound message.
+    const ws2 = await as(rb, "authenticated", OWNER, async (q) => (await q<{ id: string }>("select public.create_workspace('After') as id"))[0].id);
+    const [c] = await as(rb, "authenticated", OWNER, (q) =>
+      q<{ id: string }>("insert into public.contacts (workspace_id, wa_id, name) values ($1,'61400000098','Kim') returning id", [ws2]),
+    );
+    await as(rb, "authenticated", OWNER, (q) => q("update public.contacts set deal_value = 10 where id = $1", [c.id]));
+    await as(rb, "service_role", null, (q) =>
+      q("insert into public.whatsapp_accounts (workspace_id, phone_number_id, waba_id) values ($1,'444444','99999')", [ws2]),
+    );
+    const r = await as(rb, "service_role", null, async (q) =>
+      (await q<{ r: { ok: boolean } }>("select public.ingest_inbound('444444','61400000097','Lee','wamid.R1','text','hi',now(),null) as r"))[0].r,
+    );
+    expect(r.ok).toBe(true);
+  });
+});
