@@ -42,3 +42,11 @@ The findings in the rest of the upstream repo cover files that were not vendored
 - The detector flags the upstream slop fixtures and passes the clean fixtures.
 
 Rescan before updating: `bash skillspector/scan.sh https://github.com/erkamyaman/unslop-anything.git`.
+
+## SARIF evidence (2026-12-16)
+
+`unslop-anything-2026-12-16.sarif` is SkillSpector 2.13.9's SARIF 2.1.0 output for the vendored folder:
+`skillspector scan .claude/skills/unslop-anything --no-llm --format sarif`. It has the same 9 findings as above.
+Paths were made repo-relative, and each finding carries a SARIF `suppressions` entry
+(`kind: external`, `status: accepted`) with the reason from the findings table. Nothing else was changed.
+Regenerate it whenever the skill is updated.

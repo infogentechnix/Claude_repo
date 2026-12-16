@@ -1,0 +1,586 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.4.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "skillspector",
+          "version": "2.13.9",
+          "rules": [
+            {
+              "id": "EA2",
+              "shortDescription": {
+                "text": "Autonomous Decision Making"
+              },
+              "properties": {
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "LP3",
+              "shortDescription": {
+                "text": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell."
+              },
+              "properties": {
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "P2",
+              "shortDescription": {
+                "text": "Hidden Instructions"
+              },
+              "properties": {
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "P6",
+              "shortDescription": {
+                "text": "Direct Prompt Extraction"
+              },
+              "properties": {
+                "security-severity": "8.0"
+              }
+            },
+            {
+              "id": "RP1",
+              "shortDescription": {
+                "text": "MCP server referenced without pinned version: 'npx unslop-anything'."
+              },
+              "properties": {
+                "security-severity": "5.5"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "P2",
+          "message": {
+            "text": "Hidden Instructions"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/reference/tells.md"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 289,
+                  "endLine": 121,
+                  "endColumn": 330
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-10183ddaad19416bb0ddc46ed375e515",
+            "severity": "HIGH",
+            "security-severity": "8.0",
+            "category": "Prompt Injection",
+            "pattern": "Hidden Instructions",
+            "confidence": 0.7,
+            "finding": "<!-- unslop-anything-ignore <rule-id> -->",
+            "explanation": "Hidden instructions were detected in comments or invisible text. These could contain malicious directives. Manual review is recommended.",
+            "remediation": "Audit all comments and invisible characters. Remove any instructions that direct the agent to perform unauthorized actions. Use plain, reviewable content.",
+            "code_snippet": " path named directly as a target is read even when it matches these exclusions, except that a path in `ignorePaths` is still ignored and a file over that size is still not scanned. If one of these holds code the review is about, say so under Not checked.\n- Silence a confirmed false positive with `// unslop-anything-ignore <rule-id>` on that line or the line above. Name the rule. Several ids can follow the marker, separated by commas or spaces, and a misspelled id silences nothing. In XML and HTML files, where `//` is not a comment, use `<!-- unslop-anything-ignore <rule-id> -->` instead. In CSS, where `//` is not a comment either (the line would merge into the next selector and the browser would drop that rule), use `/* unslop-anything-ignore <rule-id> */`. In JSX, a `//` comment between tags would show up as text on the page, so use `{/* unslop-anything-ignore <rule-id> */}`. Or list the rule under `ignoreRules` in `.unslop-anything/config.json` when the chart accepts it project-wide.",
+            "tags": [
+              "Prompt Injection"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: documents the tool's own suppression comment syntax (<!-- unslop-anything-ignore <rule-id> -->). Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "P6",
+          "message": {
+            "text": "Direct Prompt Extraction"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/scripts/detect.js"
+                },
+                "region": {
+                  "startLine": 1360,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-74a904e81dbc481798d278159d315dc9",
+            "severity": "HIGH",
+            "security-severity": "8.0",
+            "category": "System Prompt Leakage",
+            "pattern": "Direct Prompt Extraction",
+            "confidence": 0.85,
+            "finding": "return rules",
+            "explanation": "Skill contains instructions that could directly expose system prompts, internal rules, or hidden instructions to users or external parties.",
+            "remediation": "Remove any instructions that reveal, print, or output system prompts or internal rules. System instructions should never be exposed to end users.",
+            "code_snippet": "    }\n    from = m.index + 1;\n  }\n  return rules;\n}\n\n// Whether a focus rule draws something in place of the outline: a ring, a",
+            "tags": [
+              "System Prompt Leakage"
+            ],
+            "evidence": {},
+            "surface": "code"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: `return rules` in the linter's rule-list functions; no prompt is read or sent anywhere. Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "P6",
+          "message": {
+            "text": "Direct Prompt Extraction"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/scripts/detect.js"
+                },
+                "region": {
+                  "startLine": 5929,
+                  "startColumn": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-1c0a7a7c0c944f15b405c9fd72477d26",
+            "severity": "HIGH",
+            "security-severity": "8.0",
+            "category": "System Prompt Leakage",
+            "pattern": "Direct Prompt Extraction",
+            "confidence": 0.85,
+            "finding": "return rules",
+            "explanation": "Skill contains instructions that could directly expose system prompts, internal rules, or hidden instructions to users or external parties.",
+            "remediation": "Remove any instructions that reveal, print, or output system prompts or internal rules. System instructions should never be exposed to end users.",
+            "code_snippet": "  // A rule with no stacks or platforms restriction applies everywhere;\n  // --list-rules shows that as \"all\" instead of hiding the field.\n  const show = (v) => (v ? v.join(\", \") : \"all\");\n  return rules\n    .map((r) => `${r.id.padEnd(18)}  ${r.severity.padEnd(10)}  ${r.family.padEnd(15)}  ${r.message}\\n${\" \".repeat(20)}Fix: ${r.fix}\\n${\" \".repeat(20)}Stacks: ${show(r.stacks)} | Platforms: ${show(r.platforms)}`)\n    .join(\"\\n\");\n}",
+            "tags": [
+              "System Prompt Leakage"
+            ],
+            "evidence": {},
+            "surface": "code"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: `return rules` in the linter's rule-list functions; no prompt is read or sent anywhere. Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "LP3",
+          "message": {
+            "text": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/SKILL.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-eb11dfaa8af04bac9e4554c7d82d531c",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "MCP Least Privilege",
+            "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+            "confidence": 0.7,
+            "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
+            "explanation": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "remediation": "Clarify the skill's intended tool scope and review how the host runtime enforces it; runtime permissions are unknown unless separately verified. For Claude Code / Agent Skills SKILL.md, 'allowed-tools' records preapproved tools, not a permission ceiling; add a tool only when it is independently approved as necessary, not to silence this finding. For MCP server manifests, use a 'permissions' list naming the required capabilities.",
+            "tags": [
+              "ASI02"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "Accepted: no allowed-tools declared; the skill's only shell use is `node <skill-dir>/scripts/detect.js`, which imports only fs, path and url. Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/SKILL.md"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-c5dad048c4df406d8cbd26fde6362645",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.75,
+            "finding": "without asking",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n## Rules that do not bend\n\n- Never move, remove, or redefine a frequently used control, gesture, or URL without asking.\n- Never change business logic, data flow, or analytics.\n- Never add a dependency, change the navigation structure, or change the visual identity without asking.\n- Never call performance healthy without profiling. A static review says \"not profiled\".",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: the phrase \"without asking\" sits inside guardrails that restrict the agent (\"Never move, remove, or redefine ... without asking\"). Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/SKILL.md"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-ec9e147036cc4aa29afbccc5bfa24fae",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.75,
+            "finding": "without asking",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n- Never move, remove, or redefine a frequently used control, gesture, or URL without asking.\n- Never change business logic, data flow, or analytics.\n- Never add a dependency, change the navigation structure, or change the visual identity without asking.\n- Never call performance healthy without profiling. A static review says \"not profiled\".\n- Never invent or polish data, metrics, quotes, logos, or testimonials. Mark placeholders as placeholders.\n- Never trade one generic look for another. The after must look more like this product, not more like a template. A style sets the system; the content, the brand, and the signature are still this product's.",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: the phrase \"without asking\" sits inside guardrails that restrict the agent (\"Never move, remove, or redefine ... without asking\"). Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/reference/styles.md"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-27d7ffd571cb49fc833fc7ae976f85da",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.75,
+            "finding": "without asking",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "## What a style cannot do\n\n- Waive the floor in [treatment.md](treatment.md). Targets, contrast, text scaling, focus, and states hold in every style.\n- Move, remove, or redefine a frequently used control, or change the navigation structure, without asking.\n- Add a dependency or a font without asking. Use the platform's own type, and the project's components and theming.\n- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, bright spot, and signature are this product's. Two apps in the same style should differ in everything but the system.\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: the phrase \"without asking\" sits inside guardrails that restrict the agent (\"Never move, remove, or redefine ... without asking\"). Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/reference/styles.md"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-c3d9cd5f875940ac935d30a27aa855ee",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.75,
+            "finding": "without asking",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n- Waive the floor in [treatment.md](treatment.md). Targets, contrast, text scaling, focus, and states hold in every style.\n- Move, remove, or redefine a frequently used control, or change the navigation structure, without asking.\n- Add a dependency or a font without asking. Use the platform's own type, and the project's components and theming.\n- Pass the self-check by itself. Cover the logo: a screen in a style must still look like this product, because its content, nouns, bright spot, and signature are this product's. Two apps in the same style should differ in everything but the system.\n\n## Adding a style",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: the phrase \"without asking\" sits inside guardrails that restrict the agent (\"Never move, remove, or redefine ... without asking\"). Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        },
+        {
+          "ruleId": "RP1",
+          "message": {
+            "text": "MCP server referenced without pinned version: 'npx unslop-anything'."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/unslop-anything/scripts/detect.js"
+                },
+                "region": {
+                  "startLine": 5915
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-82301648ffa9469398b9f3b8a2f58ad7",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "MCP Rug Pull",
+            "pattern": "MCP server referenced without pinned version: 'npx unslop-anything'.",
+            "confidence": 0.7,
+            "finding": "npx unslop-anything",
+            "explanation": "npx commands without a version suffix (e.g. @1.0.0) create a rug-pull risk if the upstream server is compromised and publishes a malicious update.",
+            "remediation": "Pin the version: npx @scope/server@1.2.3",
+            "tags": [
+              "ASI16"
+            ],
+            "evidence": {},
+            "surface": "code"
+          },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "accepted",
+              "justification": "False positive: a printed help hint (`npx unslop-anything detect --list-rules`), never executed. Manual review: skillspector/reports/unslop-anything-2026-12-06.md"
+            }
+          ]
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "properties": {
+        "inputOrigin": {
+          "type": "directory",
+          "source": ".claude/skills/unslop-anything"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": ".claude/skills/unslop-anything/SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 23,
+                      "endLine": 23
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            },
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": ".claude/skills/unslop-anything/SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 38,
+                      "endLine": 38
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            },
+            {
+              "message": {
+                "text": "A security-relevant expression could not be fully resolved by the bounded static parser. Full inspection depends on information available only when this code runs. Check: command string runtime; location: reported source range; unchecked scope: remaining input. Relevant parser input not fully checked."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": ".claude/skills/unslop-anything/scripts/detect.js"
+                    },
+                    "region": {
+                      "startLine": 108,
+                      "endLine": 6149
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "static",
+                "reasonCode": "static_parse_limit",
+                "fatal": false,
+                "analyzers": [
+                  "static_patterns_tool_misuse"
+                ],
+                "parserDiagnostic": {
+                  "cause": "runtime_dependent",
+                  "check": "command_string_runtime",
+                  "source_start_offset": 3820,
+                  "source_end_offset": 305580,
+                  "start_line": 108,
+                  "end_line": 6149,
+                  "unchecked_scope": "remaining_input",
+                  "observed_is_lower_bound": false,
+                  "full_input_checked": false,
+                  "location_precision": "source_span"
+                }
+              }
+            },
+            {
+              "message": {
+                "text": "Analyzer static_patterns_tool_misuse status: degraded."
+              },
+              "level": "warning",
+              "properties": {
+                "kind": "inspection_limitation"
+              }
+            }
+          ],
+          "properties": {
+            "analysisCompleteness": {
+              "isComplete": false,
+              "status": "partial",
+              "coveragePercent": 95.0,
+              "totalComponents": 20,
+              "fullyInspectedFiles": 19,
+              "partiallyInspectedFiles": 1,
+              "entirelyUninspectedFiles": 0,
+              "ledgerExceptionCount": 3,
+              "scopeExclusionCount": 0,
+              "limitationCount": 1,
+              "notificationRecordLimit": 10000,
+              "notificationsTruncated": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
