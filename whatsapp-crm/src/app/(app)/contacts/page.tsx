@@ -5,6 +5,7 @@ import { TemplateForm } from "@/components/composer";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { inputClass } from "@/components/styles";
 import { canManage, requireSession } from "@/lib/dal";
+import { CONSENT_BASES, LEAD_SOURCES, LEAD_STATUSES, canMarket, label } from "@/lib/leads";
 import { userClient } from "@/lib/supabase/server";
 
 type Search = { q?: string; tag?: string };
@@ -16,7 +17,7 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
 
   let query = supabase
     .from("contacts")
-    .select("id, name, wa_id, email, tags, opted_out, last_inbound_at, pipeline_stages(name, color)")
+    .select("id, name, wa_id, email, tags, opted_out, last_inbound_at, lead_source, lead_status, consent_basis, pipeline_stages(name, color)")
     .eq("workspace_id", session.workspaceId)
     .order("created_at", { ascending: false })
     .limit(200);
@@ -38,10 +39,35 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
       <details className="rounded-lg border bg-white p-4">
         <summary className="cursor-pointer text-sm font-medium">Add a contact</summary>
         <ActionForm action={createContact} className="mt-3 grid gap-2 sm:grid-cols-4">
-          <input name="phone" required placeholder="+92 300 1234567" className={inputClass} />
-          <input name="name" placeholder="Name" className={inputClass} />
-          <input name="tags" placeholder="Tags: vip, lead" className={inputClass} />
+          <input name="phone" required placeholder="+61 412 345 678" aria-label="Phone with country code" className={inputClass} />
+          <input name="name" placeholder="Name" aria-label="Name" className={inputClass} />
+          <input name="tags" placeholder="Tags: vip, lead" aria-label="Tags" className={inputClass} />
+          <select name="leadSource" defaultValue="phone" aria-label="Lead source" className={inputClass}>
+            {Object.entries(LEAD_SOURCES).map(([v, l]) => (
+              <option key={v} value={v}>
+                Source: {l}
+              </option>
+            ))}
+          </select>
+          <select name="consentBasis" defaultValue="none" aria-label="Marketing consent" className={inputClass}>
+            {Object.entries(CONSENT_BASES).map(([v, l]) => (
+              <option key={v} value={v}>
+                {l}
+              </option>
+            ))}
+          </select>
+          <input
+            name="consentMethod"
+            maxLength={200}
+            placeholder="How consent was given (if any)"
+            aria-label="How consent was given"
+            className={`${inputClass} sm:col-span-2`}
+          />
           <SubmitButton>Add</SubmitButton>
+          <p className="text-xs text-slate-500 sm:col-span-4">
+            Only add people who gave you their number for this purpose. Record consent before sending any promotion
+            (Spam Act 2003).
+          </p>
         </ActionForm>
       </details>
 
@@ -51,6 +77,8 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
             <th className="p-2">Name</th>
             <th className="p-2">Number</th>
             <th className="p-2">Stage</th>
+            <th className="p-2">Source</th>
+            <th className="p-2">Marketing</th>
             <th className="p-2">Tags</th>
             <th className="p-2" />
           </tr>
@@ -58,7 +86,7 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
         <tbody>
           {(contacts ?? []).length === 0 && (
             <tr>
-              <td colSpan={5} className="p-4 text-slate-500">
+              <td colSpan={7} className="p-4 text-slate-500">
                 No contacts yet. They are created automatically when someone messages your number.
               </td>
             </tr>
@@ -77,6 +105,21 @@ async function Contacts({ searchParams }: { searchParams: Promise<Search> }) {
                     <span className="rounded px-1.5 py-0.5 text-xs text-white" style={{ background: stage.color }}>
                       {stage.name}
                     </span>
+                  )}
+                </td>
+                <td className="p-2 text-xs">
+                  {label(LEAD_SOURCES, c.lead_source)}
+                  {c.lead_status !== "open" && (
+                    <span className={`ml-1 font-medium ${c.lead_status === "won" ? "text-emerald-700" : "text-slate-500"}`}>
+                      · {label(LEAD_STATUSES, c.lead_status)}
+                    </span>
+                  )}
+                </td>
+                <td className="p-2 text-xs">
+                  {canMarket(c) ? (
+                    <span className="text-emerald-700">Consent ({c.consent_basis})</span>
+                  ) : (
+                    <span className="text-slate-500">{c.opted_out ? "Opted out" : "No consent"}</span>
                   )}
                 </td>
                 <td className="p-2">

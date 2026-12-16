@@ -5,6 +5,7 @@ import { safeEqual, verifyMetaSignature } from "@/lib/whatsapp/signature";
 import { parseWebhook } from "@/lib/whatsapp/parse";
 import { buildMessagePayload, sendMessage, WhatsAppApiError } from "@/lib/whatsapp/client";
 import { matchAutoReply, optKeyword, parseTags, serviceWindow, toWaId } from "@/lib/rules";
+import { LEAD_SOURCES, canMarket, label, resolvePeriod } from "@/lib/leads";
 
 const key = randomBytes(32);
 
@@ -155,5 +156,35 @@ describe("WhatsApp client", () => {
     const fetchImpl = vi.fn();
     await expect(sendMessage({ phoneNumberId: "../me", token: "t", fetchImpl }, { kind: "text", to: "1", body: "x" })).rejects.toThrow();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe("lead helpers", () => {
+  it("allows marketing only with consent and no STOP", () => {
+    expect(canMarket({ opted_out: false, consent_basis: "express" })).toBe(true);
+    expect(canMarket({ opted_out: false, consent_basis: "inferred" })).toBe(true);
+    expect(canMarket({ opted_out: false, consent_basis: "none" })).toBe(false);
+    expect(canMarket({ opted_out: true, consent_basis: "express" })).toBe(false);
+  });
+
+  it("labels known keys and refuses prototype keys", () => {
+    expect(label(LEAD_SOURCES, "qr_code")).toBe("QR code");
+    expect(label(LEAD_SOURCES, "constructor", "?")).toBe("?");
+    expect(label(LEAD_SOURCES, null)).toBe("—");
+  });
+
+  it("starts periods at local midnight in the chosen Australian zone", () => {
+    const now = new Date("2026-12-16T03:00:00Z"); // 2:00 pm, 16 Dec in Sydney (AEDT, +11)
+    const week = resolvePeriod("7d", "Australia/Sydney", now);
+    expect(week.from.toISOString()).toBe("2026-12-09T13:00:00.000Z"); // midnight 10 Dec Sydney
+    expect(week.to).toBe(now);
+    const month = resolvePeriod("month", "Australia/Perth", now); // +8, no daylight saving
+    expect(month.from.toISOString()).toBe("2026-11-30T16:00:00.000Z"); // midnight 1 Dec Perth
+  });
+
+  it("falls back to safe defaults for anything else in the URL", () => {
+    const r = resolvePeriod("'; drop table contacts; --", "Europe/London", new Date("2026-12-16T03:00:00Z"));
+    expect([r.period, r.tz]).toEqual(["30d", "Australia/Sydney"]);
+    expect(resolvePeriod(["7d"], undefined).period).toBe("30d");
   });
 });

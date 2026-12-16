@@ -7,6 +7,7 @@ import { ActionForm, AutoSubmitSelect, SubmitButton } from "@/components/forms";
 import { inputClass } from "@/components/styles";
 import { MarkRead, Time } from "@/components/live";
 import { requireSession } from "@/lib/dal";
+import { CONSENT_BASES, LEAD_SOURCES, LEAD_STATUSES, LOST_REASONS, canMarket } from "@/lib/leads";
 import { formatTimeLeft, serviceWindow } from "@/lib/rules";
 import { userClient } from "@/lib/supabase/server";
 
@@ -21,6 +22,13 @@ type Contact = {
   notes: string | null;
   opted_out: boolean;
   last_inbound_at: string | null;
+  lead_source: string;
+  lead_source_detail: string | null;
+  lead_status: string;
+  lost_reason: string | null;
+  consent_basis: string;
+  consent_method: string | null;
+  consent_at: string | null;
 };
 
 type Member = { user_id: string; display_name: string | null; role: string };
@@ -34,7 +42,7 @@ async function Conversation({ id }: { id: string }) {
   const { data: conv } = await supabase
     .from("conversations")
     .select(
-      "id, status, assigned_to, unread_count, contacts(id, name, wa_id, email, tags, stage_id, deal_value, notes, opted_out, last_inbound_at)",
+      "id, status, assigned_to, unread_count, contacts(id, name, wa_id, email, tags, stage_id, deal_value, notes, opted_out, last_inbound_at, lead_source, lead_source_detail, lead_status, lost_reason, consent_basis, consent_method, consent_at)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -150,7 +158,88 @@ async function Conversation({ id }: { id: string }) {
           <label className="block">
             Notes
             <textarea name="notes" rows={4} defaultValue={contact.notes ?? ""} className={inputClass} />
+            <span className="text-xs text-slate-500">
+              Don&apos;t record health, religion, ethnicity or other sensitive details (Privacy Act).
+            </span>
           </label>
+
+          <h3 className="pt-3 text-sm font-semibold">Lead</h3>
+          <label className="block">
+            Source
+            <select name="leadSource" defaultValue={contact.lead_source} className={inputClass}>
+              {Object.entries(LEAD_SOURCES).map(([v, l]) => (
+                <option key={v} value={v}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            Campaign or detail
+            <input
+              name="leadSourceDetail"
+              maxLength={120}
+              defaultValue={contact.lead_source_detail ?? ""}
+              placeholder="e.g. Spring sale ad, shop flyer"
+              className={inputClass}
+            />
+          </label>
+          <label className="block">
+            Outcome
+            <select name="leadStatus" defaultValue={contact.lead_status} className={inputClass}>
+              {Object.entries(LEAD_STATUSES).map(([v, l]) => (
+                <option key={v} value={v}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            Reason lost
+            <select name="lostReason" defaultValue={contact.lost_reason ?? ""} className={inputClass}>
+              <option value="">— (only used when Lost)</option>
+              {Object.entries(LOST_REASONS).map(([v, l]) => (
+                <option key={v} value={v}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <h3 className="pt-3 text-sm font-semibold">Marketing consent</h3>
+          {contact.opted_out ? (
+            <p className="rounded bg-red-50 p-2 text-xs text-red-700">
+              Opted out (STOP). Don&apos;t send marketing. Consent can only be recorded again after they reply START.
+            </p>
+          ) : (
+            <>
+              <label className="block">
+                Basis
+                <select name="consentBasis" defaultValue={contact.consent_basis} className={inputClass}>
+                  {Object.entries(CONSENT_BASES).map(([v, l]) => (
+                    <option key={v} value={v}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                How it was given
+                <input
+                  name="consentMethod"
+                  maxLength={200}
+                  defaultValue={contact.consent_method ?? ""}
+                  placeholder="e.g. ticked the box on our website form"
+                  className={inputClass}
+                />
+              </label>
+              <p className="text-xs text-slate-500">
+                {canMarket(contact)
+                  ? `Recorded ${contact.consent_at ? new Date(contact.consent_at).toLocaleDateString("en-AU") : ""}. Marketing allowed; every message must still offer STOP.`
+                  : "No consent: send replies and service messages only, not promotions (Spam Act 2003)."}
+              </p>
+            </>
+          )}
           <SubmitButton>Save</SubmitButton>
         </ActionForm>
       </aside>

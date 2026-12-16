@@ -17,6 +17,9 @@ Stack: Next.js 16 (App Router, Server Actions) · Supabase (Postgres, Auth, Real
 | Contacts | Auto-created from inbound messages, tags, email, notes, deal value, tag filter, start a conversation with a template |
 | Pipeline | Kanban by stage with counts and deal totals; custom stages and colours |
 | Team | Owner / admin / agent roles, invite by email, audit log of sensitive actions |
+| Leads | Source (website, QR code, ads, referral, ...) and campaign on every contact; Won/Lost from the pipeline's Won and Lost stages, with a lost reason; first-reply time measured from the customer's first message to the first reply from a person (auto-replies don't count); full change history |
+| Dashboard | New leads per day, leads and win rate by source, open pipeline value by stage, lost reasons, average first-reply time, leads still waiting; per-person figures for owners and admins only; periods counted in an Australian time zone |
+| Consent (Australia) | Marketing consent recorded per contact as **express** or **inferred** with how and when (Spam Act 2003); STOP withdraws it and it can't be re-recorded until START; reminders not to store sensitive information (Privacy Act 1988) |
 
 ## Security design (and what the original lacked)
 
@@ -96,6 +99,16 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+
+## Australian compliance notes
+- **Spam Act 2003:** send promotions (marketing templates) only to contacts whose consent is recorded; name
+  your business and keep STOP working in every message. Replies to a customer who messaged you first are
+  not promotions. The CRM keeps a dated record of each consent change in `lead_events`.
+- **Privacy Act 1988:** collect only what you need to follow up the lead, publish a privacy policy that says
+  you use WhatsApp (Meta) and where data is stored, and don't put sensitive information in notes.
+- **Staff figures:** the dashboard's team table shows work activity only. Tell staff it is tracked
+  (required in NSW and the ACT under workplace surveillance laws).
+- This is product design, not legal advice; have the terms and privacy policy reviewed before launch.
 
 ## Roadmap ideas
 Broadcasts to a tag segment (templates only, with opt-out respected), media messages, saved quick

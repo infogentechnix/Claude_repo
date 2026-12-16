@@ -5,6 +5,7 @@ import { LiveRefresh } from "@/components/live";
 import { requireSession } from "@/lib/dal";
 
 const NAV = [
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/inbox", label: "Inbox" },
   { href: "/contacts", label: "Contacts" },
   { href: "/pipeline", label: "Pipeline" },
