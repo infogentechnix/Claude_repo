@@ -1,10 +1,13 @@
 """Minimal client for OpenRouter's free models (see openrouter/free-models.md).
 
 Usage:
-    export OPENROUTER_API_KEY=sk-or-...     # never hardcode the key
     python openrouter/openrouter_chat.py "Your prompt"
     python openrouter/openrouter_chat.py "Write a quicksort" --model qwen/qwen3-next-80b-a3b-instruct:free
     python openrouter/openrouter_chat.py "What is in this image?" --model google/gemma-4-31b-it:free --image https://example.com/pic.jpg
+
+Key: in Claude Code cloud sessions the OpenRouter key is saved as a network
+secret that the proxy injects, so no variable is needed. Elsewhere, export
+OPENROUTER_API_KEY=sk-or-v1-... or put it in openrouter/.env. Never hardcode it.
 """
 import argparse
 import json
@@ -15,6 +18,9 @@ import requests
 
 INVOKE_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "openrouter/free"  # routes to a random free model that fits the request
+# Placeholder sent when no key is set: the cloud network proxy replaces it
+# with the saved OpenRouter secret. Without such a proxy OpenRouter answers 401.
+PROXY_PLACEHOLDER = "proxy-injected"
 
 
 def load_api_key():
@@ -26,9 +32,7 @@ def load_api_key():
                 for line in f:
                     if line.strip().startswith("OPENROUTER_API_KEY="):
                         key = line.split("=", 1)[1].strip().strip("'\"")
-    if not key:
-        sys.exit("OPENROUTER_API_KEY is not set (export it or put it in openrouter/.env).")
-    return key
+    return key or PROXY_PLACEHOLDER
 
 
 def chat(prompt, model=MODEL, image_url=None, stream=True, max_tokens=8192,
@@ -53,6 +57,9 @@ def chat(prompt, model=MODEL, image_url=None, stream=True, max_tokens=8192,
 
     response = requests.post(INVOKE_URL, headers=headers, json=payload,
                              stream=stream, timeout=600)
+    if response.status_code == 401:
+        sys.exit("OpenRouter rejected the key (401). Set OPENROUTER_API_KEY, or save the key as "
+                 "the openrouter.ai network secret in the cloud environment.")
     if response.status_code == 429:
         sys.exit("Rate limited (429): free models allow 20 req/min and 50 req/day "
                  "(1,000/day after $10 in lifetime credits).")

@@ -72,6 +72,26 @@
         ]
       },
       {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security-locks-deploy-gate.py\"",
+            "timeout": 120
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*([Vv]ercel|[Ss]upabase).*__(create_deployment|request_promote|assign_alias|add_project_domain|approve_rolling_release_stage|complete_rolling_release|start_rolling_release|deploy_edge_function|merge_branch)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security-locks-deploy-gate.py\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
         "matcher": "Bash|Grep",
         "hooks": [
           {

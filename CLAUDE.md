@@ -11,13 +11,13 @@ The Arcads skill pack lives in `arcads/` (vendored from krusemediallc/arcads-cla
 
 ## Kimi K3
 
-`kimi/kimi_k3.py` calls `moonshotai/kimi-k3` on NVIDIA's API; it reads `NVIDIA_API_KEY` from the environment or `kimi/.env`.
+`kimi/kimi_k3.py` calls Kimi on NVIDIA's API (default `moonshotai/kimi-k3.1-pro`; `moonshotai/kimi-k3` was retired with HTTP 410; override with `--model` or `KIMI_MODEL`). In the Claude_repo cloud environment the NVIDIA key is saved as the `integrate.api.nvidia.com` network secret, which the proxy injects, so no variable or `.env` is needed; elsewhere it reads `NVIDIA_API_KEY` from the environment or `kimi/.env`. It retries NVIDIA's 503 overload responses and prints a plain message for 401/403/404/410/429.
 
 ## OpenRouter free models
 
 `openrouter/free-models.md` is a reference list of OpenRouter's `:free` models, rate limits and deprecations (from gist rlnorthcutt/e6f392cd1ffb1339cc42dfb024c3cf7f). Several models listed there were slated for deprecation in July 2026; check https://openrouter.ai/models before relying on one.
 
-`openrouter/openrouter_chat.py` calls OpenRouter's chat API (default model `openrouter/free`, override with `--model`); it reads `OPENROUTER_API_KEY` from the environment or `openrouter/.env`.
+`openrouter/openrouter_chat.py` calls OpenRouter's chat API (default model `openrouter/free`, override with `--model`); In the Claude_repo cloud environment the OpenRouter key is saved as the `openrouter.ai` network secret, which the proxy injects, so no variable or `.env` is needed; elsewhere it reads `OPENROUTER_API_KEY` from the environment or `openrouter/.env`.
 
 ## Lemo-Opuscar (code-rendered films)
 
@@ -108,3 +108,13 @@ Rules:
 - `.claude/hooks/skillspector-install-gate.py` (PreToolUse Bash) enforces this: it denies `git clone`, `git submodule add`, `pip/uv/pipx ... git+URL`, `npm/npx ... github:`, `plugin marketplace add`, and `curl | sh` until the repo appears in `.claude/skillspector/scanned.log` (gitignored, so each fresh session rescans). `SKILLSPECTOR_GATE=off` disables it.
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
+
+## 18 security locks (before every deploy, migration or publish)
+
+The `launch-security-locks` skill (`.claude/skills/launch-security-locks/`) is mandatory before ANY project in this workspace is deployed, migrated to new hosting, made public or published, and again before every redeploy of changed code.
+
+- Locks: secrets, .env, admin routes, own-data scoping, input validation/SQL, password hashing, XSS, login rate limit, endpoint auth, CORS, security headers, debug off, dependency audit, dead code, uploads, database exposure/RLS, git history, and the final 18-row table with the top 3 fixes. How to check each one is in `references/locks.md`.
+- Flow: `python3 .claude/skills/launch-security-locks/scripts/locks_audit.py scan <project> [--url <site>]`, review every WARN/MANUAL lock in the code, fix, rescan, show the user the 18-lock table and top 3 fixes, then `locks_audit.py record <project> PASS`. Record `ACCEPTED --note "..."` only if the user explicitly accepts a remaining risk.
+- `.claude/hooks/security-locks-deploy-gate.py` (PreToolUse) blocks deploy/publish commands (vercel, netlify, firebase, wrangler, fly, railway, supabase db push, npm publish, `npm run deploy`, git push to heroku/production, gcloud, eb, ...) and the Vercel/Supabase deploy MCP tools until a PASS/ACCEPTED record matches the exact code state being deployed. `SECURITY_LOCKS_GATE=off` disables it; only use that if the user explicitly asks.
+- A leaked key (lock 17) counts as fixed only once it is revoked and replaced at the provider; rewriting git history is not enough.
+- Reports and the audit log live in the gitignored `.claude/security-locks/`; never commit them. Tests: `python3 -m pytest .claude/skills/launch-security-locks/tests -q`.
