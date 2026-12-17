@@ -4,8 +4,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { confirmUrl, siteOrigin } from "@/lib/auth-links";
-import { clientIp, keyHash, overLimit, resetLimits, signInLimits, signUpLimits, type HitStore } from "@/lib/rate-limit";
-import { adminClient, userClient } from "@/lib/supabase/server";
+import { clientIp, keyHash, overLimit, resetLimits, signInLimits, signUpLimits } from "@/lib/rate-limit";
+import { limiterStore } from "@/lib/supabase/limiter";
+import { userClient } from "@/lib/supabase/server";
 import type { ActionState } from "./types";
 
 const credentials = z.object({
@@ -14,25 +15,6 @@ const credentials = z.object({
 });
 
 const TOO_MANY = "Too many attempts. Wait 15 minutes and try again.";
-
-function limiterStore(): HitStore {
-  const admin = adminClient();
-  return {
-    async hit(hash, max, windowSeconds) {
-      const { data, error } = await admin.rpc("hit_rate_limit", {
-        p_key_hash: hash,
-        p_max: max,
-        p_window_seconds: windowSeconds,
-      });
-      if (error) throw error;
-      return data === true;
-    },
-    async clear(hash) {
-      const { error } = await admin.rpc("clear_rate_limit", { p_key_hash: hash });
-      if (error) throw error;
-    },
-  };
-}
 
 export async function signIn(_: ActionState, form: FormData): Promise<ActionState> {
   const parsed = credentials.safeParse({ email: form.get("email"), password: form.get("password") });

@@ -19,6 +19,7 @@ Stack: Next.js 16 (App Router, Server Actions) · Supabase (Postgres, Auth, Real
 | Team | Owner / admin / agent roles, invite by email, audit log of sensitive actions |
 | Leads | Source (website, QR code, ads, referral, ...) and campaign on every contact; Won/Lost from the pipeline's Won and Lost stages, with a lost reason; first-reply time measured from the customer's first message to the first reply from a person (auto-replies don't count); full change history |
 | Dashboard | New leads per day, leads and win rate by source, open pipeline value by stage, lost reasons, average first-reply time, leads still waiting; per-person figures for owners and admins only; periods counted in an Australian time zone |
+| Lead capture | Tracked WhatsApp links per campaign: a print-ready **QR code** (SVG), a **website button** snippet and an optional hosted **lead form** (`/f/CODE`). The link's pre-filled message ends in `[ref CODE]`, so the new contact is credited to that source and campaign automatically; clicks, form sign-ups, leads and wins are counted per link |
 | Consent (Australia) | Marketing consent recorded per contact as **express** or **inferred** with how and when (Spam Act 2003); STOP withdraws it and it can't be re-recorded until START; reminders not to store sensitive information (Privacy Act 1988) |
 
 ## Security design (and what the original lacked)
@@ -106,6 +107,10 @@ npm run build
   not promotions. The CRM keeps a dated record of each consent change in `lead_events`.
 - **Privacy Act 1988:** collect only what you need to follow up the lead, publish a privacy policy that says
   you use WhatsApp (Meta) and where data is stored, and don't put sensitive information in notes.
+- **Lead form (APP 5 + Spam Act):** the form shows a collection notice (who collects, why, that WhatsApp/Meta
+  and the CRM provider may store data overseas, how to access or correct it) and needs a link to your
+  privacy policy. The marketing checkbox starts **unticked**; only a tick records express consent, with the
+  form name and time. A contact who replied STOP is never re-consented by a form.
 - **Staff figures:** the dashboard's team table shows work activity only. Tell staff it is tracked
   (required in NSW and the ACT under workplace surveillance laws).
 - This is product design, not legal advice; have the terms and privacy policy reviewed before launch.
@@ -116,6 +121,11 @@ npm run build
    it works with the database as it is; you can stop here and keep the data.
 2. Only if you also want the data gone: run `supabase/rollback/0006_leads_down.sql` in the Supabase SQL
    editor. It deletes lead sources, won/lost, consent records and lead history. Export them first if needed.
+
+## Rolling back lead capture (migration 0007)
+Same two steps as above: redeploy the earlier app version, then (only if you want the data gone) run
+`supabase/rollback/0007_lead_capture_down.sql`. Contacts keep the source they were credited with; the links,
+their counters and the contact-to-link reference are removed, and printed QR codes stop working.
 
 ## Roadmap ideas
 Broadcasts to a tag segment (templates only, with opt-out respected), media messages, saved quick

@@ -33,6 +33,14 @@ export function resetLimits(email: string, ip: string): Limit[] {
   ];
 }
 
+/** Public lead form: a few submissions per network, and a cap per link, each hour. */
+export function leadFormLimits(ip: string, code: string): Limit[] {
+  return [
+    { scope: "leadform:ip", value: ip, max: 5, windowSeconds: ONE_HOUR },
+    { scope: "leadform:code", value: code, max: 200, windowSeconds: ONE_HOUR },
+  ];
+}
+
 export function keyHash(limit: Pick<Limit, "scope" | "value">): string {
   return createHash("sha256").update(`${limit.scope}:${limit.value}`).digest("hex");
 }
