@@ -7,7 +7,7 @@ export const LEGAL = {
   /** Product name used in the documents. */
   product: "WhatsApp CRM",
   /** Where privacy requests, complaints and legal notices go. */
-  contactEmail: "privacy@infogentechnix.com",
+  contactEmail: "info@infogentechnix.com",
   /** Australian Business Number; leave empty to hide it. */
   abn: "",
   /** The state whose laws govern the terms. */
