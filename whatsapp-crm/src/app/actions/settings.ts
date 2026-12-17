@@ -5,6 +5,8 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { encryptSecret } from "@/lib/crypto";
 import { requireManager, type Session } from "@/lib/dal";
+import { isPlanLimitError } from "@/lib/billing";
+import { planBlock } from "@/lib/entitlement";
 import { env } from "@/lib/env";
 import { adminClient, userClient } from "@/lib/supabase/server";
 import { verifyNumber, WhatsAppApiError } from "@/lib/whatsapp/client";
@@ -99,6 +101,9 @@ export async function addMember(_: ActionState, form: FormData): Promise<ActionS
     .safeParse({ email: form.get("email"), role: form.get("role") });
   if (!input.success) return { error: "Enter a valid email." };
   if (input.data.role === "admin" && session.role !== "owner") return { error: "Only the owner can add admins." };
+  // Checked before the invite email goes out; the database checks again on insert.
+  const blocked = await planBlock(session.workspaceId, "seat");
+  if (blocked) return { error: blocked };
 
   const admin = adminClient();
   let { data: userId } = await admin.rpc("user_id_by_email", { p_email: input.data.email });
@@ -112,7 +117,10 @@ export async function addMember(_: ActionState, form: FormData): Promise<ActionS
   const { error } = await admin
     .from("workspace_members")
     .insert({ workspace_id: session.workspaceId, user_id: userId, role: input.data.role });
-  if (error) return { error: error.code === "23505" ? "They are already a member." : "Could not add the member." };
+  if (error) {
+    if (isPlanLimitError(error)) return { error: error.message };
+    return { error: error.code === "23505" ? "They are already a member." : "Could not add the member." };
+  }
   await audit(session, "member.add", { email: input.data.email, role: input.data.role });
   revalidatePath("/settings");
   return { ok: `Added ${input.data.email}` };

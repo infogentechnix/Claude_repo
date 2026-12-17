@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { isPlanLimitError } from "@/lib/billing";
 import { CODE_PATTERN, linkSources, newLinkCode, normaliseAuMobile } from "@/lib/capture";
 import { requireManager } from "@/lib/dal";
 import { keysOf } from "@/lib/leads";
@@ -76,6 +77,7 @@ export async function createLeadLink(_: ActionState, form: FormData): Promise<Ac
       revalidatePath("/capture");
       return { ok: "Link created." };
     }
+    if (isPlanLimitError(error)) return { error: error.message };
     if (error.code !== "23505") return { error: "Could not create the link." };
   }
   return { error: "Could not create the link. Try again." };

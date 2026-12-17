@@ -20,6 +20,7 @@ Stack: Next.js 16 (App Router, Server Actions) · Supabase (Postgres, Auth, Real
 | Leads | Source (website, QR code, ads, referral, ...) and campaign on every contact; Won/Lost from the pipeline's Won and Lost stages, with a lost reason; first-reply time measured from the customer's first message to the first reply from a person (auto-replies don't count); full change history |
 | Dashboard | New leads per day, leads and win rate by source, open pipeline value by stage, lost reasons, average first-reply time, leads still waiting; per-person figures for owners and admins only; periods counted in an Australian time zone |
 | Lead capture | Tracked WhatsApp links per campaign: a print-ready **QR code** (SVG), a **website button** snippet and an optional hosted **lead form** (`/f/CODE`). The link's pre-filled message ends in `[ref CODE]`, so the new contact is credited to that source and campaign automatically; clicks, form sign-ups, leads and wins are counted per link |
+| Plans and billing | 14-day free trial, no card needed. Then Starter A$49, Growth A$129 or Pro A$299 a month (GST included) through Stripe Checkout, with a tax invoice showing the ABN. Plan limits on users and lead links are enforced in the database. When a plan lapses, replies, templates, new links and new users pause, while incoming messages are still saved and STOP still works. Owners manage cards, invoices and cancellation in Stripe's billing portal |
 | Consent (Australia) | Marketing consent recorded per contact as **express** or **inferred** with how and when (Spam Act 2003); STOP withdraws it and it can't be re-recorded until START; reminders not to store sensitive information (Privacy Act 1988) |
 
 ## Security design (and what the original lacked)
@@ -121,6 +122,25 @@ npm run build
    it works with the database as it is; you can stop here and keep the data.
 2. Only if you also want the data gone: run `supabase/rollback/0006_leads_down.sql` in the Supabase SQL
    editor. It deletes lead sources, won/lost, consent records and lead history. Export them first if needed.
+
+## Turning on billing (Stripe)
+1. Create the three monthly prices in AUD, **tax-inclusive**, with the lookup keys `crm_starter_monthly`,
+   `crm_growth_monthly` and `crm_pro_monthly` (amounts A$49, A$129, A$299). The app finds prices by lookup
+   key, so no price ids go in the code.
+2. Stripe → Developers → Webhooks → add `https://<your-site>/api/stripe/webhook` with the events
+   `checkout.session.completed`, `customer.subscription.created`, `.updated`, `.deleted`, `.paused`,
+   `.resumed`, `.trial_will_end`, `invoice.paid` and `invoice.payment_failed`.
+3. Turn on the customer portal (Settings → Billing → Customer portal): allow cancelling, switching between
+   the three prices, updating the card and downloading invoices.
+4. In Cloudflare → Workers → whatsapp-crm → Settings → Variables and secrets, add **secrets**
+   `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. Never use a `NEXT_PUBLIC_` name for them.
+5. Optional: once Stripe Tax has your GST registration, set `STRIPE_AUTOMATIC_TAX=on`.
+
+Until the secrets are set, the billing page shows the plans but says billing isn't switched on yet.
+
+## Rolling back billing (migration 0008)
+Cancel any live Stripe subscriptions first, redeploy the earlier app, then run
+`supabase/rollback/0008_billing_down.sql` to remove plans, the trial and the limits.
 
 ## Rolling back lead capture (migration 0007)
 Same two steps as above: redeploy the earlier app version, then (only if you want the data gone) run

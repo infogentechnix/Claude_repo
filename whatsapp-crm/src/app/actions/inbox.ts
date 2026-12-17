@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireSession } from "@/lib/dal";
+import { planBlock } from "@/lib/entitlement";
 import { sendAndRecord } from "@/lib/messaging";
 import { serviceWindow } from "@/lib/rules";
 import { adminClient, userClient } from "@/lib/supabase/server";
@@ -36,6 +37,8 @@ export async function sendReply(_: ActionState, form: FormData): Promise<ActionS
   if (!serviceWindow(conv.contact.last_inbound_at).open) {
     return { error: "The 24-hour reply window has closed. Send an approved template instead." };
   }
+  const blocked = await planBlock(session.workspaceId, "send");
+  if (blocked) return { error: blocked };
 
   const result = await sendAndRecord(adminClient(), {
     accountId: conv.account_id,
@@ -58,6 +61,8 @@ const templateInput = z.object({
 /** Sends an approved template: the only way to message outside the 24h window. */
 export async function sendTemplate(_: ActionState, form: FormData): Promise<ActionState> {
   const session = await requireSession();
+  const blocked = await planBlock(session.workspaceId, "send");
+  if (blocked) return { error: blocked };
   const input = templateInput.safeParse({
     contactId: form.get("contactId"),
     name: form.get("name"),

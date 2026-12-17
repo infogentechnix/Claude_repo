@@ -13,6 +13,11 @@ const rules = {
   META_APP_SECRET: z.string().min(16),
   WHATSAPP_VERIFY_TOKEN: z.string().min(16),
   WHATSAPP_GRAPH_VERSION: z.string().regex(/^v[0-9]{1,2}\.[0-9]$/).default("v23.0"),
+  // Stripe (subscriptions). Runtime secrets only, never NEXT_PUBLIC_.
+  STRIPE_SECRET_KEY: z.string().regex(/^(sk|rk)_(test|live)_[A-Za-z0-9]{16,}$/, "must be a Stripe secret or restricted key"),
+  STRIPE_WEBHOOK_SECRET: z.string().regex(/^whsec_[A-Za-z0-9]{16,}$/, "must start with whsec_"),
+  // "on" once Stripe Tax is set up with an Australian GST registration.
+  STRIPE_AUTOMATIC_TAX: z.enum(["on", "off"]).default("off"),
 } as const;
 
 type Rules = typeof rules;

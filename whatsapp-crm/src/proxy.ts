@@ -48,7 +48,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip static files and the WhatsApp webhook (Meta is not a signed-in user;
-  // the webhook checks Meta's signature instead).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/whatsapp/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  // Skip static files and the WhatsApp and Stripe webhooks (neither caller is a
+  // signed-in user; each webhook checks its sender's signature instead).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/whatsapp/webhook|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };
