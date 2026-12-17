@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { GettingStarted } from "@/components/getting-started";
 import { canManage, requireSession } from "@/lib/dal";
 import { AU_TIMEZONES, LEAD_SOURCES, LOST_REASONS, PERIODS, label, resolvePeriod } from "@/lib/leads";
 import { userClient } from "@/lib/supabase/server";
@@ -153,6 +154,7 @@ async function Content({ searchParams }: { searchParams: Promise<Search> }) {
 
   return (
     <div className="space-y-4">
+      <GettingStarted session={session} />
       <form className="flex flex-wrap items-center gap-2 text-sm" aria-label="Dashboard period">
         {Object.entries(PERIODS).map(([v, l]) => (
           <Link

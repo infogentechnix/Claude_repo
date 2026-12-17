@@ -16,12 +16,27 @@ async function loadConversation(conversationId: string) {
   const supabase = await userClient();
   const { data } = await supabase
     .from("conversations")
-    .select("id, account_id, workspace_id, contacts(wa_id, opted_out, last_inbound_at)")
+    .select("id, account_id, workspace_id, contacts(wa_id, opted_out, last_inbound_at), whatsapp_accounts(is_demo)")
     .eq("id", conversationId)
     .maybeSingle();
   if (!data) return null;
   const contact = data.contacts as unknown as { wa_id: string; opted_out: boolean; last_inbound_at: string | null };
-  return { ...data, contact };
+  const account = data.whatsapp_accounts as unknown as { is_demo: boolean } | null;
+  return { ...data, contact, isDemo: Boolean(account?.is_demo) };
+}
+
+/** Demo chats record the reply in the database; nothing is sent to WhatsApp. */
+async function demoReply(conversationId: string, type: "text" | "template", body: string): Promise<ActionState> {
+  const supabase = await userClient();
+  const { error } = await supabase.rpc("demo_reply", { p_conversation: conversationId, p_type: type, p_body: body });
+  revalidatePath(`/inbox/${conversationId}`);
+  revalidatePath("/inbox");
+  if (error) {
+    if (error.code === "CR402") return { error: "Your trial or plan has ended. Choose a plan to keep replying." };
+    // Our own messages from demo_reply; anything else stays generic.
+    return { error: ["CR422", "P0002", "22023"].includes(error.code) ? error.message : "Could not record the reply." };
+  }
+  return { ok: "Sent (demo chat: nothing was sent to WhatsApp)" };
 }
 
 export async function sendReply(_: ActionState, form: FormData): Promise<ActionState> {
@@ -39,6 +54,7 @@ export async function sendReply(_: ActionState, form: FormData): Promise<ActionS
   }
   const blocked = await planBlock(session.workspaceId, "send");
   if (blocked) return { error: blocked };
+  if (conv.isDemo) return demoReply(conv.id, "text", input.data.body);
 
   const result = await sendAndRecord(adminClient(), {
     accountId: conv.account_id,
@@ -74,16 +90,32 @@ export async function sendTemplate(_: ActionState, form: FormData): Promise<Acti
   const supabase = await userClient();
   const { data: contact } = await supabase
     .from("contacts")
-    .select("id, wa_id, opted_out, workspace_id")
+    .select("id, wa_id, opted_out, workspace_id, is_demo")
     .eq("id", input.data.contactId)
     .maybeSingle();
   if (!contact || contact.workspace_id !== session.workspaceId) return { error: "Contact not found." };
   if (contact.opted_out) return { error: "This contact replied STOP. You can't message them." };
 
+  const params = input.data.params.split("|").map((p) => p.trim()).filter(Boolean).slice(0, 10);
+  const preview = `[template] ${input.data.name}${params.length ? ` (${params.join(", ")})` : ""}`;
+
+  if (contact.is_demo) {
+    const { data: demoConv } = await supabase
+      .from("conversations")
+      .select("id, whatsapp_accounts!inner(is_demo)")
+      .eq("contact_id", contact.id)
+      .eq("whatsapp_accounts.is_demo", true)
+      .maybeSingle();
+    if (!demoConv) return { error: "Demo chat not found." };
+    return demoReply(demoConv.id, "template", preview);
+  }
+
+  // Real contacts only ever go out on a real number, never the demo one.
   const { data: account } = await supabase
     .from("whatsapp_accounts")
     .select("id")
     .eq("workspace_id", session.workspaceId)
+    .eq("is_demo", false)
     .order("created_at")
     .limit(1)
     .maybeSingle();
@@ -101,13 +133,12 @@ export async function sendTemplate(_: ActionState, form: FormData): Promise<Acti
     .single();
   if (error || !conv) return { error: "Could not open a conversation." };
 
-  const params = input.data.params.split("|").map((p) => p.trim()).filter(Boolean).slice(0, 10);
   const result = await sendAndRecord(admin, {
     accountId: account.id,
     conversationId: conv.id,
     message: { kind: "template", to: contact.wa_id, name: input.data.name, language: input.data.language, bodyParams: params },
     sentBy: session.userId,
-    preview: `[template] ${input.data.name}${params.length ? ` (${params.join(", ")})` : ""}`,
+    preview,
   });
   revalidatePath("/inbox");
   return result.ok ? { ok: "Template sent" } : { error: `WhatsApp rejected the template: ${result.error}` };

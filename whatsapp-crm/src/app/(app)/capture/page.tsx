@@ -126,7 +126,13 @@ async function Capture() {
   const [{ data: links }, { data: attributed }, { data: account }] = await Promise.all([
     supabase.from("lead_links").select("*").eq("workspace_id", session.workspaceId).order("created_at", { ascending: false }).limit(100),
     supabase.from("contacts").select("lead_link_id, lead_status").eq("workspace_id", session.workspaceId).not("lead_link_id", "is", null).limit(5000),
-    supabase.from("whatsapp_accounts").select("display_phone").eq("workspace_id", session.workspaceId).limit(1).maybeSingle(),
+    supabase
+      .from("whatsapp_accounts")
+      .select("display_phone")
+      .eq("workspace_id", session.workspaceId)
+      .eq("is_demo", false)
+      .limit(1)
+      .maybeSingle(),
   ]);
   const counts = new Map<string, { leads: number; won: number }>();
   for (const c of attributed ?? []) {

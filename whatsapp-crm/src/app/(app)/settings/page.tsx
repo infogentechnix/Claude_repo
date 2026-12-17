@@ -37,7 +37,11 @@ async function Settings() {
   const webhookUrl = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}/api/whatsapp/webhook`;
 
   const [{ data: numbers }, { data: members }, { data: replies }, { data: stages }] = await Promise.all([
-    supabase.from("whatsapp_accounts").select("id, display_phone, phone_number_id, label").eq("workspace_id", session.workspaceId),
+    supabase
+      .from("whatsapp_accounts")
+      .select("id, display_phone, phone_number_id, label")
+      .eq("workspace_id", session.workspaceId)
+      .eq("is_demo", false),
     supabase.from("workspace_members").select("user_id, role, display_name").eq("workspace_id", session.workspaceId),
     supabase.from("auto_replies").select("id, keyword, match_type, reply, active").eq("workspace_id", session.workspaceId).order("keyword"),
     supabase.from("pipeline_stages").select("id, name, color").eq("workspace_id", session.workspaceId).order("position"),

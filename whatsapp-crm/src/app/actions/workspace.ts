@@ -13,5 +13,6 @@ export async function createWorkspace(_: ActionState, form: FormData): Promise<A
   const supabase = await userClient();
   const { error } = await supabase.rpc("create_workspace", { p_name: name.data });
   if (error) return { error: "Could not create the workspace." };
-  redirect("/inbox");
+  // New workspaces start on the dashboard, where Getting started offers demo data.
+  redirect("/dashboard");
 }

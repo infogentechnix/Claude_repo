@@ -96,7 +96,8 @@ Run this repo's `launch-security-locks` audit before every deploy.
 
 ## Development
 ```bash
-npm test          # 38 tests: RLS isolation, webhook signature, encryption, parsing, rules, ingestion
+npm test          # 126 database and unit tests: RLS isolation, billing, lead capture, demo data, webhooks
+npm run e2e       # browser tests: registration, sign-in, trial, demo data (see "Testing like a client")
 npm run typecheck
 npm run lint
 npm run build
@@ -137,6 +138,46 @@ npm run build
 5. Optional: once Stripe Tax has your GST registration, set `STRIPE_AUTOMATIC_TAX=on`.
 
 Until the secrets are set, the billing page shows the plans but says billing isn't switched on yet.
+
+## Testing like a client (end-to-end)
+Playwright drives a real browser through what a client does. The public tests need no account; the
+journey test registers, sets up a workspace, checks the 14-day trial, loads demo data, replies in a demo
+chat, removes the demo data, signs out and signs back in.
+
+```bash
+npm run e2e                                                     # against npm run dev (needs .env.local)
+E2E_BASE_URL=https://whatsapp-crm.infogentechnix.workers.dev npm run e2e   # against the live site
+```
+
+The journey gets its account one of two ways:
+- **Admin mode** (recommended): set `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SECRET_KEY`. A new
+  `e2e-…@example.com` user is registered with Supabase's `generateLink`, which returns the confirmation link
+  instead of emailing it, so no email is sent. The test opens that link like a client would, and deletes the
+  user and workspace at the end.
+- **Existing account**: set `E2E_EMAIL` and `E2E_PASSWORD` for a confirmed account with no workspace yet.
+  Nothing is deleted afterwards.
+
+Without either, only the public tests run (sign-up and sign-in validation, protected pages, bad links).
+
+## Demo data for clients trying it out
+New workspaces open on the dashboard, where **Getting started** offers **Load demo data**: 10 made-up
+leads with WhatsApp chats across the pipeline, so the Inbox, Pipeline and Dashboard aren't empty. They use
+ACMA's fictional 0491 570 xxx numbers and sit on a "demo number" that never talks to WhatsApp: replies in a
+demo chat are only recorded, and the database stops demo contacts from ever being messaged from a real
+number. **Remove demo data** deletes all of it. Only owners and admins can load or remove it.
+
+To roll back migration 0009, redeploy the earlier app, then run `supabase/rollback/0009_demo_data_down.sql`.
+
+## Sign-up emails (do this before inviting clients)
+Supabase's built-in email sends only about **2 emails an hour** for the whole project, so the third client to
+sign up in an hour never gets their confirmation link. Use your own SMTP provider:
+1. Pick a provider with a free tier, such as Resend (3,000 a month), MailerSend (500 a month) or Reloop
+   (3,000 a month).
+2. Verify a domain you own with it (add the DNS records it shows you), for example `mail.yourbrand.com.au`.
+3. In Supabase, open Authentication → Emails → SMTP Settings, turn on custom SMTP and enter the host, port,
+   username, password (the provider's API key) and a sender such as `hello@yourbrand.com.au`.
+4. Under Authentication → Rate Limits, raise "emails sent per hour" (for example to 100).
+5. Optionally edit the email templates under Authentication → Emails so they carry your brand.
 
 ## Rolling back billing (migration 0008)
 Cancel any live Stripe subscriptions first, redeploy the earlier app, then run

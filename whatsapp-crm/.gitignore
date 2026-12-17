@@ -45,3 +45,7 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars*
+
+# playwright
+/test-results/
+/playwright-report/
