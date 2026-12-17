@@ -171,13 +171,27 @@ To roll back migration 0009, redeploy the earlier app, then run `supabase/rollba
 ## Sign-up emails (do this before inviting clients)
 Supabase's built-in email sends only about **2 emails an hour** for the whole project, so the third client to
 sign up in an hour never gets their confirmation link. Use your own SMTP provider:
-1. Pick a provider with a free tier, such as Resend (3,000 a month), MailerSend (500 a month) or Reloop
-   (3,000 a month).
-2. Verify a domain you own with it (add the DNS records it shows you), for example `mail.yourbrand.com.au`.
-3. In Supabase, open Authentication → Emails → SMTP Settings, turn on custom SMTP and enter the host, port,
-   username, password (the provider's API key) and a sender such as `hello@yourbrand.com.au`.
-4. Under Authentication → Rate Limits, raise "emails sent per hour" (for example to 100).
-5. Optionally edit the email templates under Authentication → Emails so they carry your brand.
+The live setup uses **Resend** (free: 3,000 emails a month, 100 a day) on `infogentechnix.com`, whose DNS is
+hosted at **Bluehost**. Resend's records sit on the `send.` subdomain and one DKIM name, so the domain's
+existing mail records (MX to Bluehost and Google, the root SPF and DMARC) stay as they are.
+1. Sign up at resend.com, open **Domains → Add domain**, enter `infogentechnix.com` and pick the region
+   closest to Australia (Tokyo, `ap-northeast-1`).
+2. In Bluehost, open **Domains → infogentechnix.com → DNS** and add the three records Resend shows, copying
+   each value exactly from Resend:
+   - **TXT** `resend._domainkey`: the DKIM key (a long `p=...` value)
+   - **MX** `send`: `feedback-smtp.<region>.amazonses.com`, priority 10
+   - **TXT** `send`: `v=spf1 include:amazonses.com ~all`
+
+   Do not edit or delete the existing root MX, SPF or DMARC records. Then click **Verify** in Resend.
+3. In Resend, open **API Keys → Create API key** with *Sending access* only. Copy it once; it goes straight
+   into Supabase and nowhere else.
+4. In Supabase, open **Authentication → Emails → SMTP Settings**, turn on custom SMTP and enter: sender
+   email `no-reply@infogentechnix.com`, sender name `WhatsApp CRM`, host `smtp.resend.com`, port `465`,
+   username `resend`, password = the Resend API key.
+5. Under **Authentication → Rate Limits**, raise "emails sent per hour" to about 100.
+6. Optionally edit the email templates under Authentication → Emails so they carry your brand.
+
+To use another provider (MailerSend, Brevo, ...), follow the same steps with its DNS records and SMTP details.
 
 ## Rolling back billing (migration 0008)
 Cancel any live Stripe subscriptions first, redeploy the earlier app, then run
