@@ -41,12 +41,17 @@ async function Billing({ searchParams }: { searchParams: Promise<{ checkout?: st
 
       <section className="rounded-lg border bg-white p-4">
         <h2 className="font-medium">
-          {planName} · <span className={e.active ? "text-emerald-700" : "text-red-700"}>{STATUS[e.status] ?? e.status}</span>
+          {planName} ·{" "}
+          <span className={e.active ? "text-emerald-700" : "text-red-700"}>
+            {e.plan === "trial" ? (e.active ? "Active" : "Ended") : (STATUS[e.status] ?? e.status)}
+          </span>
         </h2>
         <div className="mt-1 space-y-1 text-sm text-slate-600">
           {e.status === "trialing" && (
             <p>
-              {e.active ? `${trialDaysLeft(e.trial_ends_at)} days left` : "Ended"} · trial {e.active ? "ends" : "ended"} {dateAu(e.trial_ends_at)}
+              {e.active
+                ? `${trialDaysLeft(e.trial_ends_at)} days left · trial ends ${dateAu(e.trial_ends_at)}`
+                : `Trial ended ${dateAu(e.trial_ends_at)}`}
               {live ? "; your card is charged then." : "."}
             </p>
           )}
