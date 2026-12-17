@@ -70,6 +70,11 @@ export async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
+  // Wait for the server action to finish: either we leave /login or the form shows an error.
+  await Promise.race([
+    page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 30_000 }),
+    formError(page).waitFor({ timeout: 30_000 }),
+  ]);
 }
 
 /** Error text from an ActionForm (Next's route announcer is also role=alert, so match the form's own). */
