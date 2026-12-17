@@ -302,6 +302,10 @@ function Footer() {
             WhatsApp CRM <span className="text-lp-muted">by Infogentechnix</span>
           </span>
         </div>
+        <nav aria-label="Legal" className="flex gap-5">
+          <Link href="/privacy" className="hover:text-lp-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-lp-ink">Terms</Link>
+        </nav>
         <p className="max-w-md text-xs leading-relaxed">
           © {new Date().getFullYear()} Infogentechnix. WhatsApp is a trademark of Meta Platforms, Inc. This product is not affiliated
           with or endorsed by Meta.

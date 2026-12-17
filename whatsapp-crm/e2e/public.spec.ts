@@ -55,6 +55,23 @@ test.describe("visitor", () => {
     });
   }
 
+  test("privacy policy and terms are public and linked", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Legal" }).getByRole("link", { name: "Privacy" }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Overseas storage" })).toBeVisible();
+
+    const res = await page.goto("/terms");
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: "Terms of service" })).toBeVisible();
+    await expect(page.getByText(/Starter A\$49, Growth A\$129, Pro A\$299/)).toBeVisible();
+
+    await page.goto("/login?mode=signup");
+    await expect(page.getByRole("link", { name: "terms" })).toHaveAttribute("href", "/terms");
+    await expect(page.getByRole("link", { name: "privacy policy" })).toHaveAttribute("href", "/privacy");
+  });
+
   test("unknown lead links are not found", async ({ page }) => {
     const res = await page.goto("/f/ZZZZZZ");
     expect(res?.status()).toBe(404);

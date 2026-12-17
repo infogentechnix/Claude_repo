@@ -72,6 +72,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           {signup ? (
             <ActionForm action={signUp} className="space-y-4 rounded-2xl border border-lp-ink/10 bg-white p-6 shadow-sm">
               <Fields signup />
+              <p className="text-xs text-lp-muted">
+                By creating an account you agree to our{" "}
+                <Link href="/terms" className="underline underline-offset-2">terms</Link> and{" "}
+                <Link href="/privacy" className="underline underline-offset-2">privacy policy</Link>.
+              </p>
               <SubmitButton>Create account</SubmitButton>
             </ActionForm>
           ) : forgot ? (

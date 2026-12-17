@@ -5,8 +5,8 @@ import { NextResponse, type NextRequest } from "next/server";
 // login page. This is only an optimistic check: every page and action checks
 // the user again on the server (see src/lib/dal.ts).
 
-// /l and /f are the public lead-capture link and form.
-const PUBLIC_PATHS = ["/login", "/auth", "/l", "/f"];
+// /l and /f are the public lead-capture link and form; /privacy and /terms are the legal pages.
+const PUBLIC_PATHS = ["/login", "/auth", "/l", "/f", "/privacy", "/terms"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
