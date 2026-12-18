@@ -100,6 +100,14 @@ Rules:
 - The audit of everything installed before the gate existed is in `skillspector/AUDIT-2026-11-24.md`.
 - Large repos scan slowly; for a skill pack, scanning the skill subdirectory of a local copy is faster. LLM analysis is opt-in only: do not set `SKILLSPECTOR_PROVIDER` unless the user asks.
 
+## ZAP (DAST scanner for every project)
+
+ZAP 2.17.1 (zaproxy/zaproxy, Apache-2.0) is built from source, not vendored: `bash zap/install.sh` clones the tag to `~/zaproxy-src`, builds it into `~/zap` and installs the scan add-ons from GitHub releases (`zap/addons.py`, SHA-256 checked; ZAP's own updater host is blocked here). A fresh container needs it again; `zap/scan.sh` runs it automatically on first use. Provenance and the accepted SkillSpector verdict are in `zap/SOURCE.md`.
+
+- Follow the `zap-dast` skill: `bash zap/scan.sh baseline|full|api <url>`. Run it on every project that can run, as part of `launch-security-locks` before each deploy, and whenever the user asks whether something is secure.
+- Active scans (`full`, `api`) attack the target: only scan what the user owns or may test. Non-local targets need `--authorized`, passed only after the user confirms.
+- Reports go to the gitignored `.claude/security-locks/zap/`; never commit them.
+
 ## 18 security locks (before every deploy, migration or publish)
 
 The `launch-security-locks` skill (`.claude/skills/launch-security-locks/`) is mandatory before ANY project in this workspace is deployed, migrated to new hosting, made public or published, and again before every redeploy of changed code.

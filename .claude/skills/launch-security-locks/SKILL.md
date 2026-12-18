@@ -55,6 +55,16 @@ Run all commands from the repo root that holds this skill (`/home/user/Claude_re
    - The scan writes a draft report to `.claude/security-locks/reports/` (gitignored) and shows secrets only in redacted form.
    - Exit code 1 means at least one automated FAIL.
 
+   **DAST with ZAP (every project that can run):** start the app locally or use the
+   preview URL, then follow the `zap-dast` skill:
+   ```bash
+   bash zap/scan.sh baseline http://localhost:<port>    # always
+   bash zap/scan.sh full     http://localhost:<port>    # projects with forms, login or an API
+   ```
+   Use its alerts as evidence for locks 5, 7, 10, 11 and 12. Fix every High, and every
+   Medium or explain it, before recording PASS. A static site with nothing to run may
+   skip this with a stated reason.
+
 2. **Code review: the scanner only points, you decide.** For every lock marked WARN
    or MANUAL, read the code the report names and follow `references/locks.md`. In
    particular:
