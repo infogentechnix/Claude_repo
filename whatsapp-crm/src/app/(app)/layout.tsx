@@ -64,7 +64,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="flex h-dvh">
       <aside className="flex w-48 shrink-0 flex-col justify-between bg-slate-900 p-4">
         <nav className="space-y-1">
-          <p className="mb-4 text-lg font-semibold text-emerald-400">WA CRM</p>
+          <p className="mb-4 text-lg font-semibold text-emerald-400">ReplyBay</p>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="block rounded px-2 py-1.5 text-sm text-slate-200 hover:bg-slate-800">
               {n.label}

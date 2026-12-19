@@ -99,7 +99,7 @@ function Nav() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
         <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap font-semibold tracking-tight">
           <Mark />
-          WhatsApp CRM
+          ReplyBay
         </Link>
         <div className="hidden items-center gap-8 text-sm text-lp-muted md:flex">
           <a href="#features" className="hover:text-lp-ink">Features</a>
@@ -299,7 +299,7 @@ function Footer() {
         <div className="flex items-center gap-2.5 text-lp-ink">
           <Mark />
           <span>
-            WhatsApp CRM <span className="text-lp-muted">by Infogentechnix</span>
+            ReplyBay <span className="text-lp-muted">by Infogentechnix</span>
           </span>
         </div>
         <nav aria-label="Legal" className="flex gap-5">

@@ -36,7 +36,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <aside className="relative hidden overflow-hidden bg-lp-forest p-12 text-lp-paper lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-lp-lime/20 blur-3xl" />
         <Link href="/" className="relative font-semibold tracking-tight text-lp-lime">
-          ← WhatsApp CRM
+          ← ReplyBay
         </Link>
         <blockquote className="relative max-w-md font-display text-4xl leading-tight">
           Every WhatsApp chat, one <em className="italic text-lp-lime">calm</em> inbox.
@@ -47,7 +47,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <main className="flex items-center justify-center px-5 py-16">
         <div className="w-full max-w-sm space-y-6">
           <Link href="/" className="text-sm font-semibold text-lp-forest lg:hidden">
-            ← WhatsApp CRM
+            ← ReplyBay
           </Link>
           <div>
             <h1 className="font-display text-4xl">

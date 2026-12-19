@@ -4,7 +4,7 @@ import { Landing } from "@/components/landing/landing";
 import { getUser } from "@/lib/dal";
 
 export const metadata: Metadata = {
-  title: "WhatsApp CRM: one shared inbox for your team",
+  title: "ReplyBay: one shared WhatsApp inbox for your team",
   description: "Shared WhatsApp inbox, contacts, pipeline and auto-replies for teams that sell on WhatsApp.",
 };
 

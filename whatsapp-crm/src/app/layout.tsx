@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "WhatsApp CRM",
+  title: "ReplyBay",
   description: "Shared WhatsApp inbox, contacts and sales pipeline",
   robots: { index: false, follow: false },
 };

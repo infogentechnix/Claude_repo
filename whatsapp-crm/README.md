@@ -1,4 +1,4 @@
-# WhatsApp CRM
+# ReplyBay (WhatsApp CRM)
 
 A self-hosted, multi-user WhatsApp CRM: a shared team inbox, contacts with tags, a sales pipeline,
 keyword auto-replies, and approved-template messaging. It uses the **official WhatsApp Cloud API**
@@ -189,7 +189,7 @@ existing mail records (MX to Bluehost and Google, the root SPF and DMARC) stay a
 3. In Resend, open **API Keys → Create API key** with *Sending access* only. Copy it once; it goes straight
    into Supabase and nowhere else.
 4. In Supabase, open **Authentication → Emails → SMTP Settings**, turn on custom SMTP and enter: sender
-   email `no-reply@infogentechnix.com`, sender name `WhatsApp CRM`, host `smtp.resend.com`, port `465`,
+   email `no-reply@infogentechnix.com`, sender name `ReplyBay`, host `smtp.resend.com`, port `465`,
    username `resend`, password = the Resend API key.
 5. Under **Authentication → Rate Limits**, raise "emails sent per hour" to about 100.
 6. Optionally edit the email templates under Authentication → Emails so they carry your brand.

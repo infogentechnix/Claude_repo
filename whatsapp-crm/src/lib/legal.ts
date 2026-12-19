@@ -5,7 +5,7 @@ export const LEGAL = {
   /** The business that runs the service. */
   operator: "Infogentechnix",
   /** Product name used in the documents. */
-  product: "WhatsApp CRM",
+  product: "ReplyBay",
   /** Where privacy requests, complaints and legal notices go. */
   contactEmail: "info@infogentechnix.com",
   /** Australian Business Number; leave empty to hide it. */
