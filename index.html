@@ -215,6 +215,9 @@ section{position:relative}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 .demo-note{margin-top:12px;color:var(--dim);font-size:.8rem;text-align:center}
+.product-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.product-badge{display:inline-flex;align-items:center;margin-left:10px;padding:3px 10px;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);vertical-align:middle}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---------- Industries / Why ---------- */
 .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -583,6 +586,39 @@ footer{padding:72px 0 36px;border-top:1px solid var(--border);margin-top:112px;b
           </div>
         </div>
         <p class="demo-note">Illustrative example of a custom AI integration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT: REPLYBAY ================= -->
+  <section class="section" id="replybay" style="padding-top:24px">
+    <div class="container ai-wrap">
+      <div class="reveal d1">
+        <div class="console">
+          <div class="console-bar"><i></i><i></i><i></i><b>replybay.com.au</b></div>
+          <video class="product-video" controls playsinline preload="none"
+                 poster="assets/media/replybay-poster.jpg"
+                 src="assets/media/replybay-promo.mp4"
+                 aria-label="ReplyBay promo video, 35 seconds, with voiceover">
+            Your browser can't play this video. <a href="https://replybay.com.au">Visit ReplyBay</a>.
+          </video>
+        </div>
+        <p class="demo-note">35-second product tour, with voiceover.</p>
+      </div>
+
+      <div class="reveal">
+        <span class="kicker">// Our product</span><span class="product-badge">New</span>
+        <h2>ReplyBay: every WhatsApp chat in one calm inbox</h2>
+        <ul class="ai-points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>One shared inbox</b>: your team's WhatsApp chats in one place, not spread across staff phones.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>A simple lead pipeline</b>: move every enquiry from new to won, so no lead slips away.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>See what works</b>: know which sources bring you customers.</span></li>
+        </ul>
+        <div class="btn-row">
+          <a href="https://replybay.com.au" class="btn btn-primary" data-cta="replybay-trial" rel="noopener">Try it free for 14 days <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://replybay.com.au" class="btn btn-ghost" data-cta="replybay-learn" rel="noopener">Learn more</a>
+        </div>
+        <p class="demo-note" style="text-align:left">Built in Australia for Australian businesses. No card needed.</p>
       </div>
     </div>
   </section>
