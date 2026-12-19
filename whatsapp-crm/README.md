@@ -172,15 +172,18 @@ To roll back migration 0009, redeploy the earlier app, then run `supabase/rollba
 Supabase's built-in email sends only about **2 emails an hour** for the whole project, so the third client to
 sign up in an hour never gets their confirmation link. Use your own SMTP provider:
 The live setup uses **Resend** (free: 3,000 emails a month, 100 a day) on `infogentechnix.com`, whose DNS is
-hosted at **Bluehost**. Resend's records sit on the `send.` subdomain and one DKIM name, so the domain's
+hosted at **Bluehost**. Resend's records sit on the `send`, `rsend` and `resend._domainkey` names, so the domain's
 existing mail records (MX to Bluehost and Google, the root SPF and DMARC) stay as they are.
 1. Sign up at resend.com, open **Domains → Add domain**, enter `infogentechnix.com` and pick the region
    closest to Australia (Tokyo, `ap-northeast-1`).
-2. In Bluehost, open **Domains → infogentechnix.com → DNS** and add the three records Resend shows, copying
-   each value exactly from Resend:
-   - **TXT** `resend._domainkey`: the DKIM key (a long `p=...` value)
-   - **MX** `send`: `feedback-smtp.<region>.amazonses.com`, priority 10
-   - **TXT** `send`: `v=spf1 include:amazonses.com ~all`
+2. In Bluehost, open **Domains → infogentechnix.com → DNS → Advanced DNS** and add the three records Resend
+   shows (in **Refers to** pick *Other Host* and type only the name), copying each value from Resend:
+   - **TXT** `resend._domainkey`: the full DKIM key (about 220 characters, `p=MIGf...IDAQAB`)
+   - **CNAME** `send` → `send.forge.rmta.net`
+   - **CNAME** `rsend` → `rsend-apne1.forge.rmta.net`
+
+   A CNAME cannot share its name with any other record, so `send` must have no MX or TXT row of its own.
+   Leave **Enable receiving** off in Resend: it would add an MX on the root domain and take over info@ mail.
 
    Do not edit or delete the existing root MX, SPF or DMARC records. Then click **Verify** in Resend.
 3. In Resend, open **API Keys → Create API key** with *Sending access* only. Copy it once; it goes straight
