@@ -146,7 +146,7 @@ chat, removes the demo data, signs out and signs back in.
 
 ```bash
 npm run e2e                                                     # against npm run dev (needs .env.local)
-E2E_BASE_URL=https://whatsapp-crm.infogentechnix.workers.dev npm run e2e   # against the live site
+E2E_BASE_URL=https://replybay.com.au npm run e2e   # against the live site
 ```
 
 The journey gets its account one of two ways:
