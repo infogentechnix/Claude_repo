@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo, Wordmark } from "@/components/brand/logo";
 import { requestPasswordReset, signIn, signUp } from "@/app/actions/auth";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { inputClass } from "@/components/styles";
@@ -33,21 +34,26 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const linkFailed = error === "link";
   return (
     <div className="grid min-h-screen bg-lp-paper text-lp-ink lg:grid-cols-[1fr_1.1fr]">
-      <aside className="relative hidden overflow-hidden bg-lp-forest p-12 text-lp-paper lg:flex lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-lp-lime/20 blur-3xl" />
-        <Link href="/" className="relative font-semibold tracking-tight text-lp-lime">
-          ← ReplyBay
+      <aside className="relative hidden overflow-hidden bg-rb-void p-12 text-rb-text lg:flex lg:flex-col lg:justify-between">
+        <div className="rb-grid pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-rb-teal/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 top-24 size-64 rounded-full bg-rb-cyan/15 blur-3xl" />
+        <Link href="/" className="relative text-lg" aria-label="ReplyBay home">
+          <Wordmark size={32} />
         </Link>
-        <blockquote className="relative max-w-md font-display text-4xl leading-tight">
-          Every WhatsApp chat, one <em className="italic text-lp-lime">calm</em> inbox.
-        </blockquote>
-        <p className="relative text-sm text-lp-paper/60">Shared inbox, contacts, pipeline and auto-replies for your team.</p>
+        <div className="relative">
+          <Logo size={96} className="mb-8 drop-shadow-[0_0_30px_rgba(20,211,168,0.55)]" />
+          <blockquote className="max-w-md font-display text-4xl font-semibold leading-tight tracking-[-0.03em]">
+            Every WhatsApp chat, one <span className="rb-glow-text">calm</span> inbox.
+          </blockquote>
+        </div>
+        <p className="relative text-sm text-rb-dim">Shared inbox, contacts, pipeline and auto-replies for your team.</p>
       </aside>
 
       <main className="flex items-center justify-center px-5 py-16">
         <div className="w-full max-w-sm space-y-6">
-          <Link href="/" className="text-sm font-semibold text-lp-forest lg:hidden">
-            ← ReplyBay
+          <Link href="/" className="inline-flex text-base text-lp-ink lg:hidden" aria-label="ReplyBay home">
+            <Wordmark size={28} />
           </Link>
           <div>
             <h1 className="font-display text-4xl">

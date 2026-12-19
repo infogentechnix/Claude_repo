@@ -49,7 +49,7 @@ test.describe("visitor", () => {
     await expect(page.getByRole("alert").filter({ hasText: "That link has expired" })).toBeVisible();
   });
 
-  for (const path of ["/dashboard", "/inbox", "/contacts", "/pipeline", "/capture", "/billing", "/settings", "/onboarding"]) {
+  for (const path of ["/dashboard", "/inbox", "/contacts", "/pipeline", "/capture", "/billing", "/settings", "/onboarding", "/admin"]) {
     test(`${path} needs sign-in`, async ({ page }) => {
       await expectSignedOut(page, path);
     });

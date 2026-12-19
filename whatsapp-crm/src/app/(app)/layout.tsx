@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/brand/logo";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions/auth";
 import { LiveRefresh } from "@/components/live";
 import { trialDaysLeft } from "@/lib/billing";
 import { requireSession } from "@/lib/dal";
 import { getEntitlement } from "@/lib/entitlement";
+import { getPlatformAdmin } from "@/lib/platform-admin";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard" },
@@ -24,6 +26,11 @@ async function Account() {
       <p className="font-medium text-white">{s.workspaceName}</p>
       <p className="truncate">{s.email}</p>
       <p className="capitalize text-slate-400">{s.role}</p>
+      {(await getPlatformAdmin()) && (
+        <Link href="/admin" className="block font-medium text-emerald-300 hover:text-emerald-200">
+          ReplyBay admin →
+        </Link>
+      )}
       <form action={signOut}>
         <button className="text-slate-300 underline hover:text-white">Sign out</button>
       </form>
@@ -64,7 +71,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="flex h-dvh">
       <aside className="flex w-48 shrink-0 flex-col justify-between bg-slate-900 p-4">
         <nav className="space-y-1">
-          <p className="mb-4 text-lg font-semibold text-emerald-400">ReplyBay</p>
+          <Link href="/dashboard" className="mb-4 block text-lg text-white" aria-label="ReplyBay dashboard">
+            <Wordmark size={26} />
+          </Link>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="block rounded px-2 py-1.5 text-sm text-slate-200 hover:bg-slate-800">
               {n.label}

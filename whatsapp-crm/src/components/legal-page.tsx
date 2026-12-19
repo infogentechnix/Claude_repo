@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/brand/logo";
 import type { ReactNode } from "react";
 import { LEGAL } from "@/lib/legal";
 
@@ -10,8 +11,8 @@ export function LegalPage({ title, children }: LegalPageProps) {
     <div className="min-h-screen bg-lp-paper text-lp-ink">
       <header className="border-b border-lp-ink/10">
         <nav className="mx-auto flex max-w-3xl items-center justify-between px-5 py-4 text-sm">
-          <Link href="/" className="font-semibold tracking-tight">
-            ← {LEGAL.product}
+          <Link href="/" className="text-base" aria-label={`${LEGAL.product} home`}>
+            <Wordmark size={26} />
           </Link>
           <div className="flex gap-4 text-lp-muted">
             <Link href="/privacy" className="hover:text-lp-ink">Privacy</Link>

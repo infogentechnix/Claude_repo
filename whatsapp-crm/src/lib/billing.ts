@@ -32,11 +32,64 @@ export function planFromLookupKey(key: string | null | undefined): PaidPlan | nu
   return hit ?? null;
 }
 
+type PriceLike = { lookup_key?: string | null; metadata?: Record<string, string> | null };
+
+/**
+ * The plan a Stripe price sells. When the admin changes a price, the lookup key
+ * moves to the new price, so subscriptions on the old price are matched by the
+ * plan stored in the price's metadata instead.
+ */
+export function planFromPrice(price: PriceLike | null | undefined): PaidPlan | null {
+  if (!price) return null;
+  const byKey = planFromLookupKey(price.lookup_key);
+  if (byKey) return byKey;
+  const meta = price.metadata?.plan;
+  return isPaidPlan(meta) ? meta : null;
+}
+
+/** Monthly prices in dollars, as the site shows them to new sign-ups. */
+export type PlanPrices = Record<PaidPlan, number>;
+
+export const DEFAULT_PRICES: PlanPrices = {
+  starter: PLANS.starter.priceAud,
+  growth: PLANS.growth.priceAud,
+  pro: PLANS.pro.priceAud,
+};
+
+/** Rows from public.plan_prices, with the defaults for anything missing or odd. */
+export function pricesFromRows(rows: readonly { plan: string; amount_cents: number }[] | null | undefined): PlanPrices {
+  const out = { ...DEFAULT_PRICES };
+  for (const r of rows ?? []) {
+    if (isPaidPlan(r.plan) && Number.isInteger(r.amount_cents) && r.amount_cents > 0) out[r.plan] = r.amount_cents / 100;
+  }
+  return out;
+}
+
+/** 49 → "A$49", 49.5 → "A$49.50". */
+export function formatAud(dollars: number): string {
+  return Number.isInteger(dollars) ? `A$${dollars}` : `A$${dollars.toFixed(2)}`;
+}
+
+export const MIN_PRICE_CENTS = 100;
+export const MAX_PRICE_CENTS = 1_000_000;
+
+/** Parses what the admin typed ("129", "A$99.50") into cents, or null. */
+export function parseAudToCents(input: unknown): number | null {
+  if (typeof input !== "string") return null;
+  const m = /^\s*(?:A?\$)?\s*(\d{1,5})(?:\.(\d{1,2}))?\s*$/i.exec(input);
+  if (!m) return null;
+  const cents = Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0"));
+  return cents >= MIN_PRICE_CENTS && cents <= MAX_PRICE_CENTS ? cents : null;
+}
+
 /** What the app shows, from public.workspace_entitlement. */
 export type Entitlement = {
   plan: Plan;
   status: string;
   active: boolean;
+  /** A free plan given by the ReplyBay admin. */
+  complimentary?: boolean;
+  complimentary_until?: string | null;
   trial_ends_at: string;
   current_period_end: string | null;
   cancel_at_period_end: boolean;
@@ -119,7 +172,7 @@ export function subscriptionToSync(sub: Stripe.Subscription): BillingSync | null
   const workspaceId = sub.metadata?.workspace_id;
   if (!workspaceId || !UUID.test(workspaceId)) return null;
   const item = sub.items?.data?.[0];
-  const plan = planFromLookupKey(item?.price?.lookup_key);
+  const plan = planFromPrice(item?.price);
   const customerId = idOf(sub.customer);
   if (!plan || !customerId) return null;
   return {

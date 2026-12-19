@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { openBillingPortal, startCheckout } from "@/app/actions/billing";
 import { ActionForm, SubmitButton } from "@/components/forms";
-import { PLANS, trialDaysLeft, type PaidPlan } from "@/lib/billing";
+import { PLANS, formatAud, trialDaysLeft, type PaidPlan } from "@/lib/billing";
+import { getPlanPrices } from "@/lib/plan-prices";
 import { requireSession } from "@/lib/dal";
 import { getEntitlement } from "@/lib/entitlement";
 
@@ -27,7 +28,9 @@ async function Billing({ searchParams }: { searchParams: Promise<{ checkout?: st
   const e = await getEntitlement(session.workspaceId);
   if (!e) return <p className="text-sm text-slate-500">No billing information for this workspace.</p>;
   const owner = session.role === "owner";
-  const live = e.has_subscription && e.status !== "canceled" && e.status !== "incomplete_expired";
+  const prices = await getPlanPrices();
+  // A complimentary plan needs no subscription, so the plan picker is hidden.
+  const live = (e.has_subscription && e.status !== "canceled" && e.status !== "incomplete_expired") || !!e.complimentary;
   const planName = e.plan === "trial" ? "Free trial" : PLANS[e.plan as PaidPlan].name;
 
   return (
@@ -43,11 +46,16 @@ async function Billing({ searchParams }: { searchParams: Promise<{ checkout?: st
         <h2 className="font-medium">
           {planName} ·{" "}
           <span className={e.active ? "text-emerald-700" : "text-red-700"}>
-            {e.plan === "trial" ? (e.active ? "Active" : "Ended") : (STATUS[e.status] ?? e.status)}
+            {e.complimentary ? "Complimentary" : e.plan === "trial" ? (e.active ? "Active" : "Ended") : (STATUS[e.status] ?? e.status)}
           </span>
         </h2>
         <div className="mt-1 space-y-1 text-sm text-slate-600">
-          {e.status === "trialing" && (
+          {e.complimentary && (
+            <p className="text-emerald-700">
+              This workspace is on a free plan from ReplyBay{e.complimentary_until ? ` until ${dateAu(e.complimentary_until)}` : ""}. Nothing is charged.
+            </p>
+          )}
+          {!e.complimentary && e.status === "trialing" && (
             <p>
               {e.active
                 ? `${trialDaysLeft(e.trial_ends_at)} days left · trial ends ${dateAu(e.trial_ends_at)}`
@@ -80,7 +88,7 @@ async function Billing({ searchParams }: { searchParams: Promise<{ checkout?: st
               <div key={p} className={`rounded-lg border bg-white p-4 ${p === "growth" ? "border-emerald-500 ring-1 ring-emerald-500" : ""}`}>
                 <p className="font-semibold">{PLANS[p].name}</p>
                 <p className="mt-1 text-2xl font-bold">
-                  A${PLANS[p].priceAud}
+                  {formatAud(prices[p])}
                   <span className="text-sm font-normal text-slate-500">/month</span>
                 </p>
                 <p className="text-xs text-slate-500">incl. GST · cancel any time</p>

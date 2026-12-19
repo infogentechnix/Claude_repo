@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactEmail, LegalPage } from "@/components/legal-page";
-import { PLANS, TRIAL_DAYS } from "@/lib/billing";
+import { PLANS, TRIAL_DAYS, formatAud, type PaidPlan } from "@/lib/billing";
+import { getPlanPrices } from "@/lib/plan-prices";
 import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -9,11 +10,10 @@ export const metadata: Metadata = {
   description: `The terms for using ${LEGAL.product}, run by ${LEGAL.operator}.`,
 };
 
-const PRICE_LIST = Object.values(PLANS)
-  .map((p) => `${p.name} A$${p.priceAud}`)
-  .join(", ");
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const prices = await getPlanPrices();
+  const PRICE_LIST = (Object.keys(PLANS) as PaidPlan[]).map((p) => `${PLANS[p].name} ${formatAud(prices[p])}`).join(", ");
   const { operator, product, governingState } = LEGAL;
   return (
     <LegalPage title="Terms of service">
