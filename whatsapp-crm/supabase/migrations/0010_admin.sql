@@ -14,6 +14,7 @@ create table private.platform_admins (
   user_id uuid primary key references auth.users (id) on delete cascade,
   added_at timestamptz not null default now()
 );
+alter table private.platform_admins enable row level security;
 revoke all on private.platform_admins from public, anon, authenticated;
 
 create table private.platform_audit (
@@ -23,6 +24,7 @@ create table private.platform_audit (
   detail jsonb not null default '{}',
   created_at timestamptz not null default now()
 );
+alter table private.platform_audit enable row level security;
 revoke all on private.platform_audit from public, anon, authenticated;
 
 create function private.is_platform_admin() returns boolean
@@ -48,6 +50,7 @@ create table public.plan_prices (
 alter table public.plan_prices enable row level security;
 revoke all on public.plan_prices from public, anon, authenticated;
 grant select on public.plan_prices to anon, authenticated;
+-- Prices are public on the website by design; nothing secret is in this table.
 create policy plan_prices_read on public.plan_prices for select to anon, authenticated using (true);
 
 insert into public.plan_prices (plan, amount_cents) values
